@@ -122,16 +122,16 @@ the buttons.
 }
 ```
 
-| Group | Key | Value | Meaning |
-|-------|-----|-------|---------|
-| Raid | `raid_id` | number or list | Raid `id` from `data.json`. Multi-account: one per account, e.g. `[118, 119, 120]` (see below) |
-| Raid | `finder` | `true` / `false` | `true` = join raids from the Finder tab, `false` = solo |
-| Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`) |
+| Group | Key | Value | Meaning                                                                                                                                                                                    |
+|-------|-----|-------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Raid | `raid_id` | number or list | Raid `id` from `data.json`. Multi-account: one per account, e.g. `[118, 119, 120]` (see below)                                                                                             |
+| Raid | `finder` | `true` / `false` | `true` = join raids from the Finder tab, `false` = solo / repeating quest like box event                                                                                                   |
+| Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`)                                                                                                   |
 | Battle | `fast_refresh` | `true` / `false` | Full auto only. `true` = press back 0.5–1 s after pressing auto, without waiting for the attack button to disappear (faster for setups with long skill animations). Ignored in manual mode |
-| Accounts | `accounts` | number ≥ 1 | How many game accounts to run at once (see [Multiple accounts](#multiple-accounts)) |
-| Session | `timer` | `true` / `false` | `true` = stop automatically after `timer_seconds` of running time, `false` = run until stopped manually |
-| Session | `timer_seconds` | number or `"a * b * c"` | Running time in seconds when `timer` is `true`, e.g. `3600` or `"1 * 60 * 60"` (1 hour) |
-| Session | `humanizer` | `true` / `false` | `true` = run 30–60 min, rest 30–60 min, repeat (random each time) |
+| Accounts | `accounts` | number ≥ 1 | How many game accounts to run at once (see [Multiple accounts](#multiple-accounts))                                                                                                        |
+| Session | `timer` | `true` / `false` | `true` = stop automatically after `timer_seconds` of running time, `false` = run until stopped manually                                                                                    |
+| Session | `timer_seconds` | number or `"a * b * c"` | Running time in seconds when `timer` is `true`, e.g. `3600` or `"1 * 60 * 60"` (1 hour)                                                                                                    |
+| Session | `humanizer` | `true` / `false` | `true` = run 30–60 min, rest 30–60 min, repeat (random each time)                                                                                                                          |
 
 `finder`, `full_auto`, `fast_refresh`, `accounts`, `timer` and `humanizer` must be written without quotes. JSON cannot hold a formula,
 so a calculated `timer_seconds` must be quoted (`"1 * 60 * 60"`); only numbers and `*` are
