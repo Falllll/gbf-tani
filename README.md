@@ -63,6 +63,39 @@ Then create your own `config.json` from the example:
 cp config.example.json config.json
 ```
 
+## Setup (before the first run)
+
+The bot recognises the game by comparing the screen with reference images in `assets/`.
+Those images were captured with the setup below — if yours differs, the bot won't find
+the buttons.
+
+### Game
+
+- In the game settings, set **Window Size** to **Medium**.
+
+  ![Window Size set to Medium](docs/window_size_medium.png)
+
+### Browser
+
+- Use the browser's **dark theme**. The bookmarks bar in the reference images is dark.
+- Show the **bookmarks bar** and add a bookmark named exactly **`R`** that opens the page the
+  bot should work from. The bot clicks `R` to reset after every battle and whenever it gets lost.
+  - **Finder mode** (`"finder": true`): the raid **Backup Requests** page. The bot switches to the
+    Finder tab by itself.
+  - **Solo mode** (`"finder": false`): the **summon selection** page of the quest you want to farm
+    (the page with *Auto Select* and the *OK* button).
+
+  ![Bookmark named R on a dark bookmarks bar](docs/bookmark_r.png)
+
+- Any browser works (Chrome, Iron, …). The game tab must be the active tab and must not be
+  covered by another window.
+- **Multiple accounts:** do this for every browser window (dark theme + its own `R` bookmark).
+
+### Screen
+
+- If the bot still doesn't detect anything, set the Windows display resolution to
+  **1920 × 1080**.
+
 ## Configuration
 
 | File | Purpose |
@@ -149,12 +182,41 @@ cause of failed detection.
 
 ## Usage
 
-```bash
-python main.py
-```
+1. Open the game and go to your `R` bookmark page (see [Setup](#setup-before-the-first-run)).
+2. Set up `config.json` (see [Configuration](#configuration) and the recipes below).
+3. Run:
 
-The process reports the detected state each cycle and terminates automatically once the
-configured duration elapses.
+   ```bash
+   python main.py
+   ```
+
+4. The bot stops by itself when the timer runs out (if `timer` is `true`) or when a captcha
+   appears. To stop it yourself, press **Ctrl+C** in the terminal, or move the mouse to a corner
+   of the screen (PyAutoGUI failsafe). A run summary is printed when it stops.
+
+### Common setups
+
+Only the keys that matter are shown; keep the rest of `config.json` as it is.
+
+| I want to… | In `config.json` |
+|------------|------------------|
+| Farm a solo quest on full auto | `"finder": false`, `"full_auto": true` — `R` = the quest's summon selection page |
+| Join raids from the Finder tab | `"finder": true`, `"raid_id": 163` — `R` = Backup Requests page |
+| Find a raid's id | look up its `"id"` in `data.json` |
+| Use my own skill rotation | `"full_auto": false` and put the steps in `manual.json` (copy `example.json`) |
+| Skip long skill animations | `"full_auto": true`, `"fast_refresh": true` |
+| Run 2 accounts on different raids | `"accounts": 2`, `"raid_id": [118, 119]` |
+| Stop after 3 hours of running | `"timer": true`, `"timer_seconds": "3 * 60 * 60"` |
+| Run unattended for a long time | `"humanizer": true` |
+
+### Troubleshooting
+
+| Problem | Check |
+|---------|-------|
+| The bot doesn't find any button | Window Size = Medium, dark theme, `R` bookmark visible, game tab active and not covered, resolution 1920 × 1080 |
+| It keeps resetting to the bookmark | `R` opens the wrong page for the mode (see [Browser](#browser)) |
+| `config.json minta N akun, tapi ketemu M jendela` | Number of open game windows ≠ `accounts`; the message lists the windows it found — close or minimise the extra ones |
+| `config.json: "…" harus …` | That key in `config.json` is missing or has the wrong format; the message says what is expected |
 
 ## Project structure
 
