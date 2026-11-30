@@ -16,12 +16,24 @@ INPUT_LOCK = threading.RLock()
 
 _local = threading.local()
 
+# Penanda "akun ini tidak punya raid sendiri" (mode 1 akun → pakai raid dari config)
+NO_RAID_SET = object()
 
-def set_account(index, window):
-    """Dipanggil sekali di awal thread akun. window = objek jendela dari gbf_tani.windows."""
+
+def set_account(index, window, raid=NO_RAID_SET):
+    """
+    Dipanggil sekali di awal thread akun.
+    window = objek jendela dari gbf_tani.windows, raid = dict raid dari data.json (atau None).
+    """
     _local.index = index
     _local.window = window
+    _local.raid = raid
     _local.state = {}
+
+
+def raid():
+    """Raid milik akun ini, atau NO_RAID_SET di mode 1 akun."""
+    return getattr(_local, "raid", NO_RAID_SET)
 
 
 def region():
@@ -30,6 +42,11 @@ def region():
     if window is None:
         return None
     return window.region()
+
+
+def account_index():
+    """Nomor akun di thread ini (1, 2, ...), None di mode 1 akun."""
+    return getattr(_local, "index", None)
 
 
 def account_label():

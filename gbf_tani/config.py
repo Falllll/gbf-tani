@@ -39,6 +39,25 @@ def _require_positive_int(key):
     return value
 
 
+def _require_raid_ids(key):
+    """
+    raid_id boleh satu angka (163) atau daftar ([118, 119, 120]) — satu per akun, urut dari kiri.
+    Return list. Kosong/tidak diisi → [None] (seperti sebelumnya: raid tidak ditemukan).
+    """
+    value = config_data.get(key)
+    if value is None:
+        return [None]
+    if isinstance(value, int) and not isinstance(value, bool):
+        return [value]
+    if (isinstance(value, list) and value
+            and all(isinstance(v, int) and not isinstance(v, bool) for v in value)):
+        return value
+    raise SystemExit(
+        f'❌ config.json: "{key}" harus angka (163) atau daftar angka pakai kurung siku ([118, 119]), '
+        f"sekarang: {json.dumps(value)}"
+    )
+
+
 # Angka, atau perkalian angka: "18000", "5 * 60 * 60", "1.5 * 60 * 60"
 _NUMBER = r"\d+(?:\.\d+)?"
 _PRODUCT_RE = re.compile(rf"^\s*{_NUMBER}(?:\s*\*\s*{_NUMBER})*\s*$")
@@ -72,7 +91,8 @@ config_data = _load_json(CONFIG_FILE)
 # Urutan sama dengan config.json: raid → battle → akun → sesi
 
 # Raid & mode
-raid_id = config_data.get("raid_id")
+raid_ids = _require_raid_ids("raid_id")       # satu raid per akun: [akun 1, akun 2, ...]
+raid_id = raid_ids[0]                         # raid akun 1 / mode 1 akun
 finder = _require_bool("finder")              # true → mode finder, false → mode solo
 
 # Battle
@@ -94,8 +114,20 @@ mode = "finder" if finder else "solo"
 data_json = _load_json(DATA_FILE)
 raid_list = data_json.get("raid_list", [])
 
+
+
+def find_raid(rid):
+    """dict raid dari data.json berdasarkan id, None kalau tidak ketemu."""
+    return next((r for r in raid_list if r["id"] == rid), None)
+
+
+def raid_id_for_account(index):
+    """raid_id untuk akun ke-index (mulai 1). Daftar lebih pendek dari jumlah akun → pakai yang terakhir."""
+    return raid_ids[min(index, len(raid_ids)) - 1]
+
+
 # Raid yang dipilih berdasarkan raid_id di config.json (None kalau tidak ketemu)
-selected_raid = next((r for r in raid_list if r["id"] == raid_id), None)
+selected_raid = find_raid(raid_id)
 
 _raid = selected_raid or {}
 raid_name = _raid.get("name")

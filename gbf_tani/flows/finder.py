@@ -1,8 +1,7 @@
 # gbf_tani/flows/finder.py
 import time
 
-from gbf_tani import assets, session
-from gbf_tani.config import raid_source, raid_name
+from gbf_tani import assets, raids, session
 from gbf_tani.flows.battle import handle_battle
 from gbf_tani.flows.pending_battle import handling_pending_battle
 from gbf_tani.game.buttons import button_refresh, button_reload, button_bookmark, click_bookmark
@@ -30,6 +29,10 @@ def select_raid():
         False -> gagal / popup, caller ulangi dari awal
     CAPTCHA → program berhenti (session.stop_for_captcha).
     """
+    raid = raids.current()
+    raid_source = raid.get("source")
+    raid_name = raid.get("name")
+
     if not raid_source:
         log("❌ raid_source tidak ditemukan di data.json/config.json")
         return False

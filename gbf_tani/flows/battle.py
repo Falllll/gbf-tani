@@ -2,8 +2,8 @@
 import random
 import time
 
-from gbf_tani import assets
-from gbf_tani.config import fast_refresh, full_auto, raid_intro
+from gbf_tani import assets, raids, session
+from gbf_tani.config import fast_refresh, full_auto
 from gbf_tani.flows.manual import manual
 from gbf_tani.game.buttons import button_reload, click_bookmark, click_back
 from gbf_tani.game.popups import is_battle_result
@@ -21,7 +21,7 @@ FAST_REFRESH_MIN, FAST_REFRESH_MAX = 0.5, 1.0
 def handle_battle():
     """Masuk battle dari finder → lewati intro raid (kalau ada), lalu run_battle()."""
     time.sleep(0.5)
-    if raid_intro:
+    if raids.current().get("intro"):
         button_reload()
 
     run_battle()
@@ -33,6 +33,8 @@ def run_battle():
         fa()
     else:
         manual()
+
+    log(f"🔁 Run ke-{session.add_run()} selesai")
 
 
 def fa():

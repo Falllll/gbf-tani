@@ -556,7 +556,7 @@
             "source": "assets/raids/raid_bubs.png",
             "mode": "v2",
             "grid": "",
-            "intro": true,
+            "intro": false,
             "participant": 30,
             "type": "impossible"
         },

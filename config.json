@@ -1,13 +1,13 @@
 {
-    "raid_id": 163,
+    "raid_id": [151, 153],
     "finder": false,
 
     "full_auto": true,
     "fast_refresh": false,
 
-    "accounts": 1,
+    "accounts": 3,
 
-    "timer": true,
+    "timer": false,
     "timer_seconds": "2 * 60 * 60",
-    "humanizer": false
+    "humanizer": true
 }

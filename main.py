@@ -1,19 +1,42 @@
+import signal
 import threading
 import time
 import traceback
 
-from gbf_tani import context, session
-from gbf_tani.config import accounts, humanizer, mode, timer, timer_seconds
+from gbf_tani import config, context, session
+from gbf_tani.config import accounts, finder, humanizer, mode, raid_ids, timer, timer_seconds
 from gbf_tani.flows.navigator import check_tab
 from gbf_tani.humanizer import Humanizer
 from gbf_tani.log import log
 
 
 def main():
+    _enable_ctrl_break()
+    try:
+        _run()
+    except KeyboardInterrupt:
+        print("⏹️ Bot dihentikan manual.")
+    finally:
+        # Selalu rekap: timer habis, semua akun berhenti, Ctrl+C, captcha (1 akun), atau error
+        if session.started():
+            session.print_summary(accounts)
+
+
+def _enable_ctrl_break():
+    """Windows: Ctrl+Break (dan tombol stop sebagian IDE) diperlakukan seperti Ctrl+C, supaya rekap tetap muncul."""
+    if hasattr(signal, "SIGBREAK"):
+        signal.signal(signal.SIGBREAK, signal.default_int_handler)
+
+
+def _run():
     print("🚀 Bot start...")
     if timer:
         note = " jalan (waktu istirahat humanizer tidak dihitung)" if humanizer else ""
         print(f"⏱️ Timer aktif: bot berhenti setelah {timer_seconds / 3600:g} jam{note}")
+
+    if len(raid_ids) > accounts:
+        unused = ", ".join(str(r) for r in raid_ids[accounts:])
+        print(f"⚠️ raid_id berisi {len(raid_ids)} raid tapi accounts = {accounts} → raid {unused} tidak dipakai")
 
     rest = Humanizer() if humanizer else None
 
@@ -70,15 +93,27 @@ def run_multi(rest=None):
             f"   Buka {accounts} jendela browser, tab aktifnya harus tab game, jangan di-minimize."
         )
 
-    for index, window in enumerate(windows, start=1):
+    account_raids = [config.find_raid(config.raid_id_for_account(i)) for i in range(1, accounts + 1)]
+
+    missing = []
+    for index, (window, raid) in enumerate(zip(windows, account_raids), start=1):
         left, top, width, height = window.region()
-        print(f"🪟 Akun {index}: jendela di x={left}, y={top} ({width}×{height})")
+        line = f"🪟 Akun {index}: jendela di x={left}, y={top} ({width}×{height})"
+        if finder:
+            rid = config.raid_id_for_account(index)
+            line += f" → raid {rid} ({raid['name']})" if raid else f" → raid {rid} (❌ tidak ada di data.json)"
+            if not raid:
+                missing.append(str(rid))
+        print(line)
+
+    if missing:
+        raise SystemExit(f"❌ raid_id {', '.join(missing)} tidak ada di data.json. Cek lagi raid_id di config.json.")
 
     session.start()
     _start_humanizer(rest)
     threads = [
-        threading.Thread(target=_account_loop, args=(index, window, rest), name=f"akun-{index}", daemon=True)
-        for index, window in enumerate(windows, start=1)
+        threading.Thread(target=_account_loop, args=(index, window, raid, rest), name=f"akun-{index}", daemon=True)
+        for index, (window, raid) in enumerate(zip(windows, account_raids), start=1)
     ]
     for thread in threads:
         thread.start()
@@ -104,8 +139,8 @@ def run_multi(rest=None):
     # main selesai → thread akun (daemon) yang masih jalan ikut berhenti
 
 
-def _account_loop(index, window, rest=None):
-    context.set_account(index, window)
+def _account_loop(index, window, raid, rest=None):
+    context.set_account(index, window, raid)
     try:
         while not session.STOP.is_set():
             if rest:

@@ -91,7 +91,7 @@ cp config.example.json config.json
 
 | Group | Key | Value | Meaning |
 |-------|-----|-------|---------|
-| Raid | `raid_id` | number | Raid `id` from `data.json` |
+| Raid | `raid_id` | number or list | Raid `id` from `data.json`. Multi-account: one per account, e.g. `[118, 119, 120]` (see below) |
 | Raid | `finder` | `true` / `false` | `true` = join raids from the Finder tab, `false` = solo |
 | Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`) |
 | Battle | `fast_refresh` | `true` / `false` | Full auto only. `true` = press back 0.5–1 s after pressing auto, without waiting for the attack button to disappear (faster for setups with long skill animations). Ignored in manual mode |
@@ -103,6 +103,18 @@ cp config.example.json config.json
 `finder`, `full_auto`, `fast_refresh`, `accounts`, `timer` and `humanizer` must be written without quotes. JSON cannot hold a formula,
 so a calculated `timer_seconds` must be quoted (`"1 * 60 * 60"`); only numbers and `*` are
 accepted. If any key is missing or invalid, the bot stops at startup and says which key is wrong.
+
+### Run counter
+
+Every finished battle prints `🔁 Run ke-N selesai` (with `[Akun N]` in multi-account mode).
+When the bot stops — timer, captcha, all accounts stopped, or Ctrl+C — it prints a summary:
+
+```
+📊 Total run: Akun 1 = 18, Akun 2 = 24 (total 42)
+⏱️ Total run time: 00:16:14
+```
+
+In multi-account mode an account stopped by a captcha also prints its own total right away.
 
 ### Humanizer
 
@@ -124,6 +136,10 @@ handles all of them at the same time, following the same flow as a single accoun
 - Window positions are read once at startup and numbered from left to right: the leftmost
   window is account 1. Don't move the windows while the bot is running.
 - Log lines are prefixed with the account, e.g. `[Akun 2] ✅ Raid ditemukan`.
+- Each account can farm a different raid: `"raid_id": [118, 119, 120]` → account 1 = 118,
+  account 2 = 119, account 3 = 120. If the list is shorter than `accounts`, the remaining accounts
+  use the last raid (`[118, 119]` with 3 accounts → 118, 119, 119). A single number
+  (`"raid_id": 163`) means every account farms the same raid. Extra raids are ignored with a warning.
 - A captcha only stops the account that got it; the other accounts keep running.
 - With `"accounts": 1` the bot uses the whole screen exactly as before.
 
@@ -157,6 +173,7 @@ gbf-tani/
     ├── windows.py           # finds the game browser windows (multi-account)
     ├── log.py               # print with [Akun N] prefix in multi-account mode
     ├── humanizer.py         # random work / rest sessions
+    ├── raids.py             # raid of the current account (per-account raid_id)
     ├── vision/              # low level, knows nothing about the game
     │   ├── capture.py       # screenshot
     │   ├── matcher.py       # template matching

@@ -1,8 +1,7 @@
 # gbf_tani/flows/pending_battle.py
 import time
 
-from gbf_tani import assets
-from gbf_tani.config import raid_source
+from gbf_tani import assets, raids
 from gbf_tani.game.buttons import button_reload, click_bookmark, click_back
 from gbf_tani.game.popups import is_battle_result
 from gbf_tani.vision.capture import screenshot
@@ -19,6 +18,7 @@ def handling_pending_battle():
     sampai tidak ada lagi. Return True kalau bersih, False kalau result tidak muncul.
     """
     log("⚠️ Handling pending battle...")
+    raid_source = raids.current().get("source")
 
     click_image(assets.BTN_OK, threshold=0.7)
     time.sleep(1)
