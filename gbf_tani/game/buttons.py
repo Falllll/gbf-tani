@@ -1,10 +1,10 @@
 # gbf_tani/game/buttons.py
 import time
 
-from gbf_tani import assets
+from gbf_tani import assets, context
 from gbf_tani.vision.capture import screenshot
 from gbf_tani.vision.matcher import match_template, find_image
-from gbf_tani.vision.mouse import click_image
+from gbf_tani.vision.mouse import click_image, wait_before_click
 from gbf_tani.log import log
 
 
@@ -38,6 +38,14 @@ def button_reload():
 
 def button_bookmark():
     """Klik tombol bookmark kalau ada. Return True kalau diklik."""
+    browser = context.browser()
+    if browser is not None:
+        # --- background (CDP): bookmark bar tidak kelihatan → buka bookmark_url ---
+        log("🔖 Buka bookmark_url...")
+        wait_before_click()
+        browser.open_bookmark()
+        time.sleep(2)
+        return True
     return _click_if_visible(assets.BTN_BOOKMARK, "🔖 Tombol bookmark ditemukan, klik untuk balik ke bookmark...", wait=2)
 
 
@@ -46,6 +54,12 @@ def button_bookmark():
 # ---------------------------------------------------------------------------
 
 def click_bookmark():
+    browser = context.browser()
+    if browser is not None:
+        # --- background (CDP): buka bookmark_url, pengganti klik bookmark R ---
+        wait_before_click()
+        browser.open_bookmark()
+        return True
     return click_image(assets.BTN_BOOKMARK, threshold=0.7)
 
 

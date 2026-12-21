@@ -6,6 +6,8 @@
     "fast_refresh": false,
 
     "accounts": 1,
+    "background": false,
+    "bookmark_url": "https://game.granbluefantasy.jp/#quest/assist",
 
     "timer": true,
     "timer_seconds": "1 * 60 * 60",

@@ -4,7 +4,7 @@ import time
 import traceback
 
 from gbf_tani import config, context, session
-from gbf_tani.config import accounts, finder, humanizer, mode, raid_ids, timer, timer_seconds
+from gbf_tani.config import accounts, background, finder, humanizer, mode, raid_ids, timer, timer_seconds
 from gbf_tani.flows.navigator import check_tab
 from gbf_tani.humanizer import Humanizer
 from gbf_tani.log import log
@@ -40,7 +40,9 @@ def _run():
 
     rest = Humanizer() if humanizer else None
 
-    if accounts == 1:
+    if background:
+        run_background(rest)
+    elif accounts == 1:
         session.start()
         _start_humanizer(rest)
         run_single(rest)
@@ -115,6 +117,52 @@ def run_multi(rest=None):
         threading.Thread(target=_account_loop, args=(index, window, raid, rest), name=f"akun-{index}", daemon=True)
         for index, (window, raid) in enumerate(zip(windows, account_raids), start=1)
     ]
+    _supervise(threads, rest)
+
+
+# ---------------------------------------------------------------------------
+# Background: satu thread per browser, lewat DevTools (CDP) — mouse & layar bebas dipakai
+# ---------------------------------------------------------------------------
+
+def run_background(rest=None):
+    from gbf_tani.cdp import Browser, CdpError, port_for_account
+
+    browsers = []
+    account_raids = []
+    missing = []
+    for index in range(1, accounts + 1):
+        browser = Browser(port_for_account(index), config.bookmark_url_for_account(index))
+        try:
+            tab = browser.connect()
+        except CdpError as e:
+            raise SystemExit(f"❌ Akun {index}: {e}")
+
+        raid = config.find_raid(config.raid_id_for_account(index))
+        line = f"🌐 Akun {index}: browser port {browser.port} — {tab.get('title') or tab.get('url')}"
+        if finder:
+            rid = config.raid_id_for_account(index)
+            line += f" → raid {rid} ({raid['name']})" if raid else f" → raid {rid} (❌ tidak ada di data.json)"
+            if not raid:
+                missing.append(str(rid))
+        print(line)
+        browsers.append(browser)
+        account_raids.append(raid)
+
+    if missing:
+        raise SystemExit(f"❌ raid_id {', '.join(missing)} tidak ada di data.json. Cek lagi raid_id di config.json.")
+
+    session.start()
+    _start_humanizer(rest)
+    threads = [
+        threading.Thread(target=_account_loop, args=(index, None, raid, rest), kwargs={"browser": browser},
+                         name=f"akun-{index}", daemon=True)
+        for index, (browser, raid) in enumerate(zip(browsers, account_raids), start=1)
+    ]
+    _supervise(threads, rest)
+
+
+def _supervise(threads, rest):
+    """Jalankan thread akun, awasi timer / humanizer / stop sampai selesai (dipakai multi & background)."""
     for thread in threads:
         thread.start()
 
@@ -139,8 +187,8 @@ def run_multi(rest=None):
     # main selesai → thread akun (daemon) yang masih jalan ikut berhenti
 
 
-def _account_loop(index, window, raid, rest=None):
-    context.set_account(index, window, raid)
+def _account_loop(index, window, raid, rest=None, browser=None):
+    context.set_account(index, window, raid, browser=browser)
     try:
         while not session.STOP.is_set():
             if rest:

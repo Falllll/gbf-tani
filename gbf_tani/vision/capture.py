@@ -7,7 +7,15 @@ from gbf_tani import context
 
 
 def screenshot():
-    """Screenshot (numpy array BGR). 1 akun: layar penuh. Multi: cuma area jendela akun ini."""
+    """
+    Screenshot (numpy array BGR).
+    1 akun: layar penuh. Multi: cuma area jendela akun ini. Background: isi halaman lewat CDP.
+    """
+    browser = context.browser()
+    if browser is not None:
+        # --- background (CDP): mouse & layar asli tidak dipakai ---
+        return browser.screenshot()
+
     region = context.region()
     if region is None:
         # --- 1 akun (perilaku lama, tidak diubah) ---

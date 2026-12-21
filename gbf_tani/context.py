@@ -8,6 +8,8 @@ Mode multi  : tiap akun jalan di thread sendiri dan terikat ke satu jendela brow
               ke koordinat layar (to_screen) tepat sebelum pyautogui dipanggil.
               Posisi jendela dibaca langsung dari Windows setiap kali dipakai,
               jadi jendela boleh digeser selama bot jalan.
+Mode background: tiap akun terikat ke satu browser (gbf_tani.cdp.Browser);
+              screenshot & klik lewat CDP, mouse dan layar asli tidak dipakai.
 """
 import threading
 
@@ -20,15 +22,23 @@ _local = threading.local()
 NO_RAID_SET = object()
 
 
-def set_account(index, window, raid=NO_RAID_SET):
+def set_account(index, window, raid=NO_RAID_SET, browser=None):
     """
     Dipanggil sekali di awal thread akun.
-    window = objek jendela dari gbf_tani.windows, raid = dict raid dari data.json (atau None).
+    window  = objek jendela dari gbf_tani.windows (mode multi), None di mode background
+    raid    = dict raid dari data.json (atau None)
+    browser = gbf_tani.cdp.Browser (mode background), None di mode lain
     """
     _local.index = index
     _local.window = window
     _local.raid = raid
+    _local.browser = browser
     _local.state = {}
+
+
+def browser():
+    """Browser CDP akun ini (mode background), None di mode lain."""
+    return getattr(_local, "browser", None)
 
 
 def raid():

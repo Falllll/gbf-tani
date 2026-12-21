@@ -57,6 +57,9 @@ cd gbf-tani
 pip install -r requirements.txt
 ```
 
+Run it again after every update (`git pull`) — new versions may add packages
+(e.g. `websocket-client` for [background mode](#background-mode-background-true)).
+
 Then create your own `config.json` from the example:
 
 ```bash
@@ -71,11 +74,14 @@ the buttons.
 
 ### Game
 
-- In the game settings, set **Window Size** to **Medium**.
+- In the game settings, set **Window Size** to **Medium**. Only Medium is supported for now —
+  Small and Large will come later. This applies to every mode, background included.
 
   ![Window Size set to Medium](docs/window_size_medium.png)
 
 ### Browser
+
+Normal mode (`"background": false`). For background mode, see [Background mode](#background-mode-background-true) instead.
 
 - Use the browser's **dark theme**. The bookmarks bar in the reference images is dark.
 - Show the **bookmarks bar** and add a bookmark named exactly **`R`** that opens the page the
@@ -93,8 +99,57 @@ the buttons.
 
 ### Screen
 
-- If the bot still doesn't detect anything, set the Windows display resolution to
+- Normal mode only: if the bot still doesn't detect anything, set the Windows display resolution to
   **1920 × 1080**.
+
+### Background mode (`"background": true`)
+
+With `"background": true` the bot doesn't use your mouse or screen at all: it takes screenshots of
+the page and sends clicks straight to the browser through Chrome DevTools. You can keep playing or
+using your PC while it runs. It works with any Chromium browser (Chrome, Iron, Edge, Brave — not
+Firefox), and different browsers can be mixed.
+
+The browser must be started with a DevTools port, otherwise the bot can't connect to it.
+
+**1. Make a shortcut per bot account** (once). Right-click the desktop → New → Shortcut, and paste:
+
+```
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="D:\gbf-bot\akun1" --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling
+```
+
+- Account 1 uses port `9222`, account 2 `9223`, account 3 `9224`, and so on.
+- Each account needs its own `--user-data-dir` folder (`akun1`, `akun2`, …).
+- For another browser, replace the `chrome.exe` path with that browser's `.exe` (e.g. `iron.exe`).
+  To find it: right-click the browser's usual shortcut → Properties → **Target**.
+- **Or reuse the shortcut you already use:** right-click it → Properties, and at the end of
+  **Target** (after the closing quote, with a space) add
+  `--remote-debugging-port=9222 --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling`.
+  Close **every** window of that browser before opening it with the new shortcut — if one is still
+  running, the new window joins it and the port stays closed.
+- Recent Chrome versions only open the port with a separate profile, so keep `--user-data-dir`
+  if the bot says `ga ada browser di port …` even though the browser is open.
+
+**2. First time only:** open the shortcut, log in to Granblue Fantasy in that window, and set
+**Window Size** to **Medium**. The window remembers this next time.
+
+**3. Every run:**
+
+1. Open every bot account with its shortcut and go to the page in its `bookmark_url`.
+2. Set `"background": true`, `"accounts"` and `"bookmark_url"` in `config.json`.
+3. Run `python main.py`. The bot lists every browser it connected to:
+
+   ```
+   🌐 Akun 1: browser port 9222 — Granblue Fantasy → raid 118 (Grimnir)
+   🌐 Akun 2: browser port 9223 — Granblue Fantasy → raid 119 (Metatron)
+   ```
+
+Rules for the bot windows:
+
+- **Don't minimise them.** They can be behind other windows, on another monitor, anywhere.
+- The game tab must be the active tab in its window, one game tab per window.
+- The account you're playing yourself can't be botted at the same time.
+- No `R` bookmark, dark theme or 1920 × 1080 resolution is needed in this mode.
+- Stop the bot with **Ctrl+C** (moving the mouse to a corner doesn't stop it here).
 
 ## Configuration
 
@@ -115,6 +170,8 @@ the buttons.
     "fast_refresh": false,
 
     "accounts": 1,
+    "background": false,
+    "bookmark_url": "https://game.granbluefantasy.jp/#quest/assist",
 
     "timer": true,
     "timer_seconds": "1 * 60 * 60",
@@ -129,11 +186,13 @@ the buttons.
 | Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`)                                                                                                   |
 | Battle | `fast_refresh` | `true` / `false` | Full auto only. `true` = press back 0.5–1 s after pressing auto, without waiting for the attack button to disappear (faster for setups with long skill animations). Ignored in manual mode |
 | Accounts | `accounts` | number ≥ 1 | How many game accounts to run at once (see [Multiple accounts](#multiple-accounts))                                                                                                        |
+| Accounts | `background` | `true` / `false` | `true` = control the browsers through DevTools so you can keep using your mouse and screen (see [Background mode](#background-mode-background-true)), `false` = control the real mouse and screen |
+| Accounts | `bookmark_url` | URL or list | Background mode only: replaces the `R` bookmark. The URL of the page `R` would open, one per account (`["url1", "url2"]`); if the list is shorter than `accounts`, the remaining accounts use the last one |
 | Session | `timer` | `true` / `false` | `true` = stop automatically after `timer_seconds` of running time, `false` = run until stopped manually                                                                                    |
 | Session | `timer_seconds` | number or `"a * b * c"` | Running time in seconds when `timer` is `true`, e.g. `3600` or `"1 * 60 * 60"` (1 hour)                                                                                                    |
 | Session | `humanizer` | `true` / `false` | `true` = run 30–60 min, rest 30–60 min, repeat (random each time)                                                                                                                          |
 
-`finder`, `full_auto`, `fast_refresh`, `accounts`, `timer` and `humanizer` must be written without quotes. JSON cannot hold a formula,
+`finder`, `full_auto`, `fast_refresh`, `accounts`, `background`, `timer` and `humanizer` must be written without quotes. JSON cannot hold a formula,
 so a calculated `timer_seconds` must be quoted (`"1 * 60 * 60"`); only numbers and `*` are
 accepted. If any key is missing or invalid, the bot stops at startup and says which key is wrong.
 
@@ -208,6 +267,7 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 | Run 2 accounts on different raids | `"accounts": 2`, `"raid_id": [118, 119]` |
 | Stop after 3 hours of running | `"timer": true`, `"timer_seconds": "3 * 60 * 60"` |
 | Run unattended for a long time | `"humanizer": true` |
+| Bot while I keep using my PC | `"background": true` + a browser shortcut per account (see [Background mode](#background-mode-background-true)) |
 
 ### Troubleshooting
 
@@ -215,6 +275,9 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 |---------|-------|
 | The bot doesn't find any button | Window Size = Medium, dark theme, `R` bookmark visible, game tab active and not covered, resolution 1920 × 1080 |
 | It keeps resetting to the bookmark | `R` opens the wrong page for the mode (see [Browser](#browser)) |
+| `Akun N: ga ada browser di port …` | Background mode: that account's browser isn't open, or was opened without its shortcut (`--remote-debugging-port`) |
+| `browser di port … jalan, tapi ga ada tab granbluefantasy.jp` | Background mode: open the game in that browser |
+| `browser di port … ga merespons` | Background mode: the bot window was minimised, or the game tab isn't the active tab |
 | `config.json minta N akun, tapi ketemu M jendela` | Number of open game windows ≠ `accounts`; the message lists the windows it found — close or minimise the extra ones |
 | `config.json: "…" harus …` | That key in `config.json` is missing or has the wrong format; the message says what is expected |
 
@@ -231,6 +294,7 @@ gbf-tani/
     ├── config.py            # loads config.json + data.json
     ├── assets.py            # every reference-image path in one place
     ├── session.py           # start time, run time, captcha stop (prints GMT+7 time + run time)
+    ├── cdp.py               # background mode: screenshots & clicks through browser DevTools
     ├── context.py           # per-account context: window region, mouse lock, account state
     ├── windows.py           # finds the game browser windows (multi-account)
     ├── log.py               # print with [Akun N] prefix in multi-account mode

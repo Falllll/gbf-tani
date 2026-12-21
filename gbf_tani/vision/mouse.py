@@ -48,7 +48,11 @@ def _random_axis(start, size, margin_ratio, min_margin):
 
 def click_coords(cx, cy, move_duration=0.1):
     """Gerakkan mouse ke (cx, cy) lalu klik. Koordinat relatif jendela akun (layar penuh di mode 1 akun)."""
-    if context.region() is None:
+    browser = context.browser()
+    if browser is not None:
+        # --- background (CDP): klik dikirim ke tab, mouse asli tidak bergerak ---
+        browser.click(cx, cy)
+    elif context.region() is None:
         # --- 1 akun (perilaku lama, tidak diubah) ---
         pyautogui.moveTo(cx, cy, duration=move_duration)
         pyautogui.click()
@@ -62,7 +66,11 @@ def click_coords(cx, cy, move_duration=0.1):
 
 def click_instant(cx, cy):
     """Klik langsung di (cx, cy) tanpa animasi gerak. Koordinat relatif jendela akun."""
-    if context.region() is None:
+    browser = context.browser()
+    if browser is not None:
+        # --- background (CDP) ---
+        browser.click(cx, cy)
+    elif context.region() is None:
         # --- 1 akun (perilaku lama, tidak diubah) ---
         pyautogui.click(cx, cy)
     else:

@@ -58,6 +58,19 @@ def _require_raid_ids(key):
     )
 
 
+def _require_urls(key):
+    """URL (string) atau daftar URL — satu per akun, urut dari akun 1. Harus diawali http:// atau https://."""
+    value = config_data.get(key)
+    urls = [value] if isinstance(value, str) else value
+    if (isinstance(urls, list) and urls
+            and all(isinstance(u, str) and u.startswith(("http://", "https://")) for u in urls)):
+        return urls
+    raise SystemExit(
+        f'❌ config.json: "{key}" harus URL halaman R ("https://game.granbluefantasy.jp/#...") '
+        f'atau daftar URL pakai kurung siku, sekarang: {json.dumps(value)}'
+    )
+
+
 # Angka, atau perkalian angka: "18000", "5 * 60 * 60", "1.5 * 60 * 60"
 _NUMBER = r"\d+(?:\.\d+)?"
 _PRODUCT_RE = re.compile(rf"^\s*{_NUMBER}(?:\s*\*\s*{_NUMBER})*\s*$")
@@ -101,6 +114,8 @@ fast_refresh = _require_bool("fast_refresh")  # FA saja: true → klik back 0.5�
 
 # Akun
 accounts = _require_positive_int("accounts")  # jumlah akun = jumlah jendela browser game
+background = _require_bool("background")      # true → lewat DevTools browser (CDP): mouse & layar tetap bisa kamu pakai
+bookmark_urls = _require_urls("bookmark_url") if background else None  # pengganti bookmark R, satu per akun
 
 # Sesi
 timer = _require_bool("timer")                # true → berhenti setelah timer_seconds waktu jalan, false → jalan terus
@@ -119,6 +134,11 @@ raid_list = data_json.get("raid_list", [])
 def find_raid(rid):
     """dict raid dari data.json berdasarkan id, None kalau tidak ketemu."""
     return next((r for r in raid_list if r["id"] == rid), None)
+
+
+def bookmark_url_for_account(index):
+    """bookmark_url untuk akun ke-index (mulai 1). Daftar lebih pendek dari jumlah akun → pakai yang terakhir."""
+    return bookmark_urls[min(index, len(bookmark_urls)) - 1]
 
 
 def raid_id_for_account(index):
