@@ -40,15 +40,18 @@ def runs_of_current_account():
         return _runs.get(context.account_index(), 0)
 
 
-def print_summary(accounts):
-    """Rekap total run (per akun kalau multi) dan lama jalan. Dipanggil saat program selesai."""
+def print_summary(account_ids=None):
+    """
+    Rekap total run dan lama jalan. Dipanggil saat program selesai.
+    account_ids None = mode 1 akun biasa; daftar nomor akun = multi / background.
+    """
     with _runs_lock:
         runs = dict(_runs)
-    if accounts == 1:
+    if account_ids is None:
         total = f"{runs.get(None, 0)}"
     else:
-        per_account = ", ".join(f"Akun {i} = {runs.get(i, 0)}" for i in range(1, accounts + 1))
-        total = f"{per_account} (total {sum(runs.get(i, 0) for i in range(1, accounts + 1))})"
+        per_account = ", ".join(f"Akun {i} = {runs.get(i, 0)}" for i in account_ids)
+        total = f"{per_account} (total {sum(runs.get(i, 0) for i in account_ids)})"
     print(f"📊 Total run: {total}")
     print(f"⏱️ Total run time: {format_duration(elapsed_seconds())}")
 

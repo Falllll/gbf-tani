@@ -4,7 +4,7 @@ import time
 import traceback
 
 from gbf_tani import config, context, session
-from gbf_tani.config import accounts, background, finder, humanizer, mode, raid_ids, timer, timer_seconds
+from gbf_tani.config import account_ids, accounts, background, finder, humanizer, mode, raid_ids, timer, timer_seconds
 from gbf_tani.flows.navigator import check_tab
 from gbf_tani.humanizer import Humanizer
 from gbf_tani.log import log
@@ -19,7 +19,7 @@ def main():
     finally:
         # Selalu rekap: timer habis, semua akun berhenti, Ctrl+C, captcha (1 akun), atau error
         if session.started():
-            session.print_summary(accounts)
+            session.print_summary(None if (accounts == 1 and not background) else account_ids)
 
 
 def _enable_ctrl_break():
@@ -34,9 +34,10 @@ def _run():
         note = " jalan (waktu istirahat humanizer tidak dihitung)" if humanizer else ""
         print(f"⏱️ Timer aktif: bot berhenti setelah {timer_seconds / 3600:g} jam{note}")
 
-    if len(raid_ids) > accounts:
-        unused = ", ".join(str(r) for r in raid_ids[accounts:])
-        print(f"⚠️ raid_id berisi {len(raid_ids)} raid tapi accounts = {accounts} → raid {unused} tidak dipakai")
+    highest = max(account_ids)
+    if len(raid_ids) > highest:
+        unused = ", ".join(str(r) for r in raid_ids[highest:])
+        print(f"⚠️ raid_id berisi {len(raid_ids)} raid tapi akun terakhir = {highest} → raid {unused} tidak dipakai")
 
     rest = Humanizer() if humanizer else None
 
@@ -130,7 +131,7 @@ def run_background(rest=None):
     browsers = []
     account_raids = []
     missing = []
-    for index in range(1, accounts + 1):
+    for index in account_ids:
         browser = Browser(port_for_account(index), config.bookmark_url_for_account(index))
         try:
             tab = browser.connect()
@@ -156,7 +157,7 @@ def run_background(rest=None):
     threads = [
         threading.Thread(target=_account_loop, args=(index, None, raid, rest), kwargs={"browser": browser},
                          name=f"akun-{index}", daemon=True)
-        for index, (browser, raid) in enumerate(zip(browsers, account_raids), start=1)
+        for index, browser, raid in zip(account_ids, browsers, account_raids)
     ]
     _supervise(threads, rest)
 

@@ -21,12 +21,22 @@ import cv2
 import numpy as np
 import websocket
 
+from gbf_tani.log import log
+
 BASE_PORT = 9222
 GAME_HOST = "granbluefantasy.jp"
 TIMEOUT = 15  # detik — batas nunggu jawaban browser
 
 # Jeda (detik) antara tombol mouse ditekan dan dilepas
 _PRESS_MIN, _PRESS_MAX = 0.05, 0.12
+
+# Kalau sambungan ke tab putus (tab crash / ketutup / diganti): coba pulihkan sebelum menyerah.
+#   percobaan 1: sambung ulang ke tab game
+#   percobaan 2: sambung ulang + buka bookmark_url (memulihkan tab yang crash)
+_RECOVER_ATTEMPTS = 3
+_RECONNECT_TRIES = 10       # berapa kali nyari tab game lagi saat sambung ulang
+_RECONNECT_WAIT = 3         # detik antar percobaan nyari tab
+_AFTER_RELOAD_WAIT = 5      # detik nunggu halaman kebuka setelah buka bookmark_url
 
 
 def port_for_account(index):
@@ -53,6 +63,12 @@ class Browser:
 
     def connect(self):
         """Sambung ke tab game. Return info tab (title, url). Raise CdpError kalau gagal."""
+        tab = self._attach()
+        self._read_dpr()
+        return tab
+
+    def _attach(self):
+        """Cari tab game dan buka sambungan DevTools ke tab itu."""
         tab = self._find_game_tab()
         try:
             self._ws = websocket.create_connection(
@@ -60,8 +76,11 @@ class Browser:
             )
         except (OSError, websocket.WebSocketException) as e:
             raise CdpError(f"ga bisa nyambung ke tab game di port {self.port}: {e}") from e
-        self._dpr = float(self.evaluate("window.devicePixelRatio") or 1.0)
         return tab
+
+    def _read_dpr(self):
+        result = self._send_raw("Runtime.evaluate", {"expression": "window.devicePixelRatio", "returnByValue": True})
+        self._dpr = float(result.get("result", {}).get("value") or 1.0)
 
     def _find_game_tab(self):
         try:
@@ -86,7 +105,52 @@ class Browser:
     # --- perintah dasar -----------------------------------------------------
 
     def send(self, method, params=None):
-        """Kirim satu perintah CDP dan tunggu jawabannya."""
+        """
+        Kirim satu perintah CDP dan tunggu jawabannya.
+        Kalau sambungan ke tab bermasalah, coba pulihkan dulu (sambung ulang, lalu buka bookmark_url);
+        baru menyerah (CdpError) kalau tetap gagal.
+        """
+        for attempt in range(1, _RECOVER_ATTEMPTS + 1):
+            try:
+                return self._send_raw(method, params)
+            except CdpError as e:
+                if attempt == _RECOVER_ATTEMPTS:
+                    raise
+                log(f"⚠️ Sambungan ke browser port {self.port} bermasalah ({e}) "
+                    f"→ coba pulihkan ({attempt}/{_RECOVER_ATTEMPTS - 1})...")
+                self._recover(reload_page=attempt >= 2)
+
+    def _recover(self, reload_page):
+        """Sambung ulang ke tab game (nyari ulang tabnya); kalau reload_page, buka bookmark_url juga."""
+        self.close()
+        last_error = None
+        for _ in range(_RECONNECT_TRIES):
+            time.sleep(_RECONNECT_WAIT)
+            try:
+                self._attach()
+                break
+            except CdpError as e:
+                last_error = e
+        else:
+            raise CdpError(f"gagal nyambung ulang ke browser di port {self.port}: {last_error}")
+
+        if not reload_page:
+            try:
+                self._read_dpr()
+            except CdpError:
+                reload_page = True  # tab nyambung tapi ga merespons (misalnya crash) → buka ulang halaman
+
+        if reload_page:
+            log(f"🔄 Buka ulang bookmark_url di browser port {self.port}...")
+            self._send_raw("Page.navigate", {"url": self.bookmark_url})
+            time.sleep(_AFTER_RELOAD_WAIT)
+            self._read_dpr()
+        log(f"✅ Tersambung lagi ke browser port {self.port}")
+
+    def _send_raw(self, method, params=None):
+        """Kirim satu perintah CDP tanpa pemulihan."""
+        if self._ws is None:
+            raise CdpError(f"belum tersambung ke browser di port {self.port}")
         with self._lock:
             msg_id = next(self._ids)
             try:

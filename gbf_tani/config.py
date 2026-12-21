@@ -28,15 +28,22 @@ def _require_bool(key):
     return value
 
 
-def _require_positive_int(key):
-    """Ambil bilangan bulat ≥ 1 dari config.json (tanpa tanda kutip)."""
+def _require_account_ids(key):
+    """
+    accounts boleh angka (3 → akun 1, 2, 3) atau daftar nomor akun ([3] → cuma akun 3, [1, 3] → akun 1 & 3).
+    Return daftar nomor akun, urut dari kecil.
+    """
     value = config_data.get(key)
-    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
-        raise SystemExit(
-            f'❌ config.json: "{key}" harus angka bulat 1 atau lebih (tanpa tanda kutip), '
-            f"sekarang: {json.dumps(value)}"
-        )
-    return value
+    if isinstance(value, int) and not isinstance(value, bool) and value >= 1:
+        return list(range(1, value + 1))
+    if (isinstance(value, list) and value
+            and all(isinstance(v, int) and not isinstance(v, bool) and v >= 1 for v in value)
+            and len(set(value)) == len(value)):
+        return sorted(value)
+    raise SystemExit(
+        f'❌ config.json: "{key}" harus angka (3 = akun 1–3) atau daftar nomor akun pakai kurung siku '
+        f"([3] / [1, 3]), tanpa tanda kutip dan tanpa nomor dobel, sekarang: {json.dumps(value)}"
+    )
 
 
 def _require_raid_ids(key):
@@ -113,8 +120,14 @@ full_auto = _require_bool("full_auto")        # true → full auto, false → ma
 fast_refresh = _require_bool("fast_refresh")  # FA saja: true → klik back 0.5–1 detik setelah auto, tanpa nunggu attack hilang
 
 # Akun
-accounts = _require_positive_int("accounts")  # jumlah akun = jumlah jendela browser game
+account_ids = _require_account_ids("accounts")  # nomor akun yang dijalankan: [1, 2, 3] / [3]
+accounts = len(account_ids)                     # jumlah akun yang dijalankan
 background = _require_bool("background")      # true → lewat DevTools browser (CDP): mouse & layar tetap bisa kamu pakai
+if isinstance(config_data.get("accounts"), list) and not background:
+    raise SystemExit(
+        '❌ config.json: "accounts" berupa daftar nomor akun ([3]) cuma bisa dipakai kalau "background": true. '
+        "Di mode biasa isi angka jumlah jendela, contoh 2."
+    )
 bookmark_urls = _require_urls("bookmark_url") if background else None  # pengganti bookmark R, satu per akun
 
 # Sesi

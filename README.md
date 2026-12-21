@@ -117,7 +117,8 @@ The browser must be started with a DevTools port, otherwise the bot can't connec
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="D:\gbf-bot\akun1" --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling
 ```
 
-- Account 1 uses port `9222`, account 2 `9223`, account 3 `9224`, and so on.
+- Account 1 uses port `9222`, account 2 `9223`, account 3 `9224`, and so on. The port decides the
+  account number, not where the window is on screen.
 - Each account needs its own `--user-data-dir` folder (`akun1`, `akun2`, …).
 - For another browser, replace the `chrome.exe` path with that browser's `.exe` (e.g. `iron.exe`).
   To find it: right-click the browser's usual shortcut → Properties → **Target**.
@@ -142,6 +143,11 @@ The browser must be started with a DevTools port, otherwise the bot can't connec
    🌐 Akun 1: browser port 9222 — Granblue Fantasy → raid 118 (Grimnir)
    🌐 Akun 2: browser port 9223 — Granblue Fantasy → raid 119 (Metatron)
    ```
+
+**Running only some accounts:** put the account numbers in a list. `"accounts": [3]` runs only
+account 3 (port `9224`); `"accounts": [1, 3]` runs accounts 1 and 3. Each account still uses its own
+entry in `raid_id` and `bookmark_url` (the 3rd one for account 3, or the last one if the list is
+shorter), so you don't need to change the shortcuts or the other lists.
 
 Rules for the bot windows:
 
@@ -185,7 +191,7 @@ Rules for the bot windows:
 | Raid | `finder` | `true` / `false` | `true` = join raids from the Finder tab, `false` = solo / repeating quest like box event                                                                                                   |
 | Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`)                                                                                                   |
 | Battle | `fast_refresh` | `true` / `false` | Full auto only. `true` = press back 0.5–1 s after pressing auto, without waiting for the attack button to disappear (faster for setups with long skill animations). Ignored in manual mode |
-| Accounts | `accounts` | number ≥ 1 | How many game accounts to run at once (see [Multiple accounts](#multiple-accounts))                                                                                                        |
+| Accounts | `accounts` | number or list | How many accounts to run: `3` = accounts 1, 2 and 3. Background mode only: a list of account numbers runs just those, e.g. `[3]` or `[1, 3]` (see [Multiple accounts](#multiple-accounts) and [Background mode](#background-mode-background-true)) |
 | Accounts | `background` | `true` / `false` | `true` = control the browsers through DevTools so you can keep using your mouse and screen (see [Background mode](#background-mode-background-true)), `false` = control the real mouse and screen |
 | Accounts | `bookmark_url` | URL or list | Background mode only: replaces the `R` bookmark. The URL of the page `R` would open, one per account (`["url1", "url2"]`); if the list is shorter than `accounts`, the remaining accounts use the last one |
 | Session | `timer` | `true` / `false` | `true` = stop automatically after `timer_seconds` of running time, `false` = run until stopped manually                                                                                    |
@@ -265,6 +271,7 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 | Use my own skill rotation | `"full_auto": false` and put the steps in `manual.json` (copy `example.json`) |
 | Skip long skill animations | `"full_auto": true`, `"fast_refresh": true` |
 | Run 2 accounts on different raids | `"accounts": 2`, `"raid_id": [118, 119]` |
+| Bot only account 3 (background) | `"background": true`, `"accounts": [3]` |
 | Stop after 3 hours of running | `"timer": true`, `"timer_seconds": "3 * 60 * 60"` |
 | Run unattended for a long time | `"humanizer": true` |
 | Bot while I keep using my PC | `"background": true` + a browser shortcut per account (see [Background mode](#background-mode-background-true)) |
