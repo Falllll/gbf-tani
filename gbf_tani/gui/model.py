@@ -153,18 +153,18 @@ def validate(state, raids):
     errors = []
     known = {rid for rid, _ in raids}
     if not any(state.enabled):
-        errors.append("Minimal satu akun harus dijalankan.")
+        errors.append("At least one account must run.")
     if not state.background and not all(state.enabled):
-        errors.append("Milih akun tertentu cuma bisa di mode background. Di mode biasa semua jendela dijalankan.")
+        errors.append("Picking accounts only works in background mode.")
     for i, rid in enumerate(state.raids, start=1):
         if known and rid not in known:
-            errors.append(f"Akun {i}: raid_id {rid} tidak ada di data.json.")
+            errors.append(f"Account {i}: raid {rid} is not in data.json.")
     if state.background:
         for i, url in enumerate(state.urls, start=1):
             if not str(url).startswith(("http://", "https://")):
-                errors.append(f"Akun {i}: bookmark_url harus diawali https://")
+                errors.append(f"Account {i}: page must start with https://")
     if state.timer and not (state.timer_hours and state.timer_hours > 0):
-        errors.append("Lama timer harus lebih dari 0 jam.")
+        errors.append("Timer must be more than 0 hours.")
     return errors
 
 
@@ -315,9 +315,9 @@ class RunTracker:
 # (select_character tidak ditampilkan lagi: Pakai skill memilih karakternya sendiri. Langkah select_character
 #  di manual.json lama dibuang saat dimuat ke editor — hasilnya sama.)
 MANUAL_ACTIONS = {
-    "use_skill": ("Pakai skill", [("target", ["1st", "2nd", "3rd", "4th"]), ("skill_index", [1, 2, 3, 4])]),
-    "select_summon": ("Buka menu summon", []),
-    "use_summon": ("Pakai summon", [("summon_index", [1, 2, 3, 4, 5, 6])]),
+    "use_skill": ("Use skill", [("target", ["1st", "2nd", "3rd", "4th"]), ("skill_index", [1, 2, 3, 4])]),
+    "select_summon": ("Open summon menu", []),
+    "use_summon": ("Use summon", [("summon_index", [1, 2, 3, 4, 5, 6])]),
     "quick_summon": ("Quick summon", []),
     "attack": ("Attack", []),
     "auto": ("Auto", []),
@@ -326,7 +326,7 @@ PARAM_LABELS = {"target": "karakter", "skill_index": "skill ke-", "summon_index"
 
 # "ally" (opsional, cuma Pakai skill): skill yang minta pilih karakter di popup "Select a Character".
 # Nomor 1–6 = urutan party di popup (atas 1 2 3, bawah 4 5 6). Satu target = angka, dua target = daftar.
-ALLY_CHOICES = [("Tanpa target", None)] + [(f"Target {n}", n) for n in range(1, 7)] + [
+ALLY_CHOICES = [("No target", None)] + [(f"Target {n}", n) for n in range(1, 7)] + [
     (f"Target {a}+{b}", [a, b]) for a in range(1, 7) for b in range(a + 1, 7)]
 
 
@@ -388,9 +388,9 @@ def lint_manual(steps):
     for i, step in enumerate(steps, start=1):
         action = step["action"]
         if action == "use_summon" and not any(s["action"] == "select_summon" for s in steps[:i - 1]):
-            problems.append((i, "Buka menu summon dulu sebelum Pakai summon"))
+            problems.append((i, "Open summon menu before Use summon"))
     if not steps:
-        problems.append((0, "Belum ada langkah"))
+        problems.append((0, "No steps yet"))
     return problems
 
 

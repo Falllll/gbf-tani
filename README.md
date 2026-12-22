@@ -113,7 +113,7 @@ Firefox), and different browsers can be mixed.
 
 The browser must be started with a DevTools port, otherwise the bot can't connect to it.
 
-**Easiest:** open the [GUI](#gui), switch on background mode and click **Buka** for each account —
+**Easiest:** open the [GUI](#gui), switch on background mode and click **Open** for each account —
 it starts the browser with the right port and its own profile, replacing steps 1–2 below.
 The manual way:
 
@@ -318,31 +318,23 @@ cause of failed detection.
 python gui.py
 ```
 
-One window, dark navy theme:
+One window, dark navy theme, in English:
 
-- **Akun** — background switch, number of accounts, and one card per account: raid (picked by
-  name from `data.json`); in background mode also the browser, the page (`bookmark_url`), a
-  *jalan* switch, a live connection badge (*Terhubung* / *Tab GBF belum ada* / *Belum dibuka*)
-  and a **Buka** button. Browser choices:
-  - **your own shortcuts** that already use `--remote-debugging-port` (Desktop, Start Menu,
-    taskbar) — picked automatically for the account whose port matches (9222 → account 1, …)
-    and opened as they are, so the same browser, profile and login are used;
-  - or an installed Chrome / Edge / Brave / Iron (*profil bot*), opened with that account's port
-    and a new profile in `profiles\akunN` (log in once; the login is kept), or any `.exe`.
-
-  If the port is already open, nothing new is opened (only a GBF tab, if none is open yet).
-- **Battle & Sesi** — full auto, fast refresh, timer in hours, humanizer. With full auto off, a
-  **manual step editor** appears: pick each step (use skill, open summon menu, use summon, quick
-  summon, attack, auto) and its character / skill / summon number — plus the skill's target
-  character, if any — from dropdowns, reorder or delete steps, toggle refresh, or load
-  `example.json`. Saving writes `manual.json`.
-- **Setup & Cek** — the setup steps for the current mode and a **Cek sekarang** button that checks
-  without clicking anything: files present, config valid, the game windows found and the `R`
-  bookmark visible in each (normal mode), or a browser with a game tab on every port
-  (background mode).
-- **Log bot** (right) — live log and run count + status per account (running, resting, captcha,
-  stopped). **Start bot** saves `config.json` first (same layout as the example); **Stop** works
-  like Ctrl+C, so the run summary is still printed.
+- **Mode** — *Raid & Quest* (everything below) or *Solomonis Evoking* (coming soon).
+- **Accounts** — background mode switch, number of accounts and, in background mode, which ones
+  run (buttons 1–8). One card per running account: raid (searchable list from `data.json`) and,
+  in background mode, browser, page (`bookmark_url`), a live badge (*Connected* / *No GBF tab* /
+  *Not open*) and **Open**. Browser choices: your own shortcuts that use
+  `--remote-debugging-port` (picked automatically by port: 9222 → account 1, …, opened as they
+  are, so profile and login stay), or an installed Chrome / Edge / Brave / Iron with a new bot
+  profile in `profiles\akunN`, or any `.exe`. If the port is already open nothing new is opened.
+- **Battle** — full auto, fast refresh, timer (hours), humanizer. With full auto off, a **manual
+  step editor** appears (use skill + optional target, summon, attack, auto…); saving writes
+  `manual.json`.
+- **Setup** — short setup guide and **Run check** (files, config, game windows and bookmark `R`,
+  or a browser with a GBF tab on every port). Nothing gets clicked.
+- **Bot log** (right) — live log and runs per account. **Start** saves `config.json` first;
+  **Stop** works like Ctrl+C, so the run summary is still printed.
 
 The bot itself runs as a separate process with exactly the same flow as `python main.py`.
 
@@ -417,8 +409,9 @@ gbf-tani/
     │   ├── popups.py        # raid popups, pending battle, captcha, result, summon select
     │   └── party.py         # skills & summons (pixel offsets)
     ├── gui/                 # GUI (CustomTkinter)
-    │   ├── app.py           # main window: Akun / Battle & Sesi / Setup & Cek + log
+    │   ├── app.py           # main window: modes, Accounts / Battle / Setup + log
     │   ├── theme.py         # colours and styled widgets
+    │   ├── widgets.py       # searchable picker (raid list)
     │   ├── model.py         # config.json ⇄ form, log → run count per account
     │   ├── runner.py        # runs the bot as a separate process, Start / Stop
     │   ├── browsers.py      # your DevTools shortcuts + installed browsers, opens one per account

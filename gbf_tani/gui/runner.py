@@ -74,5 +74,5 @@ class BotRunner:
         try:
             proc.wait(timeout=STOP_TIMEOUT)
         except subprocess.TimeoutExpired:
-            self.lines.put(("line", f"⚠️ Bot tidak berhenti dalam {STOP_TIMEOUT} detik → dimatikan paksa"))
+            self.lines.put(("line", f"⚠️ Bot did not stop within {STOP_TIMEOUT} s → killed"))
             proc.kill()

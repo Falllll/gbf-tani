@@ -37,9 +37,9 @@ PORT_POLL_SECONDS = 2.5
 OPEN_TIMEOUT = 20  # detik nunggu port browser kebuka setelah klik Buka
 
 PORT_PILL = {  # hasil tab_status → (teks, status warna)
-    "game": ("● Terhubung", "Jalan"),
-    "open": ("● Tab GBF belum ada", "Captcha"),
-    "closed": ("○ Belum dibuka", "Siap"),
+    "game": ("● Connected", "Jalan"),
+    "open": ("● No GBF tab", "Captcha"),
+    "closed": ("○ Not open", "Siap"),
 }
 
 
@@ -73,11 +73,14 @@ class App(ctk.CTk):
         self._watch = (self.form.background, self.form.account_count)  # dibaca thread cek port (bukan widget Tk)
 
         self.grid_columnconfigure(0, weight=1)
-        self.grid_rowconfigure(2, weight=1)
+        self.grid_rowconfigure(3, weight=1)
         self._build_header()
         self._build_status_card()
+        self._build_mode_bar()
         self._build_main()
+        self._build_solomonis()
         self._build_bottom_bar()
+        self._show_mode("farm")
 
         self._show_view("akun")
         self.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -95,29 +98,78 @@ class App(ctk.CTk):
         title.grid(row=0, column=0, sticky="w")
         t.label(title, "GBF-TANI", size=26, weight="bold").pack(anchor="w")
         t.caps(title, "Granblue Fantasy farming bot", color=t.TEAL).pack(anchor="w")
-        self.header_pill = t.pill(bar, "○ BERHENTI", "Berhenti")
+        self.header_pill = t.pill(bar, "○ STOPPED", "Berhenti")
         self.header_pill.grid(row=0, column=2, sticky="e", padx=(0, 14))
         self.time_label = ctk.CTkLabel(bar, text="00:00:00", text_color=t.TEXT, font=t.font(20, "bold", mono=True))
         self.time_label.grid(row=0, column=3, sticky="e")
 
     def _build_status_card(self):
         card = t.panel(self)
-        card.grid(row=1, column=0, sticky="ew", padx=16, pady=(0, 12))
+        card.grid(row=1, column=0, sticky="ew", padx=16, pady=(0, 10))
         card.grid_columnconfigure(0, weight=1)
         left = ctk.CTkFrame(card, fg_color="transparent")
         left.grid(row=0, column=0, sticky="w", padx=16, pady=10)
-        t.caps(left, "Status bot").pack(anchor="w")
+        t.caps(left, "Status").pack(anchor="w")
         line = ctk.CTkFrame(left, fg_color="transparent")
         line.pack(anchor="w", pady=(2, 0))
-        self.status_text = t.label(line, "Siap dijalankan.", color=t.TEAL, size=14)
+        self.status_text = t.label(line, "Ready.", color=t.TEAL, size=14)
         self.status_text.pack(side="left")
         self.summary_text = t.label(line, "", color=t.MUTED, size=12)
         self.summary_text.pack(side="left", padx=(14, 0))
-        t.secondary(card, "Cek setup", self._check_from_header, width=140, height=32).grid(row=0, column=1, padx=16)
+        t.secondary(card, "Check setup", self._check_from_header, width=140, height=32).grid(row=0, column=1, padx=16)
+
+    def _build_mode_bar(self):
+        """Pilih mode bot. Tombol ringkas berjejer ke kanan — mode baru tinggal ditambah di MODES."""
+        bar = ctk.CTkFrame(self, fg_color="transparent")
+        bar.grid(row=2, column=0, sticky="ew", padx=18, pady=(0, 10))
+        t.caps(bar, "Mode").pack(side="left", padx=(0, 10))
+        self.modes = {}
+        for key, title in (("farm", "Raid & Quest"), ("solomonis", "Solomonis Evoking")):
+            btn = t.segment(bar, title, lambda k=key: self._show_mode(k))
+            btn.configure(height=32, width=10)
+            btn.pack(side="left", padx=(0, 6))
+            self.modes[key] = btn
+
+    def _show_mode(self, key):
+        self.mode = key
+        for name, btn in self.modes.items():
+            t.style_segment(btn, name == key)
+        if key == "farm":
+            self.solomonis_panel.grid_remove()
+            self.main_area.grid()
+        else:
+            self.main_area.grid_remove()
+            self.solomonis_panel.grid()
+        if not self.runner.running():
+            self.start_button.configure(state="normal" if key == "farm" else "disabled",
+                                        fg_color=t.ACCENT if key == "farm" else "#2c5c58")
+
+    def _build_solomonis(self):
+        panel = t.panel(self)
+        panel.grid(row=3, column=0, sticky="nsew", padx=16)
+        panel.grid_columnconfigure(0, weight=1)
+        self.solomonis_panel = panel
+        t.caps(panel, "Solomonis Evoking", color=t.GOLD).grid(row=0, column=0, sticky="w", padx=18, pady=(16, 0))
+        t.label(panel, "Coming soon", size=22, weight="bold").grid(row=1, column=0, sticky="w", padx=18)
+        t.label(panel, "Roguelike mode. Nodes change every run, so the bot reads the map each time.",
+                color=t.MUTED, size=12, wraplength=900).grid(row=2, column=0, sticky="w", padx=18, pady=(4, 12))
+        plan = t.inner(panel)
+        plan.grid(row=3, column=0, sticky="ew", padx=18)
+        t.caps(plan, "Plan").pack(anchor="w", padx=14, pady=(12, 4))
+        t.label(plan, "• Each node and buff has an icon.\n"
+                      "• Each account has a priority list; the bot picks the highest one on screen.\n"
+                      "• Unknown icons are saved so you can name them.",
+                size=12, wraplength=880).pack(anchor="w", padx=14, pady=(0, 12))
+        need = t.inner(panel)
+        need.grid(row=4, column=0, sticky="ew", padx=18, pady=(10, 16))
+        t.caps(need, "Needed first", color=t.GOLD).pack(anchor="w", padx=14, pady=(12, 4))
+        t.label(need, "Screenshots (Medium size) of the node map, the buff picker and each node type.", color=t.MUTED, size=12, wraplength=880).pack(
+            anchor="w", padx=14, pady=(0, 12))
 
     def _build_main(self):
         main = ctk.CTkFrame(self, fg_color="transparent")
-        main.grid(row=2, column=0, sticky="nsew", padx=16)
+        main.grid(row=3, column=0, sticky="nsew", padx=16)
+        self.main_area = main
         main.grid_columnconfigure(0, weight=6, uniform="main")
         main.grid_columnconfigure(1, weight=5, uniform="main")
         main.grid_rowconfigure(0, weight=1)
@@ -130,12 +182,12 @@ class App(ctk.CTk):
         tabs = ctk.CTkFrame(left, fg_color="transparent")
         tabs.grid(row=0, column=0, sticky="ew", padx=14, pady=(14, 8))
         self.segments = {}
-        for col, (key, text) in enumerate((("akun", "Akun"), ("battle", "Battle & Sesi"), ("setup", "Setup & Cek"))):
+        for col, (key, text) in enumerate((("akun", "Accounts"), ("battle", "Battle"), ("setup", "Setup"))):
             tabs.grid_columnconfigure(col, weight=1 if key != "akun" else 0)
             btn = t.segment(tabs, text, lambda k=key: self._show_view(k))
             btn.grid(row=0, column=col, sticky="ew", padx=(0 if col == 0 else 6, 0))
             if key == "akun":
-                btn.configure(width=90)
+                btn.configure(width=104)
             self.segments[key] = btn
         self.views = {}
         holder = ctk.CTkFrame(left, fg_color="transparent")
@@ -157,7 +209,7 @@ class App(ctk.CTk):
         head = ctk.CTkFrame(right, fg_color="transparent")
         head.grid(row=0, column=0, sticky="ew", padx=16, pady=(14, 6))
         t.caps(head, "Activity").pack(anchor="w")
-        t.label(head, "Log bot", size=20, weight="bold").pack(anchor="w")
+        t.label(head, "Bot log", size=20, weight="bold").pack(anchor="w")
         self.cards = ctk.CTkFrame(right, fg_color="transparent")
         self.cards.grid(row=1, column=0, sticky="ew", padx=16, pady=(0, 8))
         self.log_box = t.textbox(right)
@@ -165,28 +217,28 @@ class App(ctk.CTk):
         self.log_box.configure(state="disabled")
         foot = ctk.CTkFrame(right, fg_color="transparent")
         foot.grid(row=3, column=0, sticky="ew", padx=16, pady=(6, 12))
-        t.chip_button(foot, "Bersihkan log", self._clear_log).pack(side="left")
-        t.chip_button(foot, "Salin log", self._copy_log).pack(side="left", padx=6)
-        self.total_label = t.label(foot, "Total run: 0", color=t.MUTED, size=12)
+        t.chip_button(foot, "Clear", self._clear_log).pack(side="left")
+        t.chip_button(foot, "Copy", self._copy_log).pack(side="left", padx=6)
+        self.total_label = t.label(foot, "Total runs: 0", color=t.MUTED, size=12)
         self.total_label.pack(side="right")
         self._render_cards()
 
     def _build_bottom_bar(self):
         bar = t.panel(self)
-        bar.grid(row=3, column=0, sticky="ew", padx=16, pady=12)
+        bar.grid(row=4, column=0, sticky="ew", padx=16, pady=12)
         bar.grid_columnconfigure(0, weight=1)
         left = ctk.CTkFrame(bar, fg_color="transparent")
         left.grid(row=0, column=0, sticky="w", padx=16, pady=10)
         t.caps(left, "Config", color=t.GOLD).pack(anchor="w")
-        self.save_label = t.label(left, "config.json disimpan otomatis setiap Start.", color=t.MUTED, size=12)
+        self.save_label = t.label(left, "Saved automatically on Start.", color=t.MUTED, size=12)
         self.save_label.pack(anchor="w")
         buttons = ctk.CTkFrame(bar, fg_color="transparent")
         buttons.grid(row=0, column=1, sticky="e", padx=14, pady=10)
-        t.secondary(buttons, "Simpan config", self._save, width=140).pack(side="left")
+        t.secondary(buttons, "Save", self._save, width=140).pack(side="left")
         self.stop_button = t.secondary(buttons, "Stop", self._stop, width=110, text_color=t.RED)
         self.stop_button.pack(side="left", padx=8)
         self.stop_button.configure(state="disabled")
-        self.start_button = t.primary(buttons, "Start bot", self._start, width=150)
+        self.start_button = t.primary(buttons, "Start", self._start, width=150)
         self.start_button.pack(side="left")
 
     def _show_view(self, key):
@@ -205,10 +257,10 @@ class App(ctk.CTk):
 
         top = ctk.CTkFrame(view, fg_color="transparent")
         top.grid(row=0, column=0, sticky="ew", padx=8, pady=(4, 2))
-        t.switch(top, "Mode background (CDP)", self.v_background, self._on_accounts_change).pack(side="left")
+        t.switch(top, "Background mode", self.v_background, self._on_accounts_change).pack(side="left")
         t.menu(top, [str(i) for i in range(1, MAX_ACCOUNTS + 1)], self.v_count,
                lambda _: self._on_accounts_change(), width=64).pack(side="right")
-        t.label(top, "Jumlah akun", color=t.MUTED, size=12).pack(side="right", padx=8)
+        t.label(top, "Accounts", color=t.MUTED, size=12).pack(side="right", padx=8)
 
         self.accounts_hint = ctk.CTkFrame(view, fg_color="transparent")
         self.accounts_hint.grid(row=1, column=0, sticky="ew", padx=8, pady=(4, 6))
@@ -227,7 +279,7 @@ class App(ctk.CTk):
         if background:
             picker = ctk.CTkFrame(self.accounts_hint, fg_color="transparent")
             picker.pack(fill="x")
-            t.caps(picker, "Akun di-bot").pack(side="left", padx=(0, 10))
+            t.caps(picker, "Run").pack(side="left", padx=(0, 10))
             for index in range(1, self.form.account_count + 1):
                 # cukup nomornya: 8 akun tetap muat satu baris
                 btn = t.segment(picker, str(index), lambda n=index: self._toggle_account(n),
@@ -237,12 +289,9 @@ class App(ctk.CTk):
 
             row = ctk.CTkFrame(self.accounts_hint, fg_color="transparent")
             row.pack(fill="x", pady=(8, 0))
-            t.secondary(row, "Buka semua browser", self._open_all_browsers, width=170, height=32).pack(side="left")
-            t.label(row, "Akun 1 = port 9222, akun 2 = 9223, dst. Cuma akun yang di-bot yang ditampilkan "
-                         "dan dibuka.", color=t.MUTED, size=11, wraplength=300).pack(side="left", padx=10)
+            t.secondary(row, "Open all", self._open_all_browsers, width=110, height=32).pack(side="left")
         else:
-            t.label(self.accounts_hint, "Mode biasa: bot pakai mouse & layar. Akun 1 = jendela game paling kiri.\n"
-                                        "Finder / solo dipilih otomatis dari halaman bookmark R.",
+            t.label(self.accounts_hint, "Uses your mouse & screen. Account 1 = leftmost game window.",
                     color=t.MUTED, size=11).pack(side="left")
 
         shown = [i + 1 for i in range(self.form.account_count) if self.form.enabled[i] or not background]
@@ -254,7 +303,7 @@ class App(ctk.CTk):
         self._collect_rows()
         enabled = self.form.enabled
         if enabled[index - 1] and sum(enabled) == 1:
-            self._status("Minimal satu akun harus di-bot.", ok=False)
+            self._status("At least one account must run.", ok=False)
             return
         enabled[index - 1] = not enabled[index - 1]
         self._render_accounts()
@@ -273,23 +322,23 @@ class App(ctk.CTk):
         head = ctk.CTkFrame(card, fg_color="transparent")
         head.grid(row=0, column=0, columnspan=2, sticky="ew", padx=12, pady=(10, 6))
         widgets["card"] = card
-        widgets["name"] = t.label(head, f"Akun {index}", size=14, weight="bold")
+        widgets["name"] = t.label(head, f"Account {index}", size=14, weight="bold")
         widgets["name"].pack(side="left")
         if background:
             port = browsers.port_for_account(index)
             text, status = PORT_PILL[self.port_state.get(index, "closed")]
             widgets["pill"] = t.pill(head, f"{text} · :{port}", status)
             widgets["pill"].pack(side="left", padx=8)
-            widgets["open"] = t.secondary(head, "Buka", lambda n=index: self._open_browser(n), width=64, height=28)
+            widgets["open"] = t.secondary(head, "Open", lambda n=index: self._open_browser(n), width=64, height=28)
             widgets["open"].pack(side="right")
         else:
-            t.pill(head, "Jendela ke-%d dari kiri" % index, "Siap").pack(side="left", padx=8)
+            t.pill(head, "Window %d from left" % index, "Siap").pack(side="left", padx=8)
 
         values = list(self.raid_labels) or [raid.get()]
         if raid.get() not in values:
             values.insert(0, raid.get())
-        t.caps(card, "Raid finder", color=t.DIM).grid(row=1, column=0, sticky="w", padx=12)
-        SearchPicker(card, values, raid, title=f"Raid finder — Akun {index}", width=120).grid(
+        t.caps(card, "Raid", color=t.DIM).grid(row=1, column=0, sticky="w", padx=12)
+        SearchPicker(card, values, raid, title=f"Raid — account {index}", width=120).grid(
             row=1, column=1, sticky="ew", padx=(8, 12), pady=3)
 
         if background:
@@ -304,7 +353,7 @@ class App(ctk.CTk):
             widgets["caption"].grid(row=3, column=1, sticky="ew", padx=(10, 12))
             self.account_widgets[index] = widgets
             self._update_caption(index)
-            t.caps(card, "Halaman", color=t.DIM).grid(row=4, column=0, sticky="w", padx=12)
+            t.caps(card, "Page", color=t.DIM).grid(row=4, column=0, sticky="w", padx=12)
             t.entry(card, url, width=120, placeholder="bookmark_url").grid(row=4, column=1, sticky="ew",
                                                                             padx=(8, 12), pady=(3, 10))
         else:
@@ -315,7 +364,7 @@ class App(ctk.CTk):
         for (rid, _name), text in zip(self.raids, self.raid_labels):
             if rid == raid_id:
                 return text
-        return f"{raid_id} — (tidak ada di data.json)"
+        return f"{raid_id} — (not in data.json)"
 
     # ------------------------------------------------------------------ pilihan browser
     def _choices_for(self, index):
@@ -338,8 +387,8 @@ class App(ctk.CTk):
 
     def _on_browser_choice(self, index, value):
         if value == browsers.CUSTOM:
-            path = filedialog.askopenfilename(title=f"Pilih browser akun {index} (Chrome / Edge / Brave / Iron)",
-                                              filetypes=[("Browser", "*.exe"), ("Semua file", "*.*")])
+            path = filedialog.askopenfilename(title=f"Browser for account {index}",
+                                              filetypes=[("Browser", "*.exe"), ("All files", "*.*")])
             if not path:
                 self._collect_rows()
                 self._render_accounts()
@@ -368,11 +417,11 @@ class App(ctk.CTk):
             return
         choice = self._current_choice(index)
         if choice is None:
-            caption.configure(text="Browser tidak ketemu — pilih file .exe Chrome / Edge / Brave / Iron",
+            caption.configure(text="No browser found — pick an .exe",
                               text_color=t.RED)
         elif choice.kind == "shortcut" and choice.port != browsers.port_for_account(index):
-            caption.configure(text=f"Shortcut ini pakai port {choice.port}, akun {index} butuh port "
-                                   f"{browsers.port_for_account(index)}", text_color=t.RED)
+            caption.configure(text=f"Shortcut uses port {choice.port}, needs {browsers.port_for_account(index)}",
+                              text_color=t.RED)
         else:
             caption.configure(text=choice.caption(index), text_color=t.MUTED)
 
@@ -383,8 +432,8 @@ class App(ctk.CTk):
     def _on_shortcuts(self, found):
         self.shortcuts = found
         if found:
-            self._append_log(f"🔗 Ketemu {len(found)} shortcut browser dengan port DevTools: "
-                             + ", ".join(f"{c.label} → akun {browsers.account_for_port(c.port)}" for c in found))
+            self._append_log(f"🔗 Found {len(found)} browser shortcuts: "
+                             + ", ".join(f"{c.label} → account {browsers.account_for_port(c.port)}" for c in found))
         if self.v_background.get():
             self._collect_rows()
             self._show_all_shortcut_accounts()
@@ -418,7 +467,7 @@ class App(ctk.CTk):
             if "pill" in widgets:
                 text, status = PORT_PILL[state]
                 t.set_pill(widgets["pill"], f"{text} · :{browsers.port_for_account(index)}", status)
-                widgets["open"].configure(text="Buka" if state == "closed" else ("Tab GBF" if state == "open" else "✓"),
+                widgets["open"].configure(text="Open" if state == "closed" else ("Add tab" if state == "open" else "✓"),
                                           state="disabled" if state == "game" else "normal")
 
     # ------------------------------------------------------------------ buka browser
@@ -428,39 +477,38 @@ class App(ctk.CTk):
         url = self.form.urls[index - 1] or browsers.ASSIST_URL
         port = browsers.port_for_account(index)
         if choice is None:
-            self._status(f"Akun {index}: pilih browser dulu ({browsers.CUSTOM}).", ok=False)
+            self._status(f"Account {index}: pick a browser first.", ok=False)
             return
         if choice.kind == "shortcut" and choice.port != port:
-            self._status(f"Akun {index}: shortcut \"{choice.label}\" pakai port {choice.port}, butuh port {port}.",
+            self._status(f"Account {index}: shortcut uses port {choice.port}, needs {port}.",
                          ok=False)
             return
-        self._status(f"Akun {index}: membuka {choice.label}...")
+        self._status(f"Account {index}: opening {choice.label}...")
         threading.Thread(target=self._open_worker, args=(index, choice, url, port), daemon=True).start()
 
     def _open_worker(self, index, choice, url, port):
         state = browsers.tab_status(port)
         if state == "game":
-            self.after(0, lambda: self._status(f"Akun {index}: browser sudah kebuka & tab GBF ada (port {port})."))
+            self.after(0, lambda: self._status(f"Account {index}: already open (port {port})."))
             return
         if state == "closed":
             try:
                 browsers.launch(choice, index, url)
             except OSError as e:
-                error = f"Akun {index}: gagal membuka browser — {e}"
+                error = f"Account {index}: could not open browser — {e}"
                 self.after(0, lambda: self._status(error, ok=False))
                 return
             deadline = time.time() + OPEN_TIMEOUT
             while time.time() < deadline and (state := browsers.tab_status(port)) == "closed":
                 time.sleep(0.5)
         if state == "closed":
-            message, ok = (f"Akun {index}: port {port} belum kebuka. Kalau browser itu sudah jalan tanpa port, "
-                           "tutup semua jendelanya lalu klik Buka lagi."), False
+            message, ok = (f"Account {index}: port {port} didn't open. Close that browser completely and try again."), False
         else:
             if state == "open":
                 time.sleep(1.5)  # beri waktu halaman awal shortcut kebuka dulu
                 if browsers.tab_status(port) == "open":
                     browsers.open_tab(port, url)
-            message, ok = f"Akun {index}: browser siap di port {port} ({choice.label}).", True
+            message, ok = f"Account {index}: ready on port {port}.", True
         self.after(0, lambda: self._status(message, ok=ok))
 
     def _open_all_browsers(self):
@@ -514,9 +562,9 @@ class App(ctk.CTk):
         battle.grid(row=0, column=0, sticky="ew", padx=8, pady=(4, 6))
         t.caps(battle, "Battle").pack(anchor="w", padx=14, pady=(12, 6))
         t.switch(battle, "Full auto", self.v_full_auto, self._toggle_manual).pack(anchor="w", padx=14)
-        t.label(battle, "Mati = jalankan langkah di manual.json.", color=t.MUTED, size=11).pack(anchor="w", padx=60)
+        t.label(battle, "Off = run the manual steps.", color=t.MUTED, size=11).pack(anchor="w", padx=60)
         t.switch(battle, "Fast refresh", self.v_fast_refresh).pack(anchor="w", padx=14, pady=(10, 0))
-        t.label(battle, "Full auto: langsung back 0.5–1 detik setelah auto, cocok buat skill dengan animasi lama.",
+        t.label(battle, "Press back right after auto (skips long animations).",
                 color=t.MUTED, size=11, wraplength=380).pack(anchor="w", padx=60, pady=(0, 12))
 
         self.manual_card = t.inner(view)
@@ -525,23 +573,23 @@ class App(ctk.CTk):
 
         session = t.inner(view)
         session.grid(row=2, column=0, sticky="ew", padx=8, pady=6)
-        t.caps(session, "Sesi").pack(anchor="w", padx=14, pady=(12, 6))
+        t.caps(session, "Session").pack(anchor="w", padx=14, pady=(12, 6))
         row = ctk.CTkFrame(session, fg_color="transparent")
         row.pack(anchor="w", padx=14)
-        t.switch(row, "Timer, berhenti setelah", self.v_timer).pack(side="left")
+        t.switch(row, "Stop after", self.v_timer).pack(side="left")
         t.entry(row, self.v_hours, width=60).pack(side="left", padx=8)
-        t.label(row, "jam jalan", color=t.MUTED, size=12).pack(side="left")
-        t.label(session, "Contoh 2 atau 1.5. Waktu istirahat humanizer tidak dihitung.",
+        t.label(row, "hours", color=t.MUTED, size=12).pack(side="left")
+        t.label(session, "Rest time isn't counted.",
                 color=t.MUTED, size=11).pack(anchor="w", padx=60)
         t.switch(session, "Humanizer", self.v_humanizer).pack(anchor="w", padx=14, pady=(10, 0))
-        t.label(session, "Jalan 30–60 menit, istirahat 30–60 menit, acak tiap kali.",
+        t.label(session, "Run 30–60 min, rest 30–60 min.",
                 color=t.MUTED, size=11).pack(anchor="w", padx=60, pady=(0, 12))
 
         revive = t.inner(view)
         revive.grid(row=3, column=0, sticky="ew", padx=8, pady=6)
-        t.caps(revive, "Otomatis").pack(anchor="w", padx=14, pady=(12, 4))
-        t.label(revive, "• Finder / solo dipilih dari halaman yang kebuka (Backup Requests = finder).\n"
-                        "• Party wipe di full auto → revive Salute / Rejoin sampai game tidak nawarin lagi.",
+        t.caps(revive, "Automatic").pack(anchor="w", padx=14, pady=(12, 4))
+        t.label(revive, "• Finder or solo is picked from the open page.\n"
+                        "• Party wipe (full auto) → revive with Salute / Rejoin.",
                 color=t.MUTED, size=12, wraplength=420).pack(anchor="w", padx=14, pady=(0, 12))
 
     # ------------------------------------------------------------------ editor manual.json
@@ -549,20 +597,19 @@ class App(ctk.CTk):
         card.grid_columnconfigure(0, weight=1)
         head = ctk.CTkFrame(card, fg_color="transparent")
         head.grid(row=0, column=0, sticky="ew", padx=14, pady=(12, 2))
-        t.caps(head, "Langkah manual · manual.json", color=t.GOLD).pack(side="left")
-        t.chip_button(head, "Muat ulang", self._reload_manual).pack(side="right")
-        t.chip_button(head, "Pakai contoh", self._example_manual).pack(side="right", padx=6)
-        t.label(card, "Dijalankan urut dari atas tiap battle. Pakai skill otomatis membuka karakternya dulu; "
-                      "Pakai summon butuh Buka menu summon sebelumnya.", color=t.MUTED, size=11,
+        t.caps(head, "Manual steps", color=t.GOLD).pack(side="left")
+        t.chip_button(head, "Reload", self._reload_manual).pack(side="right")
+        t.chip_button(head, "Use example", self._example_manual).pack(side="right", padx=6)
+        t.label(card, "Run top to bottom every battle.", color=t.MUTED, size=11,
                 wraplength=430).grid(row=1, column=0, sticky="w", padx=14)
         self.v_manual_refresh = ctk.BooleanVar(value=self.manual_refresh)
-        t.switch(card, "Refresh (klik Reload) setelah aksi", self.v_manual_refresh).grid(
+        t.switch(card, "Reload after each step", self.v_manual_refresh).grid(
             row=2, column=0, sticky="w", padx=14, pady=(8, 6))
         self.manual_rows = ctk.CTkFrame(card, fg_color="transparent")
         self.manual_rows.grid(row=3, column=0, sticky="ew", padx=10)
         foot = ctk.CTkFrame(card, fg_color="transparent")
         foot.grid(row=4, column=0, sticky="ew", padx=14, pady=(6, 4))
-        t.secondary(foot, "+ Tambah langkah", self._add_step, width=150, height=30).pack(side="left")
+        t.secondary(foot, "+ Add step", self._add_step, width=150, height=30).pack(side="left")
         self.manual_lint = t.label(card, "", color=t.GOLD, size=11, wraplength=430)
         self.manual_lint.grid(row=5, column=0, sticky="w", padx=14, pady=(2, 12))
         self._render_manual()
@@ -632,11 +679,11 @@ class App(ctk.CTk):
             if step["action"] == "use_skill":
                 # skill yang minta pilih karakter (popup "Select a Character"): Target 1–6 / dua target
                 row["ally_var"] = ctk.StringVar()
-                t.label(row["line2"], "↳ target karakter", color=t.DIM, size=11, width=120).pack(
+                t.label(row["line2"], "↳ target", color=t.DIM, size=11, width=60).pack(
                     side="left", padx=(30, 6))
                 t.menu(row["line2"], [label for label, _ in ALLY_CHOICES], row["ally_var"],
                        lambda value, r=row: self._set_step_ally(r, value), width=130).pack(side="left")
-                t.label(row["line2"], "urutan party: atas 1 2 3, bawah 4 5 6", color=t.DIM, size=10).pack(
+                t.label(row["line2"], "party order: 1 2 3 / 4 5 6", color=t.DIM, size=10).pack(
                     side="left", padx=8)
                 row["line2"].pack(fill="x", pady=(3, 2))
             else:
@@ -654,7 +701,7 @@ class App(ctk.CTk):
 
     def _refresh_manual_lint(self):
         problems = lint_manual(self.manual_steps)
-        self.manual_lint.configure(text="\n".join(f"⚠ Langkah {n}: {msg}" if n else f"⚠ {msg}"
+        self.manual_lint.configure(text="\n".join(f"⚠ Step {n}: {msg}" if n else f"⚠ {msg}"
                                                   for n, msg in problems))
 
     def _set_step_action(self, row, action):
@@ -705,32 +752,31 @@ class App(ctk.CTk):
         self.manual_refresh, self.manual_steps, self.manual_extra = load_manual()
         self.v_manual_refresh.set(self.manual_refresh)
         self._render_manual()
-        self._status("manual.json dimuat ulang (langkah Pilih karakter dibuang — Pakai skill memilih sendiri).")
+        self._status("manual.json reloaded.")
 
     def _example_manual(self):
         refresh, steps, _extra = load_manual("example.json")
         self.manual_steps = steps
         self.v_manual_refresh.set(refresh)
         self._render_manual()
-        self._status("Contoh dari example.json dipasang — klik Simpan config untuk menyimpan ke manual.json.")
+        self._status("Example loaded — click Save to keep it.")
 
     # ================================================================== view Setup & Cek
     def _build_setup_view(self, view):
         view.grid_columnconfigure(0, weight=1)
         view.grid_rowconfigure(1, weight=3)
         view.grid_rowconfigure(3, weight=2)
-        t.caps(view, "Panduan setup").grid(row=0, column=0, sticky="w", padx=10, pady=(4, 4))
+        t.caps(view, "Setup guide").grid(row=0, column=0, sticky="w", padx=10, pady=(4, 4))
         self.guide_box = t.textbox(view, mono=False, size=12)
         self.guide_box.grid(row=1, column=0, sticky="nsew", padx=8)
         head = ctk.CTkFrame(view, fg_color="transparent")
         head.grid(row=2, column=0, sticky="ew", padx=10, pady=(10, 4))
-        t.caps(head, "Hasil cek").pack(side="left")
-        self.check_button = t.secondary(head, "Cek sekarang", self._run_checks, width=130, height=30)
+        t.caps(head, "Check").pack(side="left")
+        self.check_button = t.secondary(head, "Run check", self._run_checks, width=130, height=30)
         self.check_button.pack(side="right")
         self.check_box = t.textbox(view, mono=False, size=12)
         self.check_box.grid(row=3, column=0, sticky="nsew", padx=8, pady=(0, 4))
-        self._set_text(self.check_box, "Tekan \"Cek sekarang\". Tidak ada yang diklik — cuma lihat layar / "
-                                        "tanya browser, pakai isi form sekarang.")
+        self._set_text(self.check_box, "Click \"Run check\". Nothing gets clicked.")
         self._refresh_guide()
 
     def _refresh_guide(self):
@@ -744,14 +790,14 @@ class App(ctk.CTk):
 
     def _run_checks(self):
         state = self._collect_state()
-        self.check_button.configure(state="disabled", text="Mengecek...")
-        self._set_text(self.check_box, "Mengecek...")
+        self.check_button.configure(state="disabled", text="Checking...")
+        self._set_text(self.check_box, "Checking...")
 
         def work():
             try:
                 results = checks.run_all(state)
             except Exception as e:  # noqa: BLE001 — tampilkan saja, jangan bikin GUI crash
-                results = [("err", f"Cek gagal: {e}")]
+                results = [("err", f"Check failed: {e}")]
             self.after(0, lambda: self._show_checks(results))
 
         threading.Thread(target=work, daemon=True).start()
@@ -760,9 +806,9 @@ class App(ctk.CTk):
         icons = {"ok": "✅", "warn": "⚠️", "err": "❌", "info": "ℹ️"}
         text = "\n".join(f"{icons[level]} {message}" for level, message in results)
         problems = sum(level in ("err", "warn") for level, _ in results)
-        text += "\n\n" + ("Semua aman, siap Start." if not problems else f"Ada {problems} hal yang perlu dicek.")
+        text += "\n\n" + ("All good." if not problems else f"{problems} issue(s) to fix.")
         self._set_text(self.check_box, text)
-        self.check_button.configure(state="normal", text="Cek sekarang")
+        self.check_button.configure(state="normal", text="Run check")
 
     # ================================================================== simpan / start / stop
     def _collect_state(self):
@@ -789,11 +835,11 @@ class App(ctk.CTk):
         errors = validate(state, self.raids)
         if errors:
             self._status(" · ".join(errors), ok=False)
-            self._append_log("❌ Config belum valid:\n   " + "\n   ".join(errors))
+            self._append_log("❌ Config not valid:\n   " + "\n   ".join(errors))
             self._show_view("akun")
             return False
         if not state.full_auto and not self.manual_steps:
-            self._status("Full auto mati tapi langkah manual masih kosong (tab Battle & Sesi).", ok=False)
+            self._status("Full auto is off but there are no manual steps.", ok=False)
             self._show_view("battle")
             return False
         try:
@@ -801,46 +847,50 @@ class App(ctk.CTk):
             if not state.full_auto:
                 save_manual(self.v_manual_refresh.get(), self.manual_steps, self.manual_extra)
         except OSError as e:
-            self._status(f"Gagal menyimpan: {e}", ok=False)
+            self._status(f"Could not save: {e}", ok=False)
             return False
         if not quiet:
-            note = " — berlaku saat bot start berikutnya" if self.runner.running() else ""
+            note = " — applies on next start" if self.runner.running() else ""
             saved = "config.json" if state.full_auto else "config.json & manual.json"
-            self._status(f"{saved} tersimpan{note}.")
+            self._status(f"{saved} saved{note}.")
         return True
 
     def _start(self):
+        if getattr(self, "mode", "farm") != "farm":
+            return
         if self.runner.running() or not self._save(quiet=True):
             return
-        self._status("config.json tersimpan, bot dijalankan.")
+        self._status("Saved. Bot started.")
         self.tracker = RunTracker()
         self._render_cards()
         self._append_log("—" * 48)
         try:
             self.runner.start()
         except OSError as e:
-            self._append_log(f"❌ Bot gagal dijalankan: {e}")
+            self._append_log(f"❌ Could not start the bot: {e}")
             return
         self.started_at = time.time()
         self._set_running(True)
 
     def _stop(self):
         if self.runner.running():
-            self._append_log("⏹️ Minta bot berhenti...")
+            self._append_log("⏹️ Stopping...")
             self.stop_button.configure(state="disabled")
-            self.status_text.configure(text="Menghentikan bot...", text_color=t.GOLD)
+            self.status_text.configure(text="Stopping...", text_color=t.GOLD)
             self.runner.stop()
 
     def _set_running(self, running):
         self.start_button.configure(state="disabled" if running else "normal",
                                     fg_color="#2c5c58" if running else t.ACCENT)
         self.stop_button.configure(state="normal" if running else "disabled")
+        if not running and getattr(self, "mode", "farm") != "farm":
+            self.start_button.configure(state="disabled", fg_color="#2c5c58")
         if running:
-            t.set_pill(self.header_pill, "● JALAN", "Jalan")
-            self.status_text.configure(text="Bot jalan.", text_color=t.TEAL)
+            t.set_pill(self.header_pill, "● RUNNING", "Jalan")
+            self.status_text.configure(text="Running.", text_color=t.TEAL)
         else:
-            t.set_pill(self.header_pill, "○ BERHENTI", "Berhenti")
-            self.status_text.configure(text="Bot berhenti. Siap dijalankan lagi.", text_color=t.MUTED)
+            t.set_pill(self.header_pill, "○ STOPPED", "Berhenti")
+            self.status_text.configure(text="Stopped.", text_color=t.MUTED)
 
     # ================================================================== log & rekap
     def _render_cards(self):
@@ -848,7 +898,7 @@ class App(ctk.CTk):
             child.destroy()
         accounts = self.tracker.accounts
         if not accounts:
-            t.label(self.cards, "Rekap run per akun muncul setelah bot start.", color=t.DIM, size=12).grid(
+            t.label(self.cards, "Runs per account show up here.", color=t.DIM, size=12).grid(
                 row=0, column=0, columnspan=4, sticky="w")
         # kartu ringkas 4 per baris (8 akun = 2 baris), supaya log tetap lega.
         # Status selain "Jalan" (captcha, istirahat, error) → titik & garis tepi berwarna + namanya.
@@ -865,14 +915,15 @@ class App(ctk.CTk):
             card.grid(row=position // per_row, column=position % per_row, padx=(0, 6), pady=3, sticky="ew")
             card.grid_columnconfigure(0, weight=1)
             # kartu sempit: status khusus ditulis pendek "#4 CAPTCHA" supaya tidak terpotong
-            t.caps(card, f"#{index} {status}" if special else f"Akun {index}", color=fg if special else t.MUTED
+            t.caps(card, f"#{index} {t.STATUS_LABEL[status]}" if special else f"Account {index}",
+                   color=fg if special else t.MUTED
                    ).grid(row=0, column=0, sticky="w", padx=(10, 0), pady=(6, 0))
             if not special:
                 ctk.CTkLabel(card, text="●", text_color=fg, width=10, font=t.font(11)).grid(
                     row=0, column=1, sticky="e", padx=(4, 10), pady=(6, 0))
             t.label(card, f"{info['runs']} run", size=15, weight="bold").grid(
                 row=1, column=0, columnspan=2, sticky="w", padx=(10, 0), pady=(0, 6))
-        self.total_label.configure(text=f"Total run: {self.tracker.total_runs()}")
+        self.total_label.configure(text=f"Total runs: {self.tracker.total_runs()}")
 
     def _append_log(self, text):
         self.log_box.configure(state="normal")
@@ -891,7 +942,7 @@ class App(ctk.CTk):
     def _copy_log(self):
         self.clipboard_clear()
         self.clipboard_append(self.log_box.get("1.0", "end-1c"))
-        self._status("Log disalin ke clipboard.")
+        self._status("Log copied.")
 
     @staticmethod
     def _set_text(box, text):
@@ -914,7 +965,7 @@ class App(ctk.CTk):
             else:
                 self.tracker.finish()
                 changed = True
-                self._append_log(f"⏹️ Bot berhenti (kode keluar {value})")
+                self._append_log(f"⏹️ Bot stopped (exit code {value})")
                 self._set_running(False)
                 if self._closing:
                     self.destroy()
@@ -932,12 +983,12 @@ class App(ctk.CTk):
     def _refresh_summary(self):
         try:
             n = int(self.v_count.get())
-            parts = ["Background (CDP)" if self.v_background.get() else "Mouse & layar", f"{n} akun",
+            parts = ["Background" if self.v_background.get() else "Mouse & screen", f"{n} accounts",
                      "full auto" if self.v_full_auto.get() else "manual"]
             if self.v_humanizer.get():
                 parts.append("humanizer")
             if self.v_timer.get():
-                parts.append(f"timer {self.v_hours.get()} jam")
+                parts.append(f"timer {self.v_hours.get()} h")
             self.summary_text.configure(text=" · ".join(parts))
         except (ValueError, AttributeError):
             pass

@@ -24,7 +24,7 @@ from gbf_tani.gui.model import ASSIST_URL, app_dir  # noqa: F401 (ASSIST_URL dip
 BASE_PORT = 9222
 GAME_HOST = "granbluefantasy.jp"
 SETTINGS_FILE = "gui_settings.json"
-CUSTOM = "Pilih file .exe..."
+CUSTOM = "Pick .exe..."
 
 FLAGS = (
     "--disable-backgrounding-occluded-windows",
@@ -73,9 +73,8 @@ class Choice:
     def caption(self, index):
         """Keterangan kecil di bawah dropdown."""
         if self.kind == "shortcut":
-            where = self.profile or "profil bawaan shortcut"
-            return f"Shortcut kamu · port {self.port} · {where}"
-        return f"Profil bot: profiles\\akun{index} · port {port_for_account(index)}"
+            return f"Your shortcut · port {self.port}" + (f" · {self.profile}" if self.profile else "")
+        return f"Bot profile: profiles\\akun{index} · port {port_for_account(index)}"
 
 
 def _registry_path(exe):
@@ -110,7 +109,7 @@ def find_browsers():
                          if os.path.isfile(os.path.join(root, rel))), None)
         if path and os.path.normcase(path) not in seen:
             seen.add(os.path.normcase(path))
-            found.append(Choice("exe", path, f"{name} (profil bot)"))
+            found.append(Choice("exe", path, f"{name} (bot profile)"))
     return found
 
 

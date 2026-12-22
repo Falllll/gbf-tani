@@ -11,7 +11,7 @@ class SearchPicker(ctk.CTkFrame):
     di-scroll pakai mouse (dropdown bawaan Windows tidak bisa di-scroll kalau isinya banyak).
     """
 
-    def __init__(self, master, values, variable, command=None, title="Pilih", width=200):
+    def __init__(self, master, values, variable, command=None, title="Pick", width=200):
         super().__init__(master, width=width, height=32, corner_radius=8, fg_color="#123044")
         self.grid_columnconfigure(0, weight=1)
         self.button = ctk.CTkButton(self, textvariable=variable, command=self._open, height=32, corner_radius=8,
@@ -48,13 +48,13 @@ class SearchPicker(ctk.CTkFrame):
         query = ctk.StringVar()
         search = ctk.CTkEntry(popup, textvariable=query, height=34, corner_radius=8, fg_color=t.INNER,
                               border_color=t.PANEL_BORDER, text_color=t.TEXT, font=t.font(13),
-                              placeholder_text="Cari nama atau nomor raid...")
+                              placeholder_text="Search name or number...")
         search.pack(fill="x", padx=10, pady=(10, 6))
         listing = ctk.CTkScrollableFrame(popup, fg_color=t.INNER, corner_radius=8, border_width=1,
                                          border_color=t.PANEL_BORDER, scrollbar_button_color=t.PANEL_BORDER,
                                          scrollbar_button_hover_color=t.DIM)
         listing.pack(fill="both", expand=True, padx=10, pady=(0, 10))
-        empty = t.label(listing, "Tidak ada yang cocok.", color=t.DIM, size=12)
+        empty = t.label(listing, "No match.", color=t.DIM, size=12)
 
         current = self.variable.get()
         rows = []

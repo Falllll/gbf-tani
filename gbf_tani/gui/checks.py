@@ -15,67 +15,46 @@ BASE_PORT = 9222
 GAME_HOST = "granbluefantasy.jp"
 BOOKMARK_TEMPLATE = os.path.join("assets", "button", "bookmark.png")
 
-GUIDE_NORMAL = """MODE BIASA (bot pakai mouse & layar)
+GUIDE_NORMAL = """NORMAL MODE (uses your mouse & screen)
 
-1. Game Window Size: Medium (menu game → Settings).
-2. Browser pakai tema gelap (dark mode), bookmark bar ditampilkan.
-3. Bikin bookmark bernama persis  R  yang buka halaman kerja bot:
-     • Backup Requests (raid finder)  → bot mode finder
-     • halaman pilih summon quest     → bot mode solo
-4. Tab game harus jadi tab aktif dan jendelanya jangan ketutup window lain.
-5. Multi akun: satu jendela browser per akun, berjejer. Akun 1 = jendela paling kiri.
-6. Jangan geser jendela & jangan pakai mouse selama bot jalan.
-   Darurat: gerakkan mouse ke pojok layar → bot berhenti."""
+1. Game: Window Size = Medium.
+2. Browser: dark theme, bookmarks bar visible.
+3. Bookmark named  R  → the page the bot works from:
+   • Backup Requests = finder
+   • quest summon page = solo
+4. Game tab active, window not covered.
+5. Several accounts: one window each, side by side.
+6. Don't touch the mouse while it runs.
+   Emergency stop: move the mouse to a screen corner."""
 
-GUIDE_BACKGROUND = """MODE BACKGROUND (CDP — PC tetap bisa dipakai)
+GUIDE_BACKGROUND = """BACKGROUND MODE (you can keep using your PC)
 
-CARA GAMPANG (disarankan):
-1. Tab Akun → tiap akun pilih browser:
-   • shortcut kamu yang sudah pakai --remote-debugging-port (otomatis kepilih
-     kalau port-nya cocok: 9222 = akun 1, 9223 = akun 2, ...) → browser, profil
-     & login lama tetap dipakai
-   • atau Chrome / Edge / Brave / Iron "(profil bot)" → profil baru di profiles\\akunN
-2. Klik Buka (atau "Buka semua browser"). Status akun berubah jadi "Terhubung"
-   kalau tab GBF sudah kebuka.
-3. Profil bot baru: login GBF sekali & set Window Size: Medium. Login tersimpan.
-4. Jendela boleh ketutup window lain, tapi jangan di-minimize. Firefox tidak bisa.
-
-CARA MANUAL (kalau sudah punya shortcut sendiri):
-1. Bikin shortcut browser per akun (Chrome / Iron / Edge / Brave).
-   Klik kanan shortcut → Properties → kolom Target, di belakangnya tambahkan:
-     --remote-debugging-port=9222
-     --user-data-dir="C:\\gbf\\akun1"
-     --disable-backgrounding-occluded-windows
-     --disable-renderer-backgrounding
-     --disable-background-timer-throttling
-   (semua dalam satu baris, dipisah spasi)
-   Akun 2 → port 9223 + folder akun2, akun 3 → 9224, dst.
-2. Tutup SEMUA jendela browser itu dulu, lalu buka lewat shortcut tadi.
-3. Pertama kali: login GBF di jendela itu, set Window Size: Medium.
-4. Buka halaman sesuai bookmark_url akun itu
-   (Backup Requests = finder, pilih summon = solo).
-5. Jendela boleh ketutup window lain, tapi jangan di-minimize.
-6. Firefox tidak bisa (bukan Chromium)."""
+1. Accounts tab → pick a browser per account → Open.
+   Your own shortcuts with --remote-debugging-port are used automatically.
+2. First time with a bot profile: log in to GBF, set Window Size = Medium.
+3. Open the account's page (Backup Requests = finder, summon page = solo).
+4. Windows may be covered, but not minimized.
+5. Chromium browsers only (Chrome, Edge, Brave, Iron). No Firefox."""
 
 
 def check_files():
     out = []
     for name in ("data.json", "config.json"):
         if os.path.isfile(path(name)):
-            out.append(("ok", f"{name} ada"))
+            out.append(("ok", f"{name} found"))
         else:
-            out.append(("err", f"{name} tidak ada di {path('')}"))
+            out.append(("err", f"{name} missing in {path('')}"))
     if os.path.isdir(path("assets")):
-        out.append(("ok", "folder assets ada"))
+        out.append(("ok", "assets folder found"))
     else:
-        out.append(("err", "folder assets tidak ada — gambar referensi bot hilang"))
+        out.append(("err", "assets folder missing"))
     return out
 
 
 def check_config(state):
     errors = validate(state, load_raids())
     if not errors:
-        return [("ok", "Isi config valid")]
+        return [("ok", "Config is valid")]
     return [("err", e) for e in errors]
 
 
@@ -84,7 +63,7 @@ def check_background(state):
     try:
         import websocket  # noqa: F401
     except ImportError:
-        out.append(("err", "Library websocket-client belum ter-install (pip install -r requirements.txt)"))
+        out.append(("err", "websocket-client not installed (pip install -r requirements.txt)"))
     for index, on in enumerate(state.enabled, start=1):
         if not on:
             continue
@@ -93,14 +72,13 @@ def check_background(state):
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=2) as resp:
                 tabs = json.loads(resp.read().decode("utf-8", errors="replace"))
         except (urllib.error.URLError, OSError, ValueError):
-            out.append(("err", f"Akun {index}: tidak ada browser di port {port}. Klik Buka di tab Config, "
-                               f"atau buka lewat shortcut --remote-debugging-port={port}."))
+            out.append(("err", f"Account {index}: no browser on port {port}. Click Open."))
             continue
         game = [t for t in tabs if t.get("type") == "page" and GAME_HOST in t.get("url", "")]
         if game:
-            out.append(("ok", f"Akun {index}: port {port} tersambung — {game[0].get('title') or game[0].get('url')}"))
+            out.append(("ok", f"Account {index}: connected (port {port})"))
         else:
-            out.append(("warn", f"Akun {index}: browser di port {port} kebuka, tapi belum ada tab Granblue Fantasy"))
+            out.append(("warn", f"Account {index}: browser open, but no GBF tab (port {port})"))
     return out
 
 
@@ -112,35 +90,35 @@ def check_normal(state):
         import pyautogui
         from gbf_tani.windows import find_game_windows
     except Exception as e:  # noqa: BLE001 — selain Windows / library kurang
-        return [("warn", f"Cek jendela tidak bisa dijalankan di sini: {e}")]
+        return [("warn", f"Window check not available here: {e}")]
 
     windows = find_game_windows()
     want = state.account_count
     if len(windows) == want:
-        out.append(("ok", f"Ketemu {len(windows)} jendela Granblue Fantasy (butuh {want})"))
+        out.append(("ok", f"Found {len(windows)} game windows (need {want})"))
     else:
-        out.append(("err", f"Ketemu {len(windows)} jendela Granblue Fantasy, config minta {want}. "
-                           "Tab game harus aktif, jendela tidak di-minimize."))
+        out.append(("err", f"Found {len(windows)} game windows, need {want}. "
+                           "Game tab active, not minimized."))
 
     template = cv2.imread(path(BOOKMARK_TEMPLATE), cv2.IMREAD_GRAYSCALE)
     for index, win in enumerate(windows, start=1):
         left, top, width, height = win.region()
-        out.append(("info", f"Akun {index}: jendela {width}×{height} di x={left}, y={top}"))
+        out.append(("info", f"Account {index}: window {width}×{height} at x={left}, y={top}"))
         if template is None:
             continue
         shot = pyautogui.screenshot(region=(left, top, width, height))
         gray = cv2.cvtColor(np.array(shot), cv2.COLOR_RGB2GRAY)
         if gray.shape[0] < template.shape[0] or gray.shape[1] < template.shape[1]:
-            out.append(("warn", f"Akun {index}: jendela terlalu kecil"))
+            out.append(("warn", f"Account {index}: window too small"))
             continue
         score = cv2.minMaxLoc(cv2.matchTemplate(gray, template, cv2.TM_CCOEFF_NORMED))[1]
         if score >= 0.7:
-            out.append(("ok", f"Akun {index}: bookmark R kelihatan"))
+            out.append(("ok", f"Account {index}: bookmark R visible"))
         else:
-            out.append(("warn", f"Akun {index}: bookmark R tidak kelihatan (skor {score:.2f}). "
-                                "Cek nama bookmark R, bookmark bar tampil, dan tema gelap."))
+            out.append(("warn", f"Account {index}: bookmark R not visible (score {score:.2f}). "
+                                "Check name, bookmarks bar and dark theme."))
     if windows:
-        out.append(("info", "Ukuran game tidak bisa dicek otomatis — pastikan Window Size: Medium"))
+        out.append(("info", "Game size can't be checked — make sure it's Medium"))
     return out
 
 

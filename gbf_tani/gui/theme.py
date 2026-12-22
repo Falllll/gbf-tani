@@ -33,6 +33,11 @@ STATUS = {  # status akun → (warna teks, warna latar pill)
 }
 
 
+# status internal (dari log bot) → teks di GUI
+STATUS_LABEL = {"Siap": "Ready", "Jalan": "Running", "Istirahat": "Resting", "Captcha": "Captcha",
+                "Berhenti": "Stopped", "Error": "Error"}
+
+
 def font(size=13, weight="normal", mono=False):
     return ctk.CTkFont(family=MONO if mono else FAMILY, size=size, weight=weight)
 
