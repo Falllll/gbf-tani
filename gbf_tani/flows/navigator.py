@@ -1,5 +1,5 @@
 # gbf_tani/flows/navigator.py
-"""Pastikan bot ada di halaman yang benar untuk mode yang dipilih, lalu jalankan alurnya."""
+"""Kenali halaman yang sedang tampil (finder / solo / battle), lalu jalankan alurnya."""
 import time
 
 from gbf_tani import assets, session
@@ -15,44 +15,52 @@ from gbf_tani.log import log
 MAX_ATTEMPT = 10
 
 
-def check_tab(mode: str) -> bool:
-    """Satu putaran bot sesuai mode: "finder" atau "solo"."""
-    if mode == "finder":
-        raid_page()
-        return False
-    if mode == "solo":
-        return solo_page()
-    return False
-
-
-# ---------------------------------------------------------------------------
-# Mode solo
-# ---------------------------------------------------------------------------
-
-def solo_page():
+def check_tab() -> bool:
+    """
+    Satu putaran bot. Mode dipilih otomatis dari halaman yang sedang tampil (cek ulang tiap putaran):
+      halaman backup request    → finder (pindah ke tab Finder, cari & join raid_id)
+      halaman solo / senbok     → solo
+      sedang di dalam battle    → langsung battle
+    Jadi tiap akun bisa beda mode, cukup atur bookmark R / bookmark_url-nya.
+    """
     attempt = 0
     while True:
         screen = screenshot()
 
-        if match_template(screen, assets.PAGE_SOLO, preprocess=False):
-            log("✅ Sudah di halaman solo")
+        if match_template(screen, assets.PAGE_BACKUP_REQUESTS, preprocess=False):
+            log("✅ Sudah di halaman backup (mode finder)")
+            log("ℹ️ Cek apakah sudah di tab finder jika belum, pindah tab...")
+            if _open_finder_tab():
+                select_raid()
+                return False
+            log("❌ Gagal menemukan tombol Finder")
+
+        elif match_template(screen, assets.PAGE_SOLO, preprocess=False):
+            log("✅ Sudah di halaman solo (mode solo)")
             _start_solo_battle()
             return True
 
-        if match_template(screen, assets.PAGE_SENBOK, preprocess=False):
-            log("✅ Sudah di halaman senbok")
+        elif match_template(screen, assets.PAGE_SENBOK, preprocess=False):
+            log("✅ Sudah di halaman senbok (mode solo)")
             return True
 
-        if match_template(screen, assets.PAGE_IN_BATTLE, preprocess=False):
+        elif match_template(screen, assets.PAGE_IN_BATTLE, preprocess=False):
             log("✅ Sudah di halaman battle, jalankan battle")
             run_battle()
             return True
 
-        attempt += 1
-        log(f"❌ Harus ada di halaman solo (percobaan {attempt})")
-        attempt = _reset_if_max(attempt)
-        time.sleep(2)
+        else:
+            log("❌ Halaman tidak dikenali — harus di halaman backup request (finder) atau halaman solo")
+            time.sleep(2)
 
+        attempt += 1
+        log(f"⚠️ Percobaan gagal ke-{attempt}/{MAX_ATTEMPT}")
+        attempt = _reset_if_max(attempt)
+
+
+# ---------------------------------------------------------------------------
+# Solo
+# ---------------------------------------------------------------------------
 
 def _start_solo_battle():
     """Klik OK di halaman solo, cek captcha, tunggu tombol auto, lalu battle (FA / manual)."""
@@ -69,32 +77,8 @@ def _start_solo_battle():
 
 
 # ---------------------------------------------------------------------------
-# Mode finder
+# Finder
 # ---------------------------------------------------------------------------
-
-def raid_page():
-    """Pastikan di halaman backup request + tab Finder, lalu select_raid()."""
-    attempt = 0
-    while True:
-        if not match_template(screenshot(), assets.PAGE_BACKUP_REQUESTS, preprocess=False):
-            log("❌ Harus ada di halaman backup raid")
-            time.sleep(2)
-            attempt += 1
-            log(f"⚠️ Percobaan gagal ke-{attempt}/{MAX_ATTEMPT}")
-            attempt = _reset_if_max(attempt)
-            continue
-
-        log("✅ Sudah di halaman backup")
-        log("ℹ️ Cek apakah sudah di tab finder jika belum, pindah tab...")
-
-        if _open_finder_tab():
-            return select_raid()
-
-        log("❌ Gagal menemukan tombol Finder")
-        attempt += 1
-        log(f"⚠️ Percobaan gagal ke-{attempt}/{MAX_ATTEMPT}")
-        attempt = _reset_if_max(attempt)
-
 
 def _open_finder_tab():
     """Coba 3x pastikan tab Finder aktif. Return True kalau berhasil."""

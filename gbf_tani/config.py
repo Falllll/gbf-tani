@@ -110,10 +110,9 @@ config_data = _load_json(CONFIG_FILE)
 
 # Urutan sama dengan config.json: raid → battle → akun → sesi
 
-# Raid & mode
+# Raid (dipakai kalau halamannya finder; mode finder / solo dipilih otomatis dari halaman)
 raid_ids = _require_raid_ids("raid_id")       # satu raid per akun: [akun 1, akun 2, ...]
 raid_id = raid_ids[0]                         # raid akun 1 / mode 1 akun
-finder = _require_bool("finder")              # true → mode finder, false → mode solo
 
 # Battle
 full_auto = _require_bool("full_auto")        # true → full auto, false → manual (manual.json)
@@ -134,9 +133,6 @@ bookmark_urls = _require_urls("bookmark_url") if background else None  # penggan
 timer = _require_bool("timer")                # true → berhenti setelah timer_seconds waktu jalan, false → jalan terus
 timer_seconds = _require_seconds("timer_seconds") if timer else None
 humanizer = _require_bool("humanizer")        # true → jalan 30–60 menit, istirahat 30–60 menit, diulang
-
-# Mode yang dipakai navigator
-mode = "finder" if finder else "solo"
 
 # === data.json ===
 data_json = _load_json(DATA_FILE)

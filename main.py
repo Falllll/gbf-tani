@@ -4,7 +4,7 @@ import time
 import traceback
 
 from gbf_tani import config, context, session
-from gbf_tani.config import account_ids, accounts, background, finder, humanizer, mode, raid_ids, timer, timer_seconds
+from gbf_tani.config import account_ids, accounts, background, humanizer, raid_ids, timer, timer_seconds
 from gbf_tani.flows.navigator import check_tab
 from gbf_tani.humanizer import Humanizer
 from gbf_tani.log import log
@@ -39,16 +39,38 @@ def _run():
         unused = ", ".join(str(r) for r in raid_ids[highest:])
         print(f"⚠️ raid_id berisi {len(raid_ids)} raid tapi akun terakhir = {highest} → raid {unused} tidak dipakai")
 
+    if "finder" in config.config_data:
+        print('ℹ️ "finder" di config.json sudah tidak dipakai (finder / solo dipilih otomatis dari halaman) — boleh dihapus')
+    print("🧭 Mode otomatis: halaman backup request → finder, halaman solo → solo")
+
     rest = Humanizer() if humanizer else None
 
     if background:
         run_background(rest)
     elif accounts == 1:
+        missing = []
+        note = _raid_note(1, config.selected_raid, missing)
+        print(f"🎯 {note[0].upper()}{note[1:]}")
+        _stop_if_missing(missing)
         session.start()
         _start_humanizer(rest)
         run_single(rest)
     else:
         run_multi(rest)
+
+
+def _raid_note(index, raid, missing):
+    """'raid finder 163 (Agastia)' untuk baris info akun; raid_id yang tidak ada di data.json dicatat ke missing."""
+    rid = config.raid_id_for_account(index)
+    if raid:
+        return f"raid finder {rid} ({raid['name']})"
+    missing.append(str(rid))
+    return f"raid finder {rid} (❌ tidak ada di data.json)"
+
+
+def _stop_if_missing(missing):
+    if missing:
+        raise SystemExit(f"❌ raid_id {', '.join(missing)} tidak ada di data.json. Cek lagi raid_id di config.json.")
 
 
 def _start_humanizer(rest):
@@ -77,7 +99,7 @@ def run_single(rest=None):
             break
         if rest and rest.should_rest():
             rest.rest(stop_check=lambda: False)  # timer tidak jalan selama istirahat
-        check_tab(mode)
+        check_tab()
 
 
 # ---------------------------------------------------------------------------
@@ -102,15 +124,9 @@ def run_multi(rest=None):
     for index, (window, raid) in enumerate(zip(windows, account_raids), start=1):
         left, top, width, height = window.region()
         line = f"🪟 Akun {index}: jendela di x={left}, y={top} ({width}×{height})"
-        if finder:
-            rid = config.raid_id_for_account(index)
-            line += f" → raid {rid} ({raid['name']})" if raid else f" → raid {rid} (❌ tidak ada di data.json)"
-            if not raid:
-                missing.append(str(rid))
-        print(line)
+        print(f"{line} → {_raid_note(index, raid, missing)}")
 
-    if missing:
-        raise SystemExit(f"❌ raid_id {', '.join(missing)} tidak ada di data.json. Cek lagi raid_id di config.json.")
+    _stop_if_missing(missing)
 
     session.start()
     _start_humanizer(rest)
@@ -140,17 +156,11 @@ def run_background(rest=None):
 
         raid = config.find_raid(config.raid_id_for_account(index))
         line = f"🌐 Akun {index}: browser port {browser.port} — {tab.get('title') or tab.get('url')}"
-        if finder:
-            rid = config.raid_id_for_account(index)
-            line += f" → raid {rid} ({raid['name']})" if raid else f" → raid {rid} (❌ tidak ada di data.json)"
-            if not raid:
-                missing.append(str(rid))
-        print(line)
+        print(f"{line} → {_raid_note(index, raid, missing)}")
         browsers.append(browser)
         account_raids.append(raid)
 
-    if missing:
-        raise SystemExit(f"❌ raid_id {', '.join(missing)} tidak ada di data.json. Cek lagi raid_id di config.json.")
+    _stop_if_missing(missing)
 
     session.start()
     _start_humanizer(rest)
@@ -194,7 +204,7 @@ def _account_loop(index, window, raid, rest=None, browser=None):
         while not session.STOP.is_set():
             if rest:
                 rest.checkpoint(session.STOP)
-            check_tab(mode)
+            check_tab()
     except SystemExit:
         log("⛔ Akun ini berhenti.")
     except Exception:

@@ -1,12 +1,11 @@
 {
     "raid_id": 163,
-    "finder": false,
 
     "full_auto": true,
     "fast_refresh": false,
 
     "accounts": 1,
-    "background": false,
+    "background": true,
     "bookmark_url": "https://game.granbluefantasy.jp/#quest/assist",
 
     "timer": true,

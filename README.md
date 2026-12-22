@@ -86,10 +86,12 @@ Normal mode (`"background": false`). For background mode, see [Background mode](
 - Use the browser's **dark theme**. The bookmarks bar in the reference images is dark.
 - Show the **bookmarks bar** and add a bookmark named exactly **`R`** that opens the page the
   bot should work from. The bot clicks `R` to reset after every battle and whenever it gets lost.
-  - **Finder mode** (`"finder": true`): the raid **Backup Requests** page. The bot switches to the
-    Finder tab by itself.
-  - **Solo mode** (`"finder": false`): the **summon selection** page of the quest you want to farm
-    (the page with *Auto Select* and the *OK* button).
+  The page `R` opens also decides the mode — the bot recognises it by itself, nothing to set in
+  `config.json`:
+  - **Finder:** the raid **Backup Requests** page. The bot switches to the Finder tab by itself
+    and joins the raid in `raid_id`.
+  - **Solo:** the **summon selection** page of the quest you want to farm (the page with
+    *Auto Select* and the *OK* button).
 
   ![Bookmark named R on a dark bookmarks bar](docs/bookmark_r.png)
 
@@ -136,12 +138,14 @@ The browser must be started with a DevTools port, otherwise the bot can't connec
 **3. Every run:**
 
 1. Open every bot account with its shortcut and go to the page in its `bookmark_url`.
-2. Set `"background": true`, `"accounts"` and `"bookmark_url"` in `config.json`.
+2. Set `"background": true`, `"accounts"` and `"bookmark_url"` in `config.json`. As with `R`,
+   the page decides the mode: `https://game.granbluefantasy.jp/#quest/assist` (Backup Requests)
+   = finder, a quest's summon selection page = solo.
 3. Run `python main.py`. The bot lists every browser it connected to:
 
    ```
-   🌐 Akun 1: browser port 9222 — Granblue Fantasy → raid 118 (Grimnir)
-   🌐 Akun 2: browser port 9223 — Granblue Fantasy → raid 119 (Metatron)
+   🌐 Akun 1: browser port 9222 — Granblue Fantasy → raid finder 118 (Grimnir)
+   🌐 Akun 2: browser port 9223 — Granblue Fantasy → raid finder 119 (Metatron)
    ```
 
 **Running only some accounts:** put the account numbers in a list. `"accounts": [3]` runs only
@@ -170,7 +174,6 @@ Rules for the bot windows:
 ```json
 {
     "raid_id": 163,
-    "finder": false,
 
     "full_auto": true,
     "fast_refresh": false,
@@ -187,8 +190,7 @@ Rules for the bot windows:
 
 | Group | Key | Value | Meaning                                                                                                                                                                                    |
 |-------|-----|-------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Raid | `raid_id` | number or list | Raid `id` from `data.json`. Multi-account: one per account, e.g. `[118, 119, 120]` (see below)                                                                                             |
-| Raid | `finder` | `true` / `false` | `true` = join raids from the Finder tab, `false` = solo / repeating quest like box event                                                                                                   |
+| Raid | `raid_id` | number or list | Raid `id` from `data.json`, joined when the page is Backup Requests (finder). Must exist in `data.json` even if you only farm solo. Multi-account: one per account, e.g. `[118, 119, 120]` (see below) |
 | Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`)                                                                                                   |
 | Battle | `fast_refresh` | `true` / `false` | Full auto only. `true` = press back 0.5–1 s after pressing auto, without waiting for the attack button to disappear (faster for setups with long skill animations). Ignored in manual mode |
 | Accounts | `accounts` | number or list | How many accounts to run: `3` = accounts 1, 2 and 3. Background mode only: a list of account numbers runs just those, e.g. `[3]` or `[1, 3]` (see [Multiple accounts](#multiple-accounts) and [Background mode](#background-mode-background-true)) |
@@ -198,7 +200,7 @@ Rules for the bot windows:
 | Session | `timer_seconds` | number or `"a * b * c"` | Running time in seconds when `timer` is `true`, e.g. `3600` or `"1 * 60 * 60"` (1 hour)                                                                                                    |
 | Session | `humanizer` | `true` / `false` | `true` = run 30–60 min, rest 30–60 min, repeat (random each time)                                                                                                                          |
 
-`finder`, `full_auto`, `fast_refresh`, `accounts`, `background`, `timer` and `humanizer` must be written without quotes. JSON cannot hold a formula,
+`full_auto`, `fast_refresh`, `accounts`, `background`, `timer` and `humanizer` must be written without quotes. JSON cannot hold a formula,
 so a calculated `timer_seconds` must be quoted (`"1 * 60 * 60"`); only numbers and `*` are
 accepted. If any key is missing or invalid, the bot stops at startup and says which key is wrong.
 
@@ -265,8 +267,9 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 
 | I want to… | In `config.json` |
 |------------|------------------|
-| Farm a solo quest on full auto | `"finder": false`, `"full_auto": true` — `R` = the quest's summon selection page |
-| Join raids from the Finder tab | `"finder": true`, `"raid_id": 163` — `R` = Backup Requests page |
+| Farm a solo quest on full auto | `"full_auto": true` — `R` = the quest's summon selection page |
+| Join raids from the Finder tab | `"raid_id": 163` — `R` = Backup Requests page |
+| Account 1 joins raids, account 2 farms solo | point each account's `R` (or `bookmark_url`) at its own page — the mode follows the page |
 | Find a raid's id | look up its `"id"` in `data.json` |
 | Use my own skill rotation | `"full_auto": false` and put the steps in `manual.json` (copy `example.json`) |
 | Skip long skill animations | `"full_auto": true`, `"fast_refresh": true` |
