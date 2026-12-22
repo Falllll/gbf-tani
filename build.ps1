@@ -21,10 +21,12 @@ Copy-Item assets -Destination $out -Recurse -Force
 foreach ($f in "data.json", "config.example.json", "example.json", "README.md") {
     Copy-Item $f -Destination $out -Force
 }
-# manual.json versi contoh (bukan rotasi pribadimu); config.json sengaja tidak ikut —
-# GUI pakai config.example.json lalu bikin config.json sendiri saat Simpan / Start.
+# manual.json versi contoh (bukan rotasi pribadimu).
 Copy-Item example.json -Destination "$out\manual.json" -Force
-Remove-Item "$out\config.json" -ErrorAction SilentlyContinue
+# config.json pemula dari config.example.json (bukan config pribadimu), mode background dimatikan
+# supaya penerima tidak langsung kena error port. Ditulis UTF-8 tanpa BOM (json Python menolak BOM).
+$config = (Get-Content config.example.json -Raw) -replace '"background":\s*true', '"background": false'
+[IO.File]::WriteAllText((Join-Path (Resolve-Path $out) "config.json"), $config)
 
 Compress-Archive -Path $out -DestinationPath "dist\GBF-TANI.zip" -Force
 Write-Host "Selesai: dist\GBF-TANI.zip"

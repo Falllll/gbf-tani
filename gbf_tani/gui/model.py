@@ -18,7 +18,7 @@ MAX_ACCOUNTS = 8
 # Key yang diatur form, urut seperti config.example.json (dipisah baris kosong per grup)
 KEY_GROUPS = (
     ("raid_id",),
-    ("full_auto", "fast_refresh"),
+    ("full_auto", "fast_refresh", "revive_finder"),
     ("accounts", "background", "bookmark_url"),
     ("timer", "timer_seconds", "humanizer"),
 )
@@ -68,6 +68,7 @@ class FormState:
     urls: list = field(default_factory=lambda: [ASSIST_URL])  # bookmark_url per akun (background)
     full_auto: bool = True
     fast_refresh: bool = False
+    revive_finder: bool = True
     timer: bool = False
     timer_hours: float = 1.0
     humanizer: bool = True
@@ -122,7 +123,7 @@ def state_from_config(cfg, raids=None):
     state.raids = _per_account(cfg.get("raid_id"), state.account_count, default_raid)
     state.urls = _per_account(cfg.get("bookmark_url"), state.account_count, ASSIST_URL)
 
-    for key in ("full_auto", "fast_refresh", "timer", "humanizer"):
+    for key in ("full_auto", "fast_refresh", "revive_finder", "timer", "humanizer"):
         if isinstance(cfg.get(key), bool):
             setattr(state, key, cfg[key])
     seconds = _seconds(cfg.get("timer_seconds"))
@@ -193,6 +194,7 @@ def config_from_state(state):
         "raid_id": _single_or_list(state.raids[:count]),
         "full_auto": state.full_auto,
         "fast_refresh": state.fast_refresh,
+        "revive_finder": state.revive_finder,
         "accounts": accounts,
         "background": state.background,
         "bookmark_url": _single_or_list(state.urls[:count]),

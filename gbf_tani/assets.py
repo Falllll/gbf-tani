@@ -21,6 +21,8 @@ BTN_QUICK_SUMMON_2 = "assets/button/quick_summon2.png"
 BTN_REFRESH = "assets/button/refresh.png"
 BTN_REJOIN = "assets/button/rejoin.png"
 BTN_RELOAD = "assets/button/reload.png"
+# Popup "Processing — Waiting for last turn to be processed" (muncul kalau back ditekan terlalu cepat)
+PAGE_PROCESSING = "assets/page/processing.png"
 BTN_SALUTE = "assets/button/salute.png"
 
 # === Halaman / popup ===

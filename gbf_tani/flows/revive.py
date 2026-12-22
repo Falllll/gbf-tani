@@ -6,6 +6,8 @@ Party wipe → revive (dipakai full auto saja).
         Salute → OK → OK → Reload
         Rejoin → OK → Reload
     Tidak muncul dua-duanya → sudah tidak bisa revive (caller balik ke bookmark).
+    Setelah reload party masih wipe → revive gagal (contoh: tombol Rejoin muncul tapi raid
+    itu sebenarnya sudah tidak bisa revive) → caller balik ke bookmark, tidak mengulang terus.
 
 Tidak ada batas revive per battle: bot terus revive selama game masih nawarin
 (beberapa raid memang cuma bisa sekali).
@@ -28,6 +30,7 @@ BUTTON_THRESHOLD = 0.8
 
 REVIVE_WAIT = 10  # detik nunggu Salute / Rejoin muncul setelah reload
 OK_WAIT = 5       # detik nunggu tiap tombol OK muncul
+VERIFY_WAIT = 8   # detik cek hasil revive setelah reload
 POLL = 0.5
 
 # Tombol revive → berapa kali klik OK sesudahnya
@@ -79,7 +82,34 @@ def try_revive():
         session.stop_for_captcha()
 
     _reload()
+    if not _revive_worked():
+        log(f"⚠️ Sudah klik {name} tapi party masih wipe → raid ini tidak bisa revive lagi, balik ke bookmark")
+        return False
     log(f"✅ Revive ({name}) selesai, lanjut battle")
+    return True
+
+
+def _revive_worked():
+    """
+    Cek layar setelah reload. False kalau party masih wipe (2x berturut-turut, biar
+    tidak salah baca saat halaman masih loading). True kalau tombol attack / auto muncul,
+    atau kalau sampai batas waktu tidak jelas (full auto punya batas 10x gagal sendiri).
+    """
+    time.sleep(2)
+    wiped_in_row = 0
+    start = time.time()
+    while time.time() - start < VERIFY_WAIT:
+        screen = screenshot()
+        if is_party_wiped(screen):
+            wiped_in_row += 1
+            if wiped_in_row >= 2:
+                return False
+        else:
+            wiped_in_row = 0
+            if (match_template(screen, assets.BTN_ATTACK, threshold=0.5, preprocess=True)
+                    or match_template(screen, assets.BTN_AUTO, threshold=0.5, preprocess=True)):
+                return True
+        time.sleep(1)
     return True
 
 

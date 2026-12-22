@@ -181,6 +181,7 @@ Rules for the bot windows:
 
     "full_auto": true,
     "fast_refresh": false,
+    "revive_finder": true,
 
     "accounts": 1,
     "background": false,
@@ -197,6 +198,7 @@ Rules for the bot windows:
 | Raid | `raid_id` | number or list | Raid `id` from `data.json`, joined when the page is Backup Requests (finder). Must exist in `data.json` even if you only farm solo. Multi-account: one per account, e.g. `[118, 119, 120]` (see below) |
 | Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`)                                                                                                   |
 | Battle | `fast_refresh` | `true` / `false` | Full auto only. `true` = press back 0.5–1 s after pressing auto, without waiting for the attack button to disappear (faster for setups with long skill animations). Ignored in manual mode |
+| Battle | `revive_finder` | `true` / `false` | Full auto only, optional (default `true`). `false` = on party wipe in a finder raid, leave and go back to `R` instead of reviving. Solo always revives |
 | Accounts | `accounts` | number or list | How many accounts to run: `3` = accounts 1, 2 and 3. Background mode only: a list of account numbers runs just those, e.g. `[3]` or `[1, 3]` (see [Multiple accounts](#multiple-accounts) and [Background mode](#background-mode-background-true)) |
 | Accounts | `background` | `true` / `false` | `true` = control the browsers through DevTools so you can keep using your mouse and screen (see [Background mode](#background-mode-background-true)), `false` = control the real mouse and screen |
 | Accounts | `bookmark_url` | URL or list | Background mode only: replaces the `R` bookmark. The URL of the page `R` would open, one per account (`["url1", "url2"]`); if the list is shorter than `accounts`, the remaining accounts use the last one |
@@ -236,11 +238,17 @@ instead of leaving the battle:
 
 1. Clicks **Reload** (or **Back**) so the game offers a revive.
 2. **Salute** → OK → OK → Reload, or **Rejoin** → OK → Reload.
-3. Carries on with the battle.
+3. Checks the party is really back. If it is still wiped (some raids show **Rejoin** but no
+   longer allow a revive), it leaves instead of trying again forever.
+4. Carries on with the battle.
 
 There is no limit: the bot revives as long as the game offers Salute or Rejoin (some raids allow
 it only once). When neither shows up, it goes back to `R` / `bookmark_url` like before.
-Manual mode (`"full_auto": false`) does not revive.
+Manual mode (`"full_auto": false`) does not revive. To never revive in finder raids, set
+`"revive_finder": false` (GUI: **Revive in finder**).
+
+The **Processing — "Waiting for last turn to be processed"** popup (shows up when back is pressed
+too early) is handled in full auto: the bot presses **OK** and then **Reload** (not Back).
 
 ### Manual mode (`manual.json`)
 
@@ -361,6 +369,7 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 | Find a raid's id | look up its `"id"` in `data.json` |
 | Use my own skill rotation | `"full_auto": false` and put the steps in `manual.json` (copy `example.json`) — or use the step editor in the GUI |
 | Skip long skill animations | `"full_auto": true`, `"fast_refresh": true` |
+| Leave finder raids on party wipe (no revive) | `"revive_finder": false` |
 | Run 2 accounts on different raids | `"accounts": 2`, `"raid_id": [118, 119]` |
 | Bot only account 3 (background) | `"background": true`, `"accounts": [3]` |
 | Stop after 3 hours of running | `"timer": true`, `"timer_seconds": "3 * 60 * 60"` |

@@ -32,6 +32,17 @@ def _require_bool(key):
     return value
 
 
+def _optional_bool(key, default):
+    """Key boolean opsional (config lama tanpa key ini tetap jalan pakai default)."""
+    value = config_data.get(key, default)
+    if not isinstance(value, bool):
+        raise SystemExit(
+            f'❌ config.json: "{key}" harus true atau false (tanpa tanda kutip), '
+            f"sekarang: {json.dumps(value)}"
+        )
+    return value
+
+
 def _require_account_ids(key):
     """
     accounts boleh angka (3 → akun 1, 2, 3) atau daftar nomor akun ([3] → cuma akun 3, [1, 3] → akun 1 & 3).
@@ -121,6 +132,7 @@ raid_id = raid_ids[0]                         # raid akun 1 / mode 1 akun
 # Battle
 full_auto = _require_bool("full_auto")        # true → full auto, false → manual (manual.json)
 fast_refresh = _require_bool("fast_refresh")  # FA saja: true → klik back 0.5–1 detik setelah auto, tanpa nunggu attack hilang
+revive_finder = _optional_bool("revive_finder", True)  # FA saja: party wipe di raid finder → revive (false = langsung bookmark). Solo selalu revive
 
 # Akun
 account_ids = _require_account_ids("accounts")  # nomor akun yang dijalankan: [1, 2, 3] / [3]

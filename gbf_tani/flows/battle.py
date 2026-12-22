@@ -3,10 +3,10 @@ import random
 import time
 
 from gbf_tani import assets, raids, session
-from gbf_tani.config import fast_refresh, full_auto
+from gbf_tani.config import fast_refresh, full_auto, revive_finder
 from gbf_tani.flows.manual import manual
 from gbf_tani.flows.revive import is_party_wiped, try_revive
-from gbf_tani.game.buttons import button_reload, click_bookmark, click_back
+from gbf_tani.game.buttons import button_reload, click_bookmark, click_back, click_ok_button
 from gbf_tani.game.popups import is_battle_result
 from gbf_tani.vision.capture import screenshot
 from gbf_tani.vision.matcher import match_template
@@ -18,6 +18,8 @@ ATTACK_WAIT_TIMEOUT = 60  # detik
 # fast_refresh: jeda acak (detik) setelah klik auto, lalu langsung klik back
 FAST_REFRESH_MIN, FAST_REFRESH_MAX = 0.5, 1.0
 
+PROCESSING_THRESHOLD = 0.8  # grayscale mentah
+
 
 def handle_battle():
     """Masuk battle dari finder → lewati intro raid (kalau ada), lalu run_battle()."""
@@ -25,20 +27,23 @@ def handle_battle():
     if raids.current().get("intro"):
         button_reload()
 
-    run_battle()
+    run_battle(revive=revive_finder)
 
 
-def run_battle():
-    """Jalankan battle sesuai config: full auto atau manual (manual.json). Dipakai finder & solo."""
+def run_battle(revive=True):
+    """
+    Jalankan battle sesuai config: full auto atau manual (manual.json). Dipakai finder & solo.
+    revive=False → party wipe langsung balik ke bookmark (finder dengan "revive_finder": false).
+    """
     if full_auto:
-        fa()
+        fa(revive)
     else:
         manual()
 
     log(f"🔁 Run ke-{session.add_run()} selesai")
 
 
-def fa():
+def fa(revive=True):
     """
     Full auto:
     1. Result screen muncul → bookmark, selesai.
@@ -54,6 +59,9 @@ def fa():
             click_bookmark()
             return True
 
+        if _handle_processing_popup(screen):
+            continue
+
         coords_auto = match_template(screen, assets.BTN_AUTO, threshold=0.5, return_coords=True, preprocess=True)
         if not coords_auto:
             fail_count += 1
@@ -66,7 +74,7 @@ def fa():
                 return True
 
             if is_party_wiped(screen):
-                if try_revive():
+                if _revive_or_leave(revive):
                     fail_count = 0
                     continue
                 click_bookmark()
@@ -88,7 +96,7 @@ def fa():
             # Mode cepat: tidak nunggu tombol attack hilang (skip animasi skill yang lama)
             time.sleep(random.uniform(FAST_REFRESH_MIN, FAST_REFRESH_MAX))
         else:
-            if _wait_attack_resolved():
+            if _wait_attack_resolved(revive):
                 return True  # battle selesai saat nunggu
             time.sleep(1)
 
@@ -99,7 +107,34 @@ def fa():
         time.sleep(1)
 
 
-def _wait_attack_resolved():
+def _handle_processing_popup(screen):
+    """
+    Popup "Waiting for last turn to be processed" (biasanya habis klik back):
+    klik OK lalu Reload — bukan Back, karena Back bikin popup ini muncul lagi.
+    Return True kalau popup ditangani.
+    """
+    if not match_template(screen, assets.PAGE_PROCESSING, threshold=PROCESSING_THRESHOLD, preprocess=False):
+        return False
+    log("⏳ Popup 'Waiting for last turn' → klik OK lalu reload")
+    if not click_ok_button():
+        log("⚠️ Tombol OK popup tidak ketemu")
+    time.sleep(1)
+    if click_image(assets.BTN_RELOAD, threshold=0.7):
+        time.sleep(2)
+    else:
+        log("⚠️ Tombol Reload tidak ketemu")
+    return True
+
+
+def _revive_or_leave(revive):
+    """Party wipe: revive kalau diizinkan. Return True kalau berhasil revive (lanjut battle)."""
+    if not revive:
+        log("💀 Party wipe → revive finder dimatikan, balik ke bookmark")
+        return False
+    return try_revive()
+
+
+def _wait_attack_resolved(revive=True):
     """
     Tunggu tombol attack hilang (aksi auto sudah jalan).
     Return True kalau battle berakhir di tengah jalan (bookmark sudah diklik),
@@ -115,7 +150,7 @@ def _wait_attack_resolved():
             return False
 
         if is_party_wiped(screen):
-            if try_revive():
+            if _revive_or_leave(revive):
                 return False  # sudah revive → caller klik back, lanjut battle
             click_bookmark()
             return True

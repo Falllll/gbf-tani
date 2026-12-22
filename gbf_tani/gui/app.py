@@ -290,8 +290,13 @@ class App(ctk.CTk):
             row = ctk.CTkFrame(self.accounts_hint, fg_color="transparent")
             row.pack(fill="x", pady=(8, 0))
             t.secondary(row, "Open all", self._open_all_browsers, width=110, height=32).pack(side="left")
+            t.label(row, "Finder / Solo is automatic from Page:\nBackup Requests → Finder · quest summon page → Solo",
+                    color=t.MUTED, size=11).pack(side="left", padx=10)
         else:
-            t.label(self.accounts_hint, "Uses your mouse & screen. Account 1 = leftmost game window.",
+            # mode biasa: finder / solo otomatis dari halaman yang dibuka bookmark R
+            t.label(self.accounts_hint, "Uses your mouse & screen. Account 1 = leftmost game window.\n"
+                                        "Finder / Solo is automatic — set where bookmark R goes:\n"
+                                        "   Backup Requests → Finder   ·   quest summon page → Solo",
                     color=t.MUTED, size=11).pack(side="left")
 
         shown = [i + 1 for i in range(self.form.account_count) if self.form.enabled[i] or not background]
@@ -337,9 +342,9 @@ class App(ctk.CTk):
         values = list(self.raid_labels) or [raid.get()]
         if raid.get() not in values:
             values.insert(0, raid.get())
-        t.caps(card, "Raid", color=t.DIM).grid(row=1, column=0, sticky="w", padx=12)
+        t.caps(card, "Raid (finder only)", color=t.DIM).grid(row=1, column=0, sticky="w", padx=12)
         SearchPicker(card, values, raid, title=f"Raid — account {index}", width=120).grid(
-            row=1, column=1, sticky="ew", padx=(8, 12), pady=3)
+            row=1, column=1, sticky="ew", padx=(8, 12), pady=3 if background else (3, 12))
 
         if background:
             choices = self._choices_for(index)
@@ -356,8 +361,6 @@ class App(ctk.CTk):
             t.caps(card, "Page", color=t.DIM).grid(row=4, column=0, sticky="w", padx=12)
             t.entry(card, url, width=120, placeholder="bookmark_url").grid(row=4, column=1, sticky="ew",
                                                                             padx=(8, 12), pady=(3, 10))
-        else:
-            ctk.CTkFrame(card, fg_color="transparent", height=6).grid(row=2, column=0)
         self.account_widgets[index] = widgets
 
     def _raid_choice(self, raid_id):
@@ -539,7 +542,8 @@ class App(ctk.CTk):
         if self.form.background:
             for i in range(old_count, self.form.account_count):
                 self.form.enabled[i] = True  # akun yang kamu tambah sendiri langsung dijalankan
-            self._show_all_shortcut_accounts()
+            # jangan _show_all_shortcut_accounts() di sini: itu bikin jumlah akun balik naik
+            # ke nomor shortcut tertinggi, jadi user tidak bisa menurunkan 4 → 3
         self._watch = (self.form.background, self.form.account_count)
         self._render_accounts()
         self._refresh_guide()
@@ -549,6 +553,7 @@ class App(ctk.CTk):
         s = self.form
         self.v_full_auto = ctk.BooleanVar(value=s.full_auto)
         self.v_fast_refresh = ctk.BooleanVar(value=s.fast_refresh)
+        self.v_revive_finder = ctk.BooleanVar(value=s.revive_finder)
         self.v_timer = ctk.BooleanVar(value=s.timer)
         self.v_hours = ctk.StringVar(value=f"{s.timer_hours:g}")
         self.v_humanizer = ctk.BooleanVar(value=s.humanizer)
@@ -565,6 +570,9 @@ class App(ctk.CTk):
         t.label(battle, "Off = run the manual steps.", color=t.MUTED, size=11).pack(anchor="w", padx=60)
         t.switch(battle, "Fast refresh", self.v_fast_refresh).pack(anchor="w", padx=14, pady=(10, 0))
         t.label(battle, "Press back right after auto (skips long animations).",
+                color=t.MUTED, size=11, wraplength=380).pack(anchor="w", padx=60)
+        t.switch(battle, "Revive in finder", self.v_revive_finder).pack(anchor="w", padx=14, pady=(10, 0))
+        t.label(battle, "Off = leave the raid on party wipe. Solo always revives.",
                 color=t.MUTED, size=11, wraplength=380).pack(anchor="w", padx=60, pady=(0, 12))
 
         self.manual_card = t.inner(view)
@@ -589,7 +597,8 @@ class App(ctk.CTk):
         revive.grid(row=3, column=0, sticky="ew", padx=8, pady=6)
         t.caps(revive, "Automatic").pack(anchor="w", padx=14, pady=(12, 4))
         t.label(revive, "• Finder or solo is picked from the open page.\n"
-                        "• Party wipe (full auto) → revive with Salute / Rejoin.",
+                        "• Party wipe (full auto) → revive with Salute / Rejoin.\n"
+                        "• 'Waiting for last turn' popup → OK, then reload.",
                 color=t.MUTED, size=12, wraplength=420).pack(anchor="w", padx=14, pady=(0, 12))
 
     # ------------------------------------------------------------------ editor manual.json
@@ -819,6 +828,7 @@ class App(ctk.CTk):
             s.enabled = [True] * s.account_count
         s.full_auto = self.v_full_auto.get()
         s.fast_refresh = self.v_fast_refresh.get()
+        s.revive_finder = self.v_revive_finder.get()
         s.timer = self.v_timer.get()
         try:
             s.timer_hours = float(self.v_hours.get().replace(",", "."))
@@ -983,6 +993,8 @@ class App(ctk.CTk):
     def _refresh_summary(self):
         try:
             n = int(self.v_count.get())
+            if self.v_background.get():
+                n = sum(self.form.enabled[:n])  # yang benar-benar dijalankan
             parts = ["Background" if self.v_background.get() else "Mouse & screen", f"{n} accounts",
                      "full auto" if self.v_full_auto.get() else "manual"]
             if self.v_humanizer.get():

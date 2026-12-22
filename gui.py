@@ -45,6 +45,42 @@ def _prepare_streams():
         sys.stdin = _windows_std_stream(-10, "r")
 
 
+def _stdin_lines():
+    """Baris dari stdin (pipe dari GUI).
+
+    Di Windows TIDAK boleh baca blocking (for line in sys.stdin): selama ReadFile pipe masih
+    menunggu, Windows mengunci handle itu, dan DLL baru (numpy/OpenCV) yang mengecek handle
+    std saat dimuat ikut menunggu → bot macet di "Loading bot...". Jadi cek dulu pakai
+    PeekNamedPipe, baru baca kalau memang ada data.
+    """
+    if os.name != "nt":
+        yield from sys.stdin
+        return
+    import ctypes
+    import msvcrt
+    import time
+    from ctypes import wintypes
+
+    fd = sys.stdin.fileno()
+    handle = msvcrt.get_osfhandle(fd)
+    peek = ctypes.windll.kernel32.PeekNamedPipe
+    peek.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD, ctypes.c_void_p,
+                     ctypes.POINTER(wintypes.DWORD), ctypes.c_void_p]
+    peek.restype = wintypes.BOOL
+    buffer = b""
+    while True:
+        available = wintypes.DWORD(0)
+        if not peek(handle, None, 0, None, ctypes.byref(available), None):
+            return  # pipe ditutup (GUI keluar)
+        if available.value:
+            buffer += os.read(fd, available.value)
+            while b"\n" in buffer:
+                line, buffer = buffer.split(b"\n", 1)
+                yield line.decode("utf-8", "replace")
+        else:
+            time.sleep(0.3)
+
+
 def _listen_for_stop():
     """GUI kirim baris "stop" lewat stdin → berhenti seperti Ctrl+C (rekap tetap dicetak)."""
     import _thread
@@ -53,20 +89,38 @@ def _listen_for_stop():
     def loop():
         if sys.stdin is None:
             return
-        for line in sys.stdin:
-            if line.strip() == "stop":
-                _thread.interrupt_main()
-                return
+        try:
+            for line in _stdin_lines():
+                if line.strip() == "stop":
+                    _thread.interrupt_main()
+                    return
+        except (OSError, ValueError):
+            return
 
     threading.Thread(target=loop, name="gui-stop", daemon=True).start()
 
 
 def run_bot(from_gui):
     _prepare_streams()
+    # Library berat (numpy/OpenCV) dimuat di sini; di .exe start pertama bisa lama karena
+    # antivirus nge-scan DLL-nya. Waktunya dicetak supaya kelihatan bagian mana yang lambat.
+    import time
+    print("⏳ Loading bot...")
+    # Import ditulis biasa (bukan __import__ dinamis) supaya PyInstaller ikut membungkus modulnya.
+    started = time.perf_counter()
+    t = time.perf_counter()
+    import numpy  # noqa: F401
+    print(f"   numpy loaded ({time.perf_counter() - t:.1f} s)")
+    t = time.perf_counter()
+    import cv2  # noqa: F401
+    print(f"   cv2 loaded ({time.perf_counter() - t:.1f} s)")
+    t = time.perf_counter()
+    import main as module
+    print(f"   main loaded ({time.perf_counter() - t:.1f} s)")
+    print(f"✅ Bot ready ({time.perf_counter() - started:.1f} s)")
     if from_gui:
-        _listen_for_stop()
-    import main
-    main.main()
+        _listen_for_stop()  # setelah library dimuat: jaga-jaga, walau pembacaan stdin sudah non-blocking
+    module.main()
 
 
 if __name__ == "__main__":
