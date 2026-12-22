@@ -1,14 +1,13 @@
 {
     "raid_id": 146,
 
-    "full_auto": true,
-    "fast_refresh": false,
+    "full_auto": false,
+    "fast_refresh": true,
 
-    "accounts": 1,
+    "accounts": 2,
     "background": true,
-    "bookmark_url": [
-        "https://game.granbluefantasy.jp/#quest/assist"
-    ],
+    "bookmark_url": "https://game.granbluefantasy.jp/#quest/assist",
+
     "timer": false,
     "timer_seconds": "2 * 60 * 60",
     "humanizer": true

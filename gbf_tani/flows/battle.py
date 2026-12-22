@@ -5,6 +5,7 @@ import time
 from gbf_tani import assets, raids, session
 from gbf_tani.config import fast_refresh, full_auto
 from gbf_tani.flows.manual import manual
+from gbf_tani.flows.revive import is_party_wiped, try_revive
 from gbf_tani.game.buttons import button_reload, click_bookmark, click_back
 from gbf_tani.game.popups import is_battle_result
 from gbf_tani.vision.capture import screenshot
@@ -41,7 +42,7 @@ def fa():
     """
     Full auto:
     1. Result screen muncul → bookmark, selesai.
-    2. Tombol auto tidak ada → hitung gagal (maks 10x), cek result / party wipe.
+    2. Tombol auto tidak ada → hitung gagal (maks 10x), cek result / party wipe (revive kalau bisa).
     3. Tombol auto ada → klik, tunggu tombol attack hilang, klik back, ulangi.
     """
     fail_count = 0
@@ -64,8 +65,10 @@ def fa():
                 click_bookmark()
                 return True
 
-            if match_template(screen, assets.BTN_DEAD, threshold=0.5, preprocess=True):
-                log("⚠️ Party wipe")
+            if is_party_wiped(screen):
+                if try_revive():
+                    fail_count = 0
+                    continue
                 click_bookmark()
                 return True
 
@@ -110,6 +113,12 @@ def _wait_attack_resolved():
         if not match_template(screen, assets.BTN_ATTACK, threshold=0.4, preprocess=True):
             log("✅ Tombol attack hilang, battle action selesai")
             return False
+
+        if is_party_wiped(screen):
+            if try_revive():
+                return False  # sudah revive → caller klik back, lanjut battle
+            click_bookmark()
+            return True
 
         for sign in assets.BATTLE_END_SIGNS:
             if match_template(screen, sign, threshold=0.5, preprocess=True):

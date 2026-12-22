@@ -1,26 +1,8 @@
 {
   "party_setup": "default",
+  "available_actions": {"select_character": ["target"], "use_skill": ["target", "skill_index"], "attack": [], "auto": [], "quick_summon": [], "select_summon": [], "use_summon": ["summon_index"]},
   "refresh": true,
-  "available_actions": {
-    "select_character": ["target"],
-    "use_skill": ["target", "skill_index"],
-    "attack": [],
-    "auto": [],
-    "quick_summon": [],
-    "select_summon": [],
-    "use_summon": ["summon_index"]
-  },
   "steps": [
-          {
-        "action": "auto"
-      },
-          {
-        "action": "attack"
-      },
-              {
-        "action": "attack"
-      },          {
-        "action": "attack"
-      }
+    {"action": "auto"}
   ]
 }

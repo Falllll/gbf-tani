@@ -19,17 +19,21 @@ BTN_OK = "assets/button/button_ok.png"
 BTN_QUICK_SUMMON = "assets/button/quick_summon.png"
 BTN_QUICK_SUMMON_2 = "assets/button/quick_summon2.png"
 BTN_REFRESH = "assets/button/refresh.png"
+BTN_REJOIN = "assets/button/rejoin.png"
 BTN_RELOAD = "assets/button/reload.png"
+BTN_SALUTE = "assets/button/salute.png"
 
 # === Halaman / popup ===
 PAGE_BACKUP_REQUESTS = "assets/page/backup_requests.png"
 PAGE_SOLO = "assets/page/page_solo.png"
 PAGE_SENBOK = "assets/page/senbok.png"
+PAGE_SELECT_CHARACTER = "assets/page/select_character.png"  # tulisan "Select a Character" di popup Use Skill
 PAGE_IN_BATTLE = "assets/page/in_battle.png"
 PAGE_RESULT_BATTLE = "assets/page/img_result_battle.png"
 PAGE_RESULT_BATTLE_2 = "assets/page/img_result_battle_2.png"
 PAGE_EXP_GAINED = "assets/page/exp_gained.png"
 PAGE_PARTY_WIPE = "assets/page/party_wipe.png"
+PAGE_PARTY_WIPED_EMPTY = "assets/page/party_wiped_empty.png"  # 4 slot party EMPTY
 PAGE_CAPTCHA = "assets/page/captcha.png"
 PAGE_PENDING_BATTLE = "assets/page/img_pending_battle.png"
 PAGE_RAID_BATTLE_ENDED = "assets/page/img_raid_battle_ended.png"
@@ -46,8 +50,13 @@ PARTY_SUMMON = "assets/party/summon.png"
 RESULT_SCREENS = (PAGE_RESULT_BATTLE, PAGE_RESULT_BATTLE_2)
 RESULT_SCREENS_WITH_EXP = (PAGE_RESULT_BATTLE, PAGE_RESULT_BATTLE_2, PAGE_EXP_GAINED)
 
-# Tanda battle berakhir saat nunggu tombol attack hilang (urutan dicek)
-BATTLE_END_SIGNS = (BTN_BATTLE_END, BTN_BATTLE_END_TIME, BTN_DEAD, PAGE_PARTY_WIPE)
+# Tanda battle berakhir saat nunggu tombol attack hilang (urutan dicek).
+# Tanda party wipe dicek terpisah di flows/revive.py (bisa di-revive).
+BATTLE_END_SIGNS = (BTN_BATTLE_END, BTN_BATTLE_END_TIME)
+
+# Tanda party wipe yang dicek dengan preprocess (tulisan tips, diacak game → cadangan saja).
+# Tanda utama: PAGE_PARTY_WIPED_EMPTY (grayscale mentah).
+PARTY_WIPE_TIPS = (BTN_DEAD, PAGE_PARTY_WIPE)
 
 
 def party_slot(position):

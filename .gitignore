@@ -4,3 +4,8 @@ manual.json
 manual2.json
 .venv/
 __pycache__/
+build/
+dist/
+*.spec
+profiles/
+gui_settings.json

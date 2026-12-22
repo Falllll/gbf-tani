@@ -13,7 +13,7 @@ from gbf_tani.game.buttons import (
     click_reload_button,
     wait_for_auto_button,
 )
-from gbf_tani.game.party import click_skill_relative, click_summon_button, click_summon_index
+from gbf_tani.game.party import click_skill_relative, click_summon_button, click_summon_index, pick_allies
 from gbf_tani.game.popups import is_battle_result
 from gbf_tani.vision.capture import screenshot
 from gbf_tani.vision.mouse import click_image, click_image_with_coords
@@ -25,7 +25,9 @@ NO_WAIT_ACTIONS = ("use_skill", "use_summon")
 # Karakter terakhir yang dipilih (dipakai use_skill) disimpan per akun di context.state():
 #   "last_character_coords"   → (x, y) titik tengah karakter
 #   "last_character_position" → "1st".."4th"
-# Bertahan antar battle.
+#   "panel_open_for"          → karakter yang panel skill-nya (masih) kebuka, None kalau layar sudah ganti
+# use_skill memilih karakter "target"-nya sendiri kalau panel karakter itu belum kebuka,
+# jadi langkah select_character tidak wajib lagi (manual.json lama yang masih pakai tetap jalan).
 
 
 def _refresh(refresh, delay=0.5):
@@ -33,6 +35,12 @@ def _refresh(refresh, delay=0.5):
     if refresh:
         time.sleep(delay)
         click_reload_button(debug=False)
+        _panel_closed()
+
+
+def _panel_closed():
+    """Layar battle berubah (reload / attack / summon) → panel skill karakter sudah tertutup."""
+    context.state()["panel_open_for"] = None
 
 
 # ---------------------------------------------------------------------------
@@ -46,12 +54,21 @@ def _select_character(step, refresh):
         st = context.state()
         st["last_character_coords"] = coords
         st["last_character_position"] = target
+        st["panel_open_for"] = target
     else:
         log("[DEBUG] Karakter tidak ketemu → skip")
 
 
 def _use_skill(step, refresh):
     st = context.state()
+    target = step.get("target")
+    if target and st.get("panel_open_for") != target:
+        # buka dulu panel karakter pemilik skill (pengganti langkah select_character)
+        _select_character({"target": target}, refresh)
+        if st.get("panel_open_for") != target:
+            log(f"⚠️ Karakter {target} tidak ketemu → skill dilewati")  # jangan klik skill karakter lain
+            return
+        time.sleep(0.5)
     coords = st.get("last_character_coords")
     position = st.get("last_character_position")
     if not (coords and position):
@@ -59,15 +76,28 @@ def _use_skill(step, refresh):
         return
 
     click_skill_relative(coords[0], coords[1], step.get("skill_index"), position, debug=False)
+    allies = _ally_numbers(step.get("ally"))
+    if allies:
+        # skill yang menarget karakter: popup "Select a Character" → klik karakter 1–6 sesuai "ally"
+        time.sleep(0.5)
+        pick_allies(allies)
     _refresh(refresh)
     log("✅ Skill berhasil ditekan")
 
 
+def _ally_numbers(value):
+    """"ally" di manual.json: angka (3) atau daftar ([2, 5]) nomor karakter 1–6. Selain itu → []."""
+    values = value if isinstance(value, list) else [value]
+    return [v for v in values if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 6]
+
+
 def _select_summon(step, refresh):
+    _panel_closed()
     click_summon_button(debug=False)
 
 
 def _quick_summon(step, refresh):
+    _panel_closed()
     log("✅ Quick Summon dipilih")
     click_quick_summon_button(debug=False)
     log("✅ Quick Summon berhasil")
@@ -75,6 +105,7 @@ def _quick_summon(step, refresh):
 
 
 def _auto(step, refresh):
+    _panel_closed()
     click_auto_button(debug=False)
     log("✅ Auto berhasil")
     _refresh(refresh)
@@ -89,6 +120,7 @@ def _use_summon(step, refresh):
 
 
 def _attack(step, refresh):
+    _panel_closed()
     click_image(assets.BTN_ATTACK, debug=False)
     log("✅ Attack berhasil")
     _refresh(refresh, delay=2)
@@ -123,6 +155,7 @@ def manual():
         flow = json.load(f)
 
     refresh = flow.get("refresh", False)
+    _panel_closed()  # battle baru: belum ada panel karakter yang kebuka
 
     if _finish_if_result(with_exp=True):
         return True

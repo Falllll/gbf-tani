@@ -60,7 +60,7 @@ pip install -r requirements.txt
 Run it again after every update (`git pull`) — new versions may add packages
 (e.g. `websocket-client` for [background mode](#background-mode-background-true)).
 
-Then create your own `config.json` from the example:
+Then create your own `config.json` from the example (or let the GUI create it — see [GUI](#gui)):
 
 ```bash
 cp config.example.json config.json
@@ -112,6 +112,10 @@ using your PC while it runs. It works with any Chromium browser (Chrome, Iron, E
 Firefox), and different browsers can be mixed.
 
 The browser must be started with a DevTools port, otherwise the bot can't connect to it.
+
+**Easiest:** open the [GUI](#gui), switch on background mode and click **Buka** for each account —
+it starts the browser with the right port and its own profile, replacing steps 1–2 below.
+The manual way:
 
 **1. Make a shortcut per bot account** (once). Right-click the desktop → New → Shortcut, and paste:
 
@@ -225,6 +229,53 @@ The timer only counts time the bot is actually running; rests are not counted. F
 with a 1-hour timer: run 45 min → rest 30 min → run the remaining 15 min → stop.
 The ranges are constants at the top of `gbf_tani/humanizer.py`.
 
+### Revive on party wipe
+
+Full auto only. When the whole party is down (all 4 party slots show `EMPTY`), the bot revives
+instead of leaving the battle:
+
+1. Clicks **Reload** (or **Back**) so the game offers a revive.
+2. **Salute** → OK → OK → Reload, or **Rejoin** → OK → Reload.
+3. Carries on with the battle.
+
+There is no limit: the bot revives as long as the game offers Salute or Rejoin (some raids allow
+it only once). When neither shows up, it goes back to `R` / `bookmark_url` like before.
+Manual mode (`"full_auto": false`) does not revive.
+
+### Manual mode (`manual.json`)
+
+With `"full_auto": false` the bot runs the steps in `manual.json` from top to bottom every battle
+(or build them in the GUI's step editor):
+
+```json
+{
+  "refresh": true,
+  "steps": [
+    {"action": "use_skill", "target": "1st", "skill_index": 2},
+    {"action": "use_skill", "target": "3rd", "skill_index": 3, "ally": 4},
+    {"action": "use_skill", "target": "3rd", "skill_index": 1, "ally": [2, 5]},
+    {"action": "select_summon"},
+    {"action": "use_summon", "summon_index": 6},
+    {"action": "attack"}
+  ]
+}
+```
+
+| `action` | Fields |
+|----------|--------|
+| `use_skill` | `target`: `1st`–`4th` (whose skill), `skill_index`: 1–4. Opens that character's skill panel by itself when it isn't open yet. Optional `ally` (below) |
+| `select_summon` | — opens the summon menu |
+| `use_summon` | `summon_index`: 1–6 from the left |
+| `quick_summon`, `attack`, `auto` | — |
+
+`"refresh": true` clicks Reload after each action. Older files with `select_character` steps still
+work (the step just opens that character's panel); the GUI editor drops them because `use_skill`
+does it already.
+
+**`ally`** — for skills that open the *Select a Character* popup: the character to target, numbered
+as in the popup (top row 1 2 3, bottom row 4 5 6 — the party order). One target: `"ally": 4`;
+two targets: `"ally": [2, 5]`, picked in that order. Leave it out for skills without the popup.
+
 ### Multiple accounts
 
 With `"accounts": 2` (or more), each account runs in its own browser window and the bot
@@ -261,6 +312,51 @@ cause of failed detection.
    appears. To stop it yourself, press **Ctrl+C** in the terminal, or move the mouse to a corner
    of the screen (PyAutoGUI failsafe). A run summary is printed when it stops.
 
+### GUI
+
+```bash
+python gui.py
+```
+
+One window, dark navy theme:
+
+- **Akun** — background switch, number of accounts, and one card per account: raid (picked by
+  name from `data.json`); in background mode also the browser, the page (`bookmark_url`), a
+  *jalan* switch, a live connection badge (*Terhubung* / *Tab GBF belum ada* / *Belum dibuka*)
+  and a **Buka** button. Browser choices:
+  - **your own shortcuts** that already use `--remote-debugging-port` (Desktop, Start Menu,
+    taskbar) — picked automatically for the account whose port matches (9222 → account 1, …)
+    and opened as they are, so the same browser, profile and login are used;
+  - or an installed Chrome / Edge / Brave / Iron (*profil bot*), opened with that account's port
+    and a new profile in `profiles\akunN` (log in once; the login is kept), or any `.exe`.
+
+  If the port is already open, nothing new is opened (only a GBF tab, if none is open yet).
+- **Battle & Sesi** — full auto, fast refresh, timer in hours, humanizer. With full auto off, a
+  **manual step editor** appears: pick each step (use skill, open summon menu, use summon, quick
+  summon, attack, auto) and its character / skill / summon number — plus the skill's target
+  character, if any — from dropdowns, reorder or delete steps, toggle refresh, or load
+  `example.json`. Saving writes `manual.json`.
+- **Setup & Cek** — the setup steps for the current mode and a **Cek sekarang** button that checks
+  without clicking anything: files present, config valid, the game windows found and the `R`
+  bookmark visible in each (normal mode), or a browser with a game tab on every port
+  (background mode).
+- **Log bot** (right) — live log and run count + status per account (running, resting, captcha,
+  stopped). **Start bot** saves `config.json` first (same layout as the example); **Stop** works
+  like Ctrl+C, so the run summary is still printed.
+
+The bot itself runs as a separate process with exactly the same flow as `python main.py`.
+
+### Bundle for friends (no Python needed)
+
+```powershell
+.\build.ps1
+```
+
+Builds `dist\GBF-TANI\` and `dist\GBF-TANI.zip` with PyInstaller. The receiver unzips it and
+opens `GBF-TANI.exe` (the GUI). `assets\`, `data.json`, `manual.json` and `config.example.json`
+sit next to the `.exe` so they can still be edited; your own `config.json` is not included.
+Some antivirus programs flag bundled automation tools — the receiver may need to allow it.
+
 ### Common setups
 
 Only the keys that matter are shown; keep the rest of `config.json` as it is.
@@ -271,7 +367,7 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 | Join raids from the Finder tab | `"raid_id": 163` — `R` = Backup Requests page |
 | Account 1 joins raids, account 2 farms solo | point each account's `R` (or `bookmark_url`) at its own page — the mode follows the page |
 | Find a raid's id | look up its `"id"` in `data.json` |
-| Use my own skill rotation | `"full_auto": false` and put the steps in `manual.json` (copy `example.json`) |
+| Use my own skill rotation | `"full_auto": false` and put the steps in `manual.json` (copy `example.json`) — or use the step editor in the GUI |
 | Skip long skill animations | `"full_auto": true`, `"fast_refresh": true` |
 | Run 2 accounts on different raids | `"accounts": 2`, `"raid_id": [118, 119]` |
 | Bot only account 3 (background) | `"background": true`, `"accounts": [3]` |
@@ -296,6 +392,8 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 ```
 gbf-tani/
 ├── main.py                  # entry point (single or multi-account loop + optional timer)
+├── gui.py                   # GUI entry point (also the .exe); `--bot` runs the bot without GUI
+├── build.ps1                # builds the shareable bundle (PyInstaller)
 ├── config.json              # bot settings (copy from config.example.json)
 ├── data.json                # raid list + reference image per raid
 ├── manual.json              # step list for manual mode
@@ -318,10 +416,18 @@ gbf-tani/
     │   ├── buttons.py       # reload, bookmark, auto, OK, quick summon, wait for auto
     │   ├── popups.py        # raid popups, pending battle, captcha, result, summon select
     │   └── party.py         # skills & summons (pixel offsets)
+    ├── gui/                 # GUI (CustomTkinter)
+    │   ├── app.py           # main window: Akun / Battle & Sesi / Setup & Cek + log
+    │   ├── theme.py         # colours and styled widgets
+    │   ├── model.py         # config.json ⇄ form, log → run count per account
+    │   ├── runner.py        # runs the bot as a separate process, Start / Stop
+    │   ├── browsers.py      # your DevTools shortcuts + installed browsers, opens one per account
+    │   └── checks.py        # setup guide + checks
     └── flows/               # bot flows
-        ├── navigator.py     # check_tab: routing per mode
+        ├── navigator.py     # check_tab: detects the page (finder / solo / battle) and routes
         ├── finder.py        # find & join a raid
         ├── battle.py        # handle_battle + full auto
+        ├── revive.py        # party wipe → Salute / Rejoin revive (full auto)
         ├── manual.py        # manual mode driven by manual.json
         └── pending_battle.py
 ```

@@ -4,9 +4,13 @@ import json
 import math
 import os
 import re
+import sys
 
-# Root project (folder yang berisi main.py)
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Root project (folder yang berisi main.py). Versi .exe (PyInstaller): folder tempat .exe berada.
+if getattr(sys, "frozen", False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_FILE = os.path.join(BASE_DIR, "config.json")
 DATA_FILE = os.path.join(BASE_DIR, "data.json")
 MANUAL_FILE = os.path.join(BASE_DIR, "manual.json")

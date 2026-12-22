@@ -4,3 +4,4 @@ pyautogui==0.9.54
 pyscreeze==0.1.30
 pillow==11.0.0
 websocket-client==1.9.2
+customtkinter==5.2.2
