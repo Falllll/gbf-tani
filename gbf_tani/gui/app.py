@@ -12,6 +12,7 @@ from gbf_tani.gui import browsers, checks
 from gbf_tani.gui import theme as t
 from gbf_tani.gui.model import (
     ALLY_CHOICES,
+    FATE_URL,
     MANUAL_ACTIONS,
     MAX_ACCOUNTS,
     RunTracker,
@@ -72,6 +73,7 @@ class App(ctk.CTk):
         self.port_state = {}         # nomor akun → hasil tab_status terakhir
         self._watch = (self.form.background, self.form.account_count)  # dibaca thread cek port (bukan widget Tk)
 
+        self.mode = "fate" if self.form.mode == "fate" else "farm"
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(3, weight=1)
         self._build_header()
@@ -80,7 +82,7 @@ class App(ctk.CTk):
         self._build_main()
         self._build_solomonis()
         self._build_bottom_bar()
-        self._show_mode("farm")
+        self._show_mode(self.mode)
 
         self._show_view("akun")
         self.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -124,25 +126,32 @@ class App(ctk.CTk):
         bar.grid(row=2, column=0, sticky="ew", padx=18, pady=(0, 10))
         t.caps(bar, "Mode").pack(side="left", padx=(0, 10))
         self.modes = {}
-        for key, title in (("farm", "Raid & Quest"), ("solomonis", "Solomonis Evoking")):
+        for key, title in (("farm", "Raid & Quest"), ("fate", "Fate Episodes"), ("solomonis", "Solomonis Evoking")):
             btn = t.segment(bar, title, lambda k=key: self._show_mode(k))
             btn.configure(height=32, width=10)
             btn.pack(side="left", padx=(0, 6))
             self.modes[key] = btn
 
     def _show_mode(self, key):
+        changed = key != self.mode
         self.mode = key
         for name, btn in self.modes.items():
             t.style_segment(btn, name == key)
-        if key == "farm":
+        runnable = key in ("farm", "fate")
+        if hasattr(self, "summary_text") and not self.runner.running():
+            self._refresh_summary()
+        if runnable:
             self.solomonis_panel.grid_remove()
             self.main_area.grid()
+            if changed:
+                self._collect_rows()
+                self._render_accounts()  # kartu akun & petunjuk beda antara Raid dan Fate
         else:
             self.main_area.grid_remove()
             self.solomonis_panel.grid()
         if not self.runner.running():
-            self.start_button.configure(state="normal" if key == "farm" else "disabled",
-                                        fg_color=t.ACCENT if key == "farm" else "#2c5c58")
+            self.start_button.configure(state="normal" if runnable else "disabled",
+                                        fg_color=t.ACCENT if runnable else "#2c5c58")
 
     def _build_solomonis(self):
         panel = t.panel(self)
@@ -275,6 +284,7 @@ class App(ctk.CTk):
         self.row_vars = {}
         self.account_widgets = {}
         background = self.v_background.get()
+        fate = self.mode == "fate"
 
         if background:
             picker = ctk.CTkFrame(self.accounts_hint, fg_color="transparent")
@@ -290,8 +300,16 @@ class App(ctk.CTk):
             row = ctk.CTkFrame(self.accounts_hint, fg_color="transparent")
             row.pack(fill="x", pady=(8, 0))
             t.secondary(row, "Open all", self._open_all_browsers, width=110, height=32).pack(side="left")
-            t.label(row, "Finder / Solo is automatic from Page:\nBackup Requests → Finder · quest summon page → Solo",
-                    color=t.MUTED, size=11).pack(side="left", padx=10)
+            hint = ("Fate Episodes: the bot opens the Fate page itself.\n"
+                    "Only Reward · Stats Boost · Skill · Lvl Cap +1 episodes." if fate else
+                    "Finder / Solo is automatic from Page:\nBackup Requests → Finder · quest summon page → Solo")
+            t.label(row, hint, color=t.MUTED, size=11).pack(side="left", padx=10)
+        elif fate:
+            t.label(self.accounts_hint, "Uses your mouse & screen. Account 1 = leftmost game window.\n"
+                                        "Fate Episodes: bookmark R must open\n"
+                                        f"   {FATE_URL}\n"
+                                        "Only Reward · Stats Boost · Skill · Lvl Cap +1 episodes.",
+                    color=t.GOLD, size=11).pack(side="left")
         else:
             # mode biasa: finder / solo otomatis dari halaman yang dibuka bookmark R
             t.label(self.accounts_hint, "Uses your mouse & screen. Account 1 = leftmost game window.\n"
@@ -301,7 +319,7 @@ class App(ctk.CTk):
 
         shown = [i + 1 for i in range(self.form.account_count) if self.form.enabled[i] or not background]
         for row, index in enumerate(shown):
-            self._account_card(index, background, row)
+            self._account_card(index, background, row, fate)
 
     def _toggle_account(self, index):
         """Pilih / batal pilih akun yang di-bot (mode background). Minimal satu akun tetap dipilih."""
@@ -313,7 +331,7 @@ class App(ctk.CTk):
         enabled[index - 1] = not enabled[index - 1]
         self._render_accounts()
 
-    def _account_card(self, index, background, row):
+    def _account_card(self, index, background, row, fate=False):
         i = index - 1
         card = t.inner(self.accounts_list)
         card.grid(row=row, column=0, sticky="ew", padx=(2, 8), pady=5)
@@ -339,12 +357,15 @@ class App(ctk.CTk):
         else:
             t.pill(head, "Window %d from left" % index, "Siap").pack(side="left", padx=8)
 
-        values = list(self.raid_labels) or [raid.get()]
-        if raid.get() not in values:
-            values.insert(0, raid.get())
-        t.caps(card, "Raid (finder only)", color=t.DIM).grid(row=1, column=0, sticky="w", padx=12)
-        SearchPicker(card, values, raid, title=f"Raid — account {index}", width=120).grid(
-            row=1, column=1, sticky="ew", padx=(8, 12), pady=3 if background else (3, 12))
+        if not fate:  # fate tidak pakai raid
+            values = list(self.raid_labels) or [raid.get()]
+            if raid.get() not in values:
+                values.insert(0, raid.get())
+            t.caps(card, "Raid (finder only)", color=t.DIM).grid(row=1, column=0, sticky="w", padx=12)
+            SearchPicker(card, values, raid, title=f"Raid — account {index}", width=120).grid(
+                row=1, column=1, sticky="ew", padx=(8, 12), pady=3 if background else (3, 12))
+        elif not background:
+            head.grid_configure(pady=(10, 10))
 
         if background:
             choices = self._choices_for(index)
@@ -358,9 +379,12 @@ class App(ctk.CTk):
             widgets["caption"].grid(row=3, column=1, sticky="ew", padx=(10, 12))
             self.account_widgets[index] = widgets
             self._update_caption(index)
-            t.caps(card, "Page", color=t.DIM).grid(row=4, column=0, sticky="w", padx=12)
-            t.entry(card, url, width=120, placeholder="bookmark_url").grid(row=4, column=1, sticky="ew",
-                                                                            padx=(8, 12), pady=(3, 10))
+            if fate:  # halaman fate dibuka bot sendiri
+                widgets["caption"].grid_configure(pady=(0, 10))
+            else:
+                t.caps(card, "Page", color=t.DIM).grid(row=4, column=0, sticky="w", padx=12)
+                t.entry(card, url, width=120, placeholder="bookmark_url").grid(row=4, column=1, sticky="ew",
+                                                                                padx=(8, 12), pady=(3, 10))
         self.account_widgets[index] = widgets
 
     def _raid_choice(self, raid_id):
@@ -590,7 +614,7 @@ class App(ctk.CTk):
         t.label(session, "Rest time isn't counted.",
                 color=t.MUTED, size=11).pack(anchor="w", padx=60)
         t.switch(session, "Humanizer", self.v_humanizer).pack(anchor="w", padx=14, pady=(10, 0))
-        t.label(session, "Run 30–60 min, rest 30–60 min.",
+        t.label(session, "Run 30–60 min, rest 30–60 min. Raid & Quest only.",
                 color=t.MUTED, size=11).pack(anchor="w", padx=60, pady=(0, 12))
 
         revive = t.inner(view)
@@ -826,6 +850,7 @@ class App(ctk.CTk):
         s.background = self.v_background.get()
         if not s.background:
             s.enabled = [True] * s.account_count
+        s.mode = "fate" if self.mode == "fate" else "raid"
         s.full_auto = self.v_full_auto.get()
         s.fast_refresh = self.v_fast_refresh.get()
         s.revive_finder = self.v_revive_finder.get()
@@ -866,7 +891,7 @@ class App(ctk.CTk):
         return True
 
     def _start(self):
-        if getattr(self, "mode", "farm") != "farm":
+        if getattr(self, "mode", "farm") not in ("farm", "fate"):
             return
         if self.runner.running() or not self._save(quiet=True):
             return
@@ -893,7 +918,7 @@ class App(ctk.CTk):
         self.start_button.configure(state="disabled" if running else "normal",
                                     fg_color="#2c5c58" if running else t.ACCENT)
         self.stop_button.configure(state="normal" if running else "disabled")
-        if not running and getattr(self, "mode", "farm") != "farm":
+        if not running and getattr(self, "mode", "farm") not in ("farm", "fate"):
             self.start_button.configure(state="disabled", fg_color="#2c5c58")
         if running:
             t.set_pill(self.header_pill, "● RUNNING", "Jalan")
@@ -996,8 +1021,8 @@ class App(ctk.CTk):
             if self.v_background.get():
                 n = sum(self.form.enabled[:n])  # yang benar-benar dijalankan
             parts = ["Background" if self.v_background.get() else "Mouse & screen", f"{n} accounts",
-                     "full auto" if self.v_full_auto.get() else "manual"]
-            if self.v_humanizer.get():
+                     "fate episodes" if self.mode == "fate" else ("full auto" if self.v_full_auto.get() else "manual")]
+            if self.v_humanizer.get() and self.mode != "fate":
                 parts.append("humanizer")
             if self.v_timer.get():
                 parts.append(f"timer {self.v_hours.get()} h")

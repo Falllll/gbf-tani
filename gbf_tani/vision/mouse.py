@@ -80,6 +80,32 @@ def click_instant(cx, cy):
             pyautogui.click(x, y)
 
 
+# Windows: 1 notch mouse wheel = 120 (pyautogui.scroll mengirim angka ini apa adanya), ±100 pixel di Chrome
+WHEEL_NOTCH = 120
+PIXELS_PER_NOTCH = 100
+
+
+def scroll_at(x, y, pixels):
+    """Scroll sejauh ±pixels dengan mouse di (x, y): positif = ke bawah, negatif = ke atas.
+    Koordinat relatif jendela akun."""
+    browser = context.browser()
+    if browser is not None:
+        # --- background (CDP) ---
+        browser.scroll(x, y, pixels)
+        return
+    notches = max(1, round(abs(pixels) / PIXELS_PER_NOTCH)) * (1 if pixels > 0 else -1)
+    if context.region() is None:
+        # --- 1 akun ---
+        pyautogui.moveTo(x, y, duration=0.1)
+        pyautogui.scroll(-notches * WHEEL_NOTCH)
+    else:
+        # --- multi akun ---
+        sx, sy = context.to_screen(x, y)
+        with context.INPUT_LOCK:
+            pyautogui.moveTo(sx, sy, duration=0.1)
+            pyautogui.scroll(-notches * WHEEL_NOTCH)
+
+
 def click_box(box, move_duration=0.1):
     """Gambar sudah ketemu → jeda acak → klik titik acak di area gambar."""
     wait_before_click()

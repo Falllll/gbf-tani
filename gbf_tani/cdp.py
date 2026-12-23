@@ -194,6 +194,11 @@ class Browser:
         self.send("Input.dispatchMouseEvent",
                   {**base, "type": "mouseReleased", "button": "left", "buttons": 0, "clickCount": 1})
 
+    def scroll(self, x, y, pixels):
+        """Scroll halaman di (x, y) — pixel screenshot. pixels > 0 = ke bawah. Mouse asli tidak bergerak."""
+        self.send("Input.dispatchMouseEvent", {"type": "mouseWheel", "x": x / self._dpr, "y": y / self._dpr,
+                                               "deltaX": 0, "deltaY": pixels / self._dpr})
+
     def open_bookmark(self):
         """Pengganti klik bookmark R: buka bookmark_url akun ini."""
         self.send("Page.navigate", {"url": self.bookmark_url})

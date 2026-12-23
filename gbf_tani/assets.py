@@ -64,3 +64,23 @@ PARTY_WIPE_TIPS = (BTN_DEAD, PAGE_PARTY_WIPE)
 def party_slot(position):
     """Template karakter party, contoh: party_slot("1st") → assets/party/1st.png"""
     return f"{PARTY_DIR}/{position}.png"
+
+# --- Fate Episodes (#quest/fate) ---
+FATE_HEADER = "assets/fate/header.png"                    # judul "Fate Episodes" di atas daftar
+FATE_ICONS = (                                             # cuma episode dengan ikon ini yang dikerjain
+    "assets/fate/icon_reward.png",
+    "assets/fate/icon_stats.png",
+    "assets/fate/icon_skill.png",
+    "assets/fate/icon_lvlcap.png",
+)
+FATE_SKIP_STORY = "assets/fate/skip_story.png"            # tombol SKIP emas di halaman cerita
+FATE_SKIP_SUMMARY = "assets/fate/skip_summary.png"        # tombol Skip biru di popup Summary
+FATE_POPUP_NO_BATTLE = "assets/fate/popup_no_battle.png"  # "There's no battle in this ... quest"
+FATE_POPUP_USE_AP = "assets/fate/popup_use_ap.png"        # "Support summons aren't available here."
+FATE_POPUP_CONTINUE = "assets/fate/popup_continue.png"    # "Continue playing?"
+FATE_QUEST_RESULTS = "assets/fate/quest_results.png"      # judul QUEST RESULTS
+FATE_COMPLETION_LOOT = "assets/fate/completion_loot.png"  # popup Completion Loot (ikon Skill)
+FATE_SELECT_SUMMON = "assets/fate/select_summon.png"      # teks "Choose a Summon"
+FATE_AUTO_SELECT = "assets/fate/auto_select.png"          # tombol Auto Select di konfirmasi party (party sendiri)
+FATE_AUTO_SELECT_ADD = "assets/fate/auto_select_add.png"  # tombol Add di popup Auto Select
+FATE_NEXT_PAGE = "assets/fate/next_page.png"              # tombol ▶ (halaman berikutnya) di bawah daftar

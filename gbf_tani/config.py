@@ -125,6 +125,11 @@ config_data = _load_json(CONFIG_FILE)
 
 # Urutan sama dengan config.json: raid → battle → akun → sesi
 
+# Mode bot: "raid" (default: finder / solo dipilih otomatis dari halaman) atau "fate" (Fate Episodes)
+mode = "fate" if config_data.get("mode") == "fate" else "raid"
+fate = mode == "fate"
+FATE_URL = "https://game.granbluefantasy.jp/#quest/fate"
+
 # Raid (dipakai kalau halamannya finder; mode finder / solo dipilih otomatis dari halaman)
 raid_ids = _require_raid_ids("raid_id")       # satu raid per akun: [akun 1, akun 2, ...]
 raid_id = raid_ids[0]                         # raid akun 1 / mode 1 akun
@@ -162,7 +167,10 @@ def find_raid(rid):
 
 
 def bookmark_url_for_account(index):
-    """bookmark_url untuk akun ke-index (mulai 1). Daftar lebih pendek dari jumlah akun → pakai yang terakhir."""
+    """bookmark_url untuk akun ke-index (mulai 1). Daftar lebih pendek dari jumlah akun → pakai yang terakhir.
+    Mode fate: selalu halaman Fate Episodes."""
+    if fate:
+        return FATE_URL
     return bookmark_urls[min(index, len(bookmark_urls)) - 1]
 
 

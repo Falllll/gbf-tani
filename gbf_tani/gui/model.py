@@ -13,11 +13,12 @@ import sys
 from dataclasses import dataclass, field
 
 ASSIST_URL = "https://game.granbluefantasy.jp/#quest/assist"
+FATE_URL = "https://game.granbluefantasy.jp/#quest/fate"
 MAX_ACCOUNTS = 8
 
 # Key yang diatur form, urut seperti config.example.json (dipisah baris kosong per grup)
 KEY_GROUPS = (
-    ("raid_id",),
+    ("mode", "raid_id"),
     ("full_auto", "fast_refresh", "revive_finder"),
     ("accounts", "background", "bookmark_url"),
     ("timer", "timer_seconds", "humanizer"),
@@ -61,6 +62,7 @@ def raid_label(raid_id, name):
 
 @dataclass
 class FormState:
+    mode: str = "raid"                                         # "raid" atau "fate" (Fate Episodes)
     background: bool = False
     account_count: int = 1
     enabled: list = field(default_factory=lambda: [True])     # background: akun mana yang dijalankan
@@ -123,6 +125,7 @@ def state_from_config(cfg, raids=None):
     state.raids = _per_account(cfg.get("raid_id"), state.account_count, default_raid)
     state.urls = _per_account(cfg.get("bookmark_url"), state.account_count, ASSIST_URL)
 
+    state.mode = "fate" if cfg.get("mode") == "fate" else "raid"
     for key in ("full_auto", "fast_refresh", "revive_finder", "timer", "humanizer"):
         if isinstance(cfg.get(key), bool):
             setattr(state, key, cfg[key])
@@ -191,6 +194,7 @@ def config_from_state(state):
     else:
         accounts = count
     cfg = {
+        "mode": state.mode,
         "raid_id": _single_or_list(state.raids[:count]),
         "full_auto": state.full_auto,
         "fast_refresh": state.fast_refresh,

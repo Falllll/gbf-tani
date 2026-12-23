@@ -177,6 +177,7 @@ Rules for the bot windows:
 
 ```json
 {
+    "mode": "raid",
     "raid_id": 163,
 
     "full_auto": true,
@@ -195,6 +196,7 @@ Rules for the bot windows:
 
 | Group | Key | Value | Meaning                                                                                                                                                                                    |
 |-------|-----|-------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Mode | `mode` | `"raid"` / `"fate"` | Optional (default `"raid"`). `"fate"` = clear Fate Episodes instead of raids (see [Fate Episodes](#fate-episodes-mode-fate)) |
 | Raid | `raid_id` | number or list | Raid `id` from `data.json`, joined when the page is Backup Requests (finder). Must exist in `data.json` even if you only farm solo. Multi-account: one per account, e.g. `[118, 119, 120]` (see below) |
 | Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`)                                                                                                   |
 | Battle | `fast_refresh` | `true` / `false` | Full auto only. `true` = press back 0.5–1 s after pressing auto, without waiting for the attack button to disappear (faster for setups with long skill animations). Ignored in manual mode |
@@ -249,6 +251,39 @@ Manual mode (`"full_auto": false`) does not revive. To never revive in finder ra
 
 The **Processing — "Waiting for last turn to be processed"** popup (shows up when back is pressed
 too early) is handled in full auto: the bot presses **OK** and then **Reload** (not Back).
+
+### Fate Episodes (`"mode": "fate"`)
+
+Clears Fate Episodes on its own, one after another, from `https://game.granbluefantasy.jp/#quest/fate`.
+In the GUI pick **Fate Episodes** in the mode bar.
+
+- Only episodes with one of these reward icons: **Reward** (crystal), **Stats Boost**, **Skill**,
+  **Lvl Cap +1**. Everything else is left alone.
+- **Background mode** opens the Fate page by itself. **Mouse mode**: bookmark `R` must open
+  `https://game.granbluefantasy.jp/#quest/fate`.
+- The bot reads the screen each time and presses what fits, so episodes with any number of
+  chapters, with or without battles, all work:
+
+| On screen | The bot presses |
+|-----------|-----------------|
+| Fate Episodes list | the top card with an allowed icon (scrolls down, then next page) |
+| "There's no battle in this … quest" / "Use … AP to start this quest?" | OK |
+| Story | SKIP, then Skip in the Summary popup |
+| Select a Summon | the top summon |
+| Party with your own characters | Auto Select → Add → OK, then OK |
+| Other popups (Quest Details, …) | OK |
+| Battle | Auto until it turns on; when the Attack button disappears → Reload (not Back) |
+| "Continue playing?" | OK |
+| QUEST RESULTS | back to the Fate page |
+| Completion Loot | OK, back to the Fate page |
+
+- **Lost a battle** (all party slots `EMPTY`): that episode is skipped for the rest of the session
+  and its title is saved to the `fate_manual` folder, so you know which ones to do yourself.
+- The list has pages. The bot scrolls each page, then presses **▶** for the next one. Finished
+  episodes drop off the list and the Fate page always opens on page 1, so the bot jumps straight to
+  the page where it last found an episode.
+- When the last page has no allowed episode left, that account stops. AP is not checked — the game
+  refills it.
 
 ### Manual mode (`manual.json`)
 
@@ -370,6 +405,7 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 | Use my own skill rotation | `"full_auto": false` and put the steps in `manual.json` (copy `example.json`) — or use the step editor in the GUI |
 | Skip long skill animations | `"full_auto": true`, `"fast_refresh": true` |
 | Leave finder raids on party wipe (no revive) | `"revive_finder": false` |
+| Clear Fate Episodes | `"mode": "fate"` — mouse mode: `R` = `#quest/fate` |
 | Run 2 accounts on different raids | `"accounts": 2`, `"raid_id": [118, 119]` |
 | Bot only account 3 (background) | `"background": true`, `"accounts": [3]` |
 | Stop after 3 hours of running | `"timer": true`, `"timer_seconds": "3 * 60 * 60"` |
@@ -430,6 +466,7 @@ gbf-tani/
         ├── finder.py        # find & join a raid
         ├── battle.py        # handle_battle + full auto
         ├── revive.py        # party wipe → Salute / Rejoin revive (full auto)
+        ├── fate.py          # Fate Episodes: screen → button, picks episodes by reward icon
         ├── manual.py        # manual mode driven by manual.json
         └── pending_battle.py
 ```

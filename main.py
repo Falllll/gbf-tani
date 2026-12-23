@@ -4,7 +4,8 @@ import time
 import traceback
 
 from gbf_tani import config, context, session
-from gbf_tani.config import account_ids, accounts, background, humanizer, raid_ids, timer, timer_seconds
+from gbf_tani.config import account_ids, accounts, background, fate, humanizer, raid_ids, timer, timer_seconds
+from gbf_tani.flows import fate as fate_flow
 from gbf_tani.flows.navigator import check_tab
 from gbf_tani.humanizer import Humanizer
 from gbf_tani.log import log
@@ -30,28 +31,39 @@ def _enable_ctrl_break():
 
 def _run():
     print("🚀 Bot start...")
+    use_humanizer = humanizer and not fate  # fate: kerjain sampai habis, tanpa istirahat
     if timer:
-        note = " jalan (waktu istirahat humanizer tidak dihitung)" if humanizer else ""
+        note = " jalan (waktu istirahat humanizer tidak dihitung)" if use_humanizer else ""
         print(f"⏱️ Timer aktif: bot berhenti setelah {timer_seconds / 3600:g} jam{note}")
 
     highest = max(account_ids)
-    if len(raid_ids) > highest:
+    if fate:
+        print("📖 Mode Fate Episodes: cuma episode dengan ikon Reward / Stats Boost / Skill / Lvl Cap +1")
+        if background:
+            print(f"   Bot buka sendiri {config.FATE_URL}")
+        else:
+            print(f"   ⚠️ Bookmark R HARUS membuka {config.FATE_URL}")
+    elif len(raid_ids) > highest:
         unused = ", ".join(str(r) for r in raid_ids[highest:])
         print(f"⚠️ raid_id berisi {len(raid_ids)} raid tapi akun terakhir = {highest} → raid {unused} tidak dipakai")
 
     if "finder" in config.config_data:
         print('ℹ️ "finder" di config.json sudah tidak dipakai (finder / solo dipilih otomatis dari halaman) — boleh dihapus')
-    print("🧭 Mode otomatis: halaman backup request → finder, halaman solo → solo")
+    if not fate:
+        print("🧭 Mode otomatis: halaman backup request → finder, halaman solo → solo")
 
-    rest = Humanizer() if humanizer else None
+    if fate and humanizer:
+        print("ℹ️ Humanizer tidak dipakai di mode Fate Episodes")
+    rest = Humanizer() if use_humanizer else None
 
     if background:
         run_background(rest)
     elif accounts == 1:
         missing = []
         note = _raid_note(1, config.selected_raid, missing)
-        print(f"🎯 {note[0].upper()}{note[1:]}")
-        _stop_if_missing(missing)
+        if not fate:
+            print(f"🎯 {note[0].upper()}{note[1:]}")
+            _stop_if_missing(missing)
         session.start()
         _start_humanizer(rest)
         run_single(rest)
@@ -61,6 +73,8 @@ def _run():
 
 def _raid_note(index, raid, missing):
     """'raid finder 163 (Agastia)' untuk baris info akun; raid_id yang tidak ada di data.json dicatat ke missing."""
+    if fate:
+        return "fate episodes"
     rid = config.raid_id_for_account(index)
     if raid:
         return f"raid finder {rid} ({raid['name']})"
@@ -88,6 +102,14 @@ def _print_limit():
     print(f"Runtime limit reached ({timer_seconds / 3600:g} hours). Exiting.")
 
 
+def _step():
+    """Satu langkah bot. Return False kalau akun ini sudah selesai (mode fate: episode habis)."""
+    if fate:
+        return fate_flow.step()
+    check_tab()
+    return True
+
+
 # ---------------------------------------------------------------------------
 # 1 akun: layar penuh, satu loop (perilaku lama)
 # ---------------------------------------------------------------------------
@@ -99,7 +121,8 @@ def run_single(rest=None):
             break
         if rest and rest.should_rest():
             rest.rest(stop_check=lambda: False)  # timer tidak jalan selama istirahat
-        check_tab()
+        if not _step():
+            break
 
 
 # ---------------------------------------------------------------------------
@@ -204,7 +227,9 @@ def _account_loop(index, window, raid, rest=None, browser=None):
         while not session.STOP.is_set():
             if rest:
                 rest.checkpoint(session.STOP)
-            check_tab()
+            if not _step():
+                log("⛔ Akun ini selesai.")
+                break
     except SystemExit:
         log("⛔ Akun ini berhenti.")
     except Exception:

@@ -1,10 +1,12 @@
 {
+    "mode": "fate",
     "raid_id": 146,
 
     "full_auto": false,
     "fast_refresh": true,
+    "revive_finder": true,
 
-    "accounts": 2,
+    "accounts": [2],
     "background": true,
     "bookmark_url": "https://game.granbluefantasy.jp/#quest/assist",
 
