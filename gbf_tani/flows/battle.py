@@ -2,7 +2,7 @@
 import random
 import time
 
-from gbf_tani import assets, raids, session
+from gbf_tani import assets, config, raids, session, skyscope
 from gbf_tani.config import fast_refresh, full_auto, revive_finder
 from gbf_tani.flows.manual import manual
 from gbf_tani.flows.revive import is_party_wiped, try_revive
@@ -28,6 +28,8 @@ def handle_battle():
         button_reload()
 
     run_battle(revive=revive_finder)
+    if config.skyscope:
+        skyscope.record_run()
 
 
 def run_battle(revive=True):
@@ -73,7 +75,7 @@ def fa(revive=True):
                 click_bookmark()
                 return True
 
-            if is_party_wiped(screen):
+            if _party_wiped(screen):
                 if _revive_or_leave(revive):
                     fail_count = 0
                     continue
@@ -126,6 +128,14 @@ def _handle_processing_popup(screen):
     return True
 
 
+def _party_wiped(screen):
+    """Party wipe, dicek 2x (jeda 1.5 detik) supaya layar loading / gelap waktu masuk battle tidak salah baca."""
+    if not is_party_wiped(screen):
+        return False
+    time.sleep(1.5)
+    return is_party_wiped(screenshot())
+
+
 def _revive_or_leave(revive):
     """Party wipe: revive kalau diizinkan. Return True kalau berhasil revive (lanjut battle)."""
     if not revive:
@@ -149,7 +159,7 @@ def _wait_attack_resolved(revive=True):
             log("✅ Tombol attack hilang, battle action selesai")
             return False
 
-        if is_party_wiped(screen):
+        if _party_wiped(screen):
             if _revive_or_leave(revive):
                 return False  # sudah revive → caller klik back, lanjut battle
             click_bookmark()

@@ -2,6 +2,7 @@
 import time
 
 from gbf_tani import assets, raids, session
+from gbf_tani.flows import finder_filter
 from gbf_tani.flows.battle import handle_battle
 from gbf_tani.flows.pending_battle import handling_pending_battle
 from gbf_tani.game.buttons import button_refresh, button_reload, button_bookmark, click_bookmark
@@ -37,6 +38,10 @@ def select_raid():
         log("❌ raid_source tidak ditemukan di data.json/config.json")
         return False
 
+    # Pastikan raid ini ada di slot Finder (1st–4th) dan slot itu yang aktif
+    if not finder_filter.ensure(raid):
+        return False
+
     log(f"🔍 Mulai cari raid {raid_name}")
     fail_count = 0
 
@@ -54,6 +59,7 @@ def select_raid():
             time.sleep(2)
             if fail_count >= MAX_FAIL:
                 log("❌ Raid gagal terdeteksi 10x → reload + bookmark.")
+                finder_filter.forget()  # cek ulang slot Finder di putaran berikutnya
                 button_reload()
                 time.sleep(0.5)
                 button_bookmark()
@@ -92,6 +98,8 @@ def select_raid():
             return True
 
         handle_battle()
+        if raids.current().get("id") != raid.get("id"):
+            return True  # Skyscope pindah raid → mulai lagi dari awal (slot Finder disesuaikan)
 
 
 def _check_join_popups(after_summon):

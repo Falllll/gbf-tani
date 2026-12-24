@@ -196,7 +196,8 @@ Rules for the bot windows:
 
 | Group | Key | Value | Meaning                                                                                                                                                                                    |
 |-------|-----|-------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Mode | `mode` | `"raid"` / `"fate"` | Optional (default `"raid"`). `"fate"` = clear Fate Episodes instead of raids (see [Fate Episodes](#fate-episodes-mode-fate)) |
+| Mode | `mode` | `"raid"` / `"fate"` / `"skyscope"` | Optional (default `"raid"`). `"fate"` = clear Fate Episodes instead of raids (see [Fate Episodes](#fate-episodes-mode-fate)). `"skyscope"` = a queue of finder raids per account (see [Skyscope](#skyscope-mode-skyscope)) |
+| Mode | `skyscope` | object | Skyscope only: the queue per account, e.g. `{"1": [{"raid": 163, "runs": 20}, {"raid": 101, "runs": 10}]}` |
 | Raid | `raid_id` | number or list | Raid `id` from `data.json`, joined when the page is Backup Requests (finder). Must exist in `data.json` even if you only farm solo. Multi-account: one per account, e.g. `[118, 119, 120]` (see below) |
 | Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`)                                                                                                   |
 | Battle | `fast_refresh` | `true` / `false` | Full auto only. `true` = press back 0.5–1 s after pressing auto, without waiting for the attack button to disappear (faster for setups with long skill animations). Ignored in manual mode |
@@ -266,7 +267,7 @@ In the GUI pick **Fate Episodes** in the mode bar.
 
 | On screen | The bot presses |
 |-----------|-----------------|
-| Fate Episodes list | the top card with an allowed icon (scrolls down, then next page) |
+| Fate Episodes list | the top card with an allowed icon (scrolls down, then page 2…5) |
 | "There's no battle in this … quest" / "Use … AP to start this quest?" | OK |
 | Story | SKIP, then Skip in the Summary popup |
 | Select a Summon | the top summon |
@@ -277,13 +278,51 @@ In the GUI pick **Fate Episodes** in the mode bar.
 | QUEST RESULTS | back to the Fate page |
 | Completion Loot | OK, back to the Fate page |
 
-- **Lost a battle** (all party slots `EMPTY`): that episode is skipped for the rest of the session
-  and its title is saved to the `fate_manual` folder, so you know which ones to do yourself.
-- The list has pages. The bot scrolls each page, then presses **▶** for the next one. Finished
-  episodes drop off the list and the Fate page always opens on page 1, so the bot jumps straight to
-  the page where it last found an episode.
-- When the last page has no allowed episode left, that account stops. AP is not checked — the game
-  refills it.
+- **"…reading through the following side story"** with a **Spoil Me** box: the bot ticks it and
+  presses **Play**, then carries on as usual.
+- **Lost a battle** (all party slots `EMPTY`) or the side-story popup **without** Spoil Me
+  (the episode needs a side story first): the bot presses Close and leaves that episode for the rest of the session
+  and saves its title to the `fate_manual` folder, so you know which ones to do yourself.
+- The list has pages. The bot scrolls each page, then presses the next page number (2, 3, …) —
+  up to page 5. Finished episodes drop off the list (later ones move up) and the Fate page always
+  opens on page 1, so the bot jumps straight to the page where it last found an episode.
+- When pages 1–5 (or the last page) have no allowed episode left, that account stops. AP is not
+  checked — the game refills it.
+
+### Finder slots (1st–4th)
+
+The Finder tab only shows backup requests from the active slot, and the slots are set in
+**Settings**. Before searching, the bot makes sure the raid is in a slot and that slot is active:
+
+1. Slot pictures hidden (**▲**) → press it so the raid pictures show.
+2. Raid in 1st–4th → press that slot.
+3. Not in any slot → **Settings** → **Standard** / **Impossible** tab (`type` in `data.json`) → tile
+   number `tile` (counted from the top left) → pick the raid (scrolls if needed) → **OK** → **Close**.
+   The raid goes into the slot that is selected in Set Filters. Raid not in the list / OK does not
+   show up → the raid is not unlocked on that account, and that account stops.
+4. Back in Finder → check the pictures again → press the right slot.
+
+The slot is remembered, so the full check runs once per raid. Pictures per raid:
+`assets/raids/thumb/<id>.png` (cut from the "Select a raid battle" list). A raid without one is
+searched in the active slot, like before.
+
+### Skyscope (`"mode": "skyscope"`)
+
+A queue of finder raids per account: e.g. account 1 runs Agastia ×20, then Proto Bahamut ×10,
+then stops. In the GUI pick **Skyscope** and add raids per account with **+ Add raid**.
+
+```json
+"mode": "skyscope",
+"skyscope": {
+    "1": [{"raid": 163, "runs": 20}, {"raid": 101, "runs": 10}],
+    "2": [{"raid": 176, "runs": 15}]
+}
+```
+
+- Every finished finder battle counts as 1 run of the raid at the top of the queue.
+- When a raid reaches its runs, the bot switches the Finder slot to the next raid (see
+  [Finder slots](#finder-slots-1st4th)).
+- When the queue is done, that account stops. `R` / `bookmark_url` must open Backup Requests.
 
 ### Manual mode (`manual.json`)
 
@@ -406,6 +445,7 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 | Skip long skill animations | `"full_auto": true`, `"fast_refresh": true` |
 | Leave finder raids on party wipe (no revive) | `"revive_finder": false` |
 | Clear Fate Episodes | `"mode": "fate"` — mouse mode: `R` = `#quest/fate` |
+| Farm raid A ×20 then raid B ×10, then stop | `"mode": "skyscope"` + `"skyscope"` queue |
 | Run 2 accounts on different raids | `"accounts": 2`, `"raid_id": [118, 119]` |
 | Bot only account 3 (background) | `"background": true`, `"accounts": [3]` |
 | Stop after 3 hours of running | `"timer": true`, `"timer_seconds": "3 * 60 * 60"` |
@@ -432,7 +472,7 @@ gbf-tani/
 ├── gui.py                   # GUI entry point (also the .exe); `--bot` runs the bot without GUI
 ├── build.ps1                # builds the shareable bundle (PyInstaller)
 ├── config.json              # bot settings (copy from config.example.json)
-├── data.json                # raid list + reference image per raid
+├── data.json                # raid list + reference image per raid (+ Settings tab "type" & "tile")
 ├── manual.json              # step list for manual mode
 ├── assets/                  # reference images (buttons, pages, party, raids)
 └── gbf_tani/
@@ -444,7 +484,8 @@ gbf-tani/
     ├── windows.py           # finds the game browser windows (multi-account)
     ├── log.py               # print with [Akun N] prefix in multi-account mode
     ├── humanizer.py         # random work / rest sessions
-    ├── raids.py             # raid of the current account (per-account raid_id)
+    ├── raids.py             # raid of the current account (per-account raid_id / Skyscope queue)
+    ├── skyscope.py          # Skyscope queue per account: runs per raid, next raid, done
     ├── vision/              # low level, knows nothing about the game
     │   ├── capture.py       # screenshot
     │   ├── matcher.py       # template matching
@@ -464,6 +505,7 @@ gbf-tani/
     └── flows/               # bot flows
         ├── navigator.py     # check_tab: detects the page (finder / solo / battle) and routes
         ├── finder.py        # find & join a raid
+        ├── finder_filter.py # put the raid in a Finder slot (Settings) and make it active
         ├── battle.py        # handle_battle + full auto
         ├── revive.py        # party wipe → Salute / Rejoin revive (full auto)
         ├── fate.py          # Fate Episodes: screen → button, picks episodes by reward icon

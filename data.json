@@ -8,17 +8,19 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "standard"
+            "type": "standard",
+            "tile": 4
         },
         {
             "id": 101,
-            "name": "Wings Of Terror / Proto Baha",
+            "name": "Proto Bahamut",
             "source": "assets/raids/raid_bahan.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "standard"
+            "type": "standard",
+            "tile": 4
         },
         {
             "id": 102,
@@ -28,7 +30,8 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "standard"
+            "type": "standard",
+            "tile": 4
         },
         {
             "id": 103,
@@ -38,7 +41,8 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "standard"
+            "type": "standard",
+            "tile": 4
         },
         {
             "id": 104,
@@ -48,7 +52,8 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "standard"
+            "type": "standard",
+            "tile": 5
         },
         {
             "id": 105,
@@ -58,7 +63,8 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "standard"
+            "type": "standard",
+            "tile": 5
         },
         {
             "id": 106,
@@ -68,7 +74,8 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "standard"
+            "type": "standard",
+            "tile": 5
         },
         {
             "id": 107,
@@ -78,7 +85,8 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "standard"
+            "type": "standard",
+            "tile": 5
         },
         {
             "id": 108,
@@ -88,67 +96,74 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "standard"
+            "type": "standard",
+            "tile": 6
         },
         {
             "id": 109,
-            "name": "Tiamat M1",
+            "name": "Tiamat Omega (Impossible) / M1",
             "source": "assets/raids/raid_tia_m1.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 1
         },
         {
             "id": 110,
-            "name": "Colo M1",
+            "name": "Colossus Omega (Impossible) / M1",
             "source": "assets/raids/raid_colo_m1.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 1
         },
         {
             "id": 111,
-            "name": "Levi M1",
+            "name": "Leviathan Omega (Impossible) / M1",
             "source": "assets/raids/raid_levi_m1.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 6,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 1
         },
         {
             "id": 112,
-            "name": "Yugu M1",
+            "name": "Yggdrasil Omega (Impossible) / M1",
             "source": "assets/raids/raid_yugu_m1.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 6,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 1
         },
         {
             "id": 113,
-            "name": "Lumi M1",
+            "name": "Luminiera Omega (Impossible) / M1",
             "source": "assets/raids/raid_lumi_m1.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 6,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 1
         },
         {
             "id": 114,
-            "name": "Celes M1",
+            "name": "Celeste Omega (Impossible) / M1",
             "source": "assets/raids/raid_celes_m1.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 6,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 1
         },
         {
             "id": 115,
@@ -158,7 +173,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 2
         },
         {
             "id": 116,
@@ -168,17 +184,19 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 2
         },
         {
             "id": 117,
-            "name": "Alexiel",
+            "name": "Godsworn Alexiel",
             "source": "assets/raids/raid_alexiel.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 2
         },
         {
             "id": 118,
@@ -188,7 +206,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 2
         },
         {
             "id": 119,
@@ -198,7 +217,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 2
         },
         {
             "id": 120,
@@ -208,7 +228,8 @@
             "grid": "",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 2
         },
         {
             "id": 121,
@@ -218,7 +239,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 2
         },
         {
             "id": 122,
@@ -228,7 +250,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 3
         },
         {
             "id": 123,
@@ -238,7 +261,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 3
         },
         {
             "id": 124,
@@ -248,7 +272,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 3
         },
         {
             "id": 125,
@@ -258,7 +283,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 3
         },
         {
             "id": 126,
@@ -268,7 +294,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 3
         },
         {
             "id": 127,
@@ -278,7 +305,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 3
         },
         {
             "id": 128,
@@ -288,7 +316,8 @@
             "grid": "",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 4
         },
         {
             "id": 129,
@@ -298,7 +327,8 @@
             "grid": "",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 4
         },
         {
             "id": 130,
@@ -308,7 +338,8 @@
             "grid": "",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 4
         },
         {
             "id": 131,
@@ -318,7 +349,8 @@
             "grid": "",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 4
         },
         {
             "id": 132,
@@ -328,7 +360,8 @@
             "grid": "",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 4
         },
         {
             "id": 133,
@@ -338,37 +371,41 @@
             "grid": "",
             "intro": true,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 4
         },
         {
             "id": 134,
-            "name": "Huanglong & Qilin",
+            "name": "Huanglong and Qilin",
             "source": "assets/raids/raid_hlql.png",
             "mode": "v1",
             "grid": "",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 5
         },
         {
             "id": 135,
-            "name": "Dark Rapture / Faasan ",
+            "name": "Lucilius / Dark Rapture / Faa",
             "source": "assets/raids/raid_faan.png",
             "mode": "v1",
             "grid": "",
             "intro": true,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 5
         },
         {
             "id": 136,
-            "name": "The Four Primarch",
+            "name": "The Four Primarchs",
             "source": "assets/raids/raid_4prim.png",
             "mode": "v1",
             "grid": "",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 5
         },
         {
             "id": 137,
@@ -378,67 +415,74 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 5
         },
         {
             "id": 138,
-            "name": "Tiamat M3",
+            "name": "Tiamat Aura Omega / M3",
             "source": "assets/raids/raid_tia_m3.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 6
         },
         {
             "id": 139,
-            "name": "Colo M3",
+            "name": "Colossus Ira Omega / M3",
             "source": "assets/raids/raid_colo_m3.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 6
         },
         {
             "id": 140,
-            "name": "Levi M3",
+            "name": "Leviathan Mare Omega / M3",
             "source": "assets/raids/raid_levi_m3.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 6
         },
         {
             "id": 141,
-            "name": "Yugu M3",
+            "name": "Yggdrasil Arbos Omega / M3",
             "source": "assets/raids/raid_yugu_m3.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 6
         },
         {
             "id": 142,
-            "name": "Lumi M3",
+            "name": "Luminiera Credo Omega / M3",
             "source": "assets/raids/raid_lumi_credo.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 6
         },
         {
             "id": 143,
-            "name": "Celes M3",
+            "name": "Celeste Ater Omega / M3",
             "source": "assets/raids/raid_celes_m3.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 6
         },
         {
             "id": 144,
@@ -448,7 +492,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 7
         },
         {
             "id": 145,
@@ -458,7 +503,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 7
         },
         {
             "id": 146,
@@ -468,7 +514,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 7
         },
         {
             "id": 147,
@@ -478,7 +525,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 7
         },
         {
             "id": 148,
@@ -488,7 +536,8 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 7
         },
         {
             "id": 149,
@@ -498,17 +547,19 @@
             "grid": "",
             "intro": false,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 7
         },
         {
             "id": 150,
-            "name": "Proto Bahamut HL",
+            "name": "Proto Bahamut (Impossible) / PBHL",
             "source": "assets/raids/raid_pbhl.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 8
         },
         {
             "id": 151,
@@ -518,57 +569,63 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 8
         },
         {
             "id": 152,
-            "name": "Grand Order HL",
+            "name": "Grand Order (Impossible) / GOHL",
             "source": "assets/raids/raid_gohl.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 8
         },
         {
             "id": 153,
-            "name": "Ultimate Bahamut HL",
+            "name": "Ultimate Bahamut (Impossible) / UBHL",
             "source": "assets/raids/raid_ubhl.png",
             "mode": "v1",
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 8
         },
         {
             "id": 154,
-            "name": "Dark Rapture (Hard)",
+            "name": "Lucilius (Hard) / Dark Rapture (Hard)",
             "source": "assets/raids/raid_faahl.png",
             "mode": "v1",
             "grid": "",
             "intro": true,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 10
         },
         {
             "id": 155,
-            "name": "Beelzebub",
+            "name": "Beelzebub / Long Live the King",
             "source": "assets/raids/raid_bubs.png",
             "mode": "v2",
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 10
         },
         {
             "id": 156,
-            "name": "Belial",
+            "name": "Belial / The Fallen Angel of Cunning",
             "source": "assets/raids/raid_belial.png",
             "mode": "v2",
             "grid": "",
             "intro": true,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 10
         },
         {
             "id": 157,
@@ -578,7 +635,8 @@
             "grid": "",
             "intro": false,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 10
         },
         {
             "id": 158,
@@ -588,7 +646,8 @@
             "grid": "ex",
             "intro": true,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 11
         },
         {
             "id": 159,
@@ -598,7 +657,8 @@
             "grid": "ex",
             "intro": true,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 11
         },
         {
             "id": 160,
@@ -608,7 +668,8 @@
             "grid": "ex",
             "intro": true,
             "participant": 18,
-            "type": "standard"
+            "type": "impossible",
+            "tile": 11
         },
         {
             "id": 161,
@@ -618,7 +679,8 @@
             "grid": "ex",
             "intro": true,
             "participant": 18,
-            "type": "standard"
+            "type": "impossible",
+            "tile": 11
         },
         {
             "id": 162,
@@ -628,7 +690,8 @@
             "grid": "ex",
             "intro": true,
             "participant": 18,
-            "type": "standard"
+            "type": "impossible",
+            "tile": 11
         },
         {
             "id": 163,
@@ -638,7 +701,8 @@
             "grid": "ex",
             "intro": true,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 11
         },
         {
             "id": 164,
@@ -648,7 +712,8 @@
             "grid": "ex",
             "intro": true,
             "participant": 6,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 12
         },
         {
             "id": 165,
@@ -658,7 +723,8 @@
             "grid": "ex",
             "intro": true,
             "participant": 6,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 12
         },
         {
             "id": 166,
@@ -668,17 +734,19 @@
             "grid": "ex",
             "intro": true,
             "participant": 6,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 12
         },
         {
             "id": 167,
-            "name": "Super Ultimate Bahamut subaha",
+            "name": "Super Ultimate Bahamut / SUBaha",
             "source": "assets/raids/raid_subaha.png",
             "mode": "v2",
             "grid": "ex",
             "intro": false,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 14
         },
         {
             "id": 168,
@@ -688,7 +756,8 @@
             "grid": "ex",
             "intro": true,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 15
         },
         {
             "id": 169,
@@ -698,67 +767,118 @@
             "grid": "ex",
             "intro": true,
             "participant": 30,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 15
         },
         {
             "id": 170,
-            "name": "Belmelvorlk",
+            "name": "Prosperity Verboten: Belmervolk",
             "source": "assets/raids/raid_belmelvork.png",
             "mode": "v2",
             "grid": "ex",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 9
         },
         {
             "id": 171,
-            "name": "Nihuyvintae",
+            "name": "Mortality Verboten: Nihuyvintae",
             "source": "assets/raids/raid_nihuyvintae.png",
             "mode": "v2",
             "grid": "ex",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 9
         },
         {
             "id": 172,
-            "name": "Narophirmidas",
+            "name": "Desire Verboten: Narophirmidas",
             "source": "assets/raids/raid_narophirmidas.png",
             "mode": "v2",
             "grid": "ex",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 9
         },
         {
             "id": 173,
-            "name": "Macutanmacar",
+            "name": "Liberation Verboten: Macutanmacar",
             "source": "assets/raids/raid_macutanmacar.png",
             "mode": "v2",
             "grid": "ex",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 9
         },
         {
             "id": 174,
-            "name": "Papahlukruva",
+            "name": "Knowledge Verboten: Papahlukruva",
             "source": "assets/raids/raid_papahlukruva.png",
             "mode": "v2",
             "grid": "ex",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 9
         },
         {
             "id": 175,
-            "name": "Zamalvoch",
+            "name": "Sanctity Verboten: Zamalvoch",
             "source": "assets/raids/raid_zamalvoch.png",
             "mode": "v2",
             "grid": "ex",
             "intro": true,
             "participant": 18,
-            "type": "impossible"
+            "type": "impossible",
+            "tile": 9
+        },
+        {
+            "id": 176,
+            "name": "Prosperity Verboten: Belmervolk (Hard)",
+            "source": "assets/raids/raid_belmelvork_hard.png",
+            "mode": "v2",
+            "grid": "ex",
+            "intro": true,
+            "participant": 6,
+            "type": "impossible",
+            "tile": 13
+        },
+        {
+            "id": 177,
+            "name": "Mortality Verboten: Nihuyvintae (Hard)",
+            "source": "assets/raids/raid_nihuyvintae_hard.png",
+            "mode": "v2",
+            "grid": "ex",
+            "intro": true,
+            "participant": 6,
+            "type": "impossible",
+            "tile": 13
+        },
+        {
+            "id": 178,
+            "name": "Knowledge Verboten: Papahlukruva (Hard)",
+            "source": "assets/raids/raid_papahlukruva_hard.png",
+            "mode": "v2",
+            "grid": "ex",
+            "intro": true,
+            "participant": 6,
+            "type": "impossible",
+            "tile": 13
+        },
+        {
+            "id": 179,
+            "name": "Sanctity Verboten: Zamalvoch (Hard)",
+            "source": "assets/raids/raid_zamalvoch_hard.png",
+            "mode": "v2",
+            "grid": "ex",
+            "intro": true,
+            "participant": 6,
+            "type": "impossible",
+            "tile": 13
         }
     ]
 }

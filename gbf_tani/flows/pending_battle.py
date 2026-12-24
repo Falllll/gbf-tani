@@ -1,7 +1,7 @@
 # gbf_tani/flows/pending_battle.py
 import time
 
-from gbf_tani import assets, raids
+from gbf_tani import assets, config, raids, skyscope
 from gbf_tani.game.buttons import button_reload, click_bookmark, click_back
 from gbf_tani.game.popups import is_battle_result
 from gbf_tani.vision.capture import screenshot
@@ -16,15 +16,17 @@ def handling_pending_battle():
     """
     Popup pending battle → klik OK, lalu buka raid pending satu per satu
     sampai tidak ada lagi. Return True kalau bersih, False kalau result tidak muncul.
+    Skyscope: raid yang dicari = semua raid di antrian akun ini (hasil raid sebelumnya bisa masih
+    nyangkut waktu bot sudah pindah raid).
     """
     log("⚠️ Handling pending battle...")
-    raid_source = raids.current().get("source")
+    sources = _pending_sources()
 
     click_image(assets.BTN_OK, threshold=0.7)
     time.sleep(1)
 
     while True:
-        coords = match_template(screenshot(), raid_source, threshold=0.4, return_coords=True, preprocess=True)
+        coords = _best_pending(screenshot(), sources)
 
         if not coords:
             log("✅ Tidak ada raid pending lagi, keluar dari handling_pending_battle")
@@ -43,6 +45,29 @@ def handling_pending_battle():
             click_bookmark()
             time.sleep(1)
             return False
+
+
+def _pending_sources():
+    """Gambar raid (source) yang dicari di daftar pending: raid sekarang + antrian Skyscope."""
+    candidates = [raids.current()]
+    if config.skyscope:
+        candidates += skyscope.all_raids()
+    sources = []
+    for raid in candidates:
+        source = (raid or {}).get("source")
+        if source and source not in sources:
+            sources.append(source)
+    return sources
+
+
+def _best_pending(screen, sources):
+    """Match dengan skor tertinggi dari semua gambar raid, atau False."""
+    best = False
+    for source in sources:
+        coords = match_template(screen, source, threshold=0.4, return_coords=True, preprocess=True)
+        if coords and (not best or coords.score > best.score):
+            best = coords
+    return best
 
 
 def _wait_result_and_back():

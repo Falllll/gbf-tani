@@ -74,7 +74,7 @@ FATE_ICONS = (                                             # cuma episode dengan
     "assets/fate/icon_lvlcap.png",
 )
 FATE_SKIP_STORY = "assets/fate/skip_story.png"            # tombol SKIP emas di halaman cerita
-FATE_SKIP_SUMMARY = "assets/fate/skip_summary.png"        # tombol Skip biru di popup Summary
+FATE_SUMMARY_BUTTONS = "assets/fate/summary_buttons.png"  # baris tombol "View Script | Skip" di popup Summary
 FATE_POPUP_NO_BATTLE = "assets/fate/popup_no_battle.png"  # "There's no battle in this ... quest"
 FATE_POPUP_USE_AP = "assets/fate/popup_use_ap.png"        # "Support summons aren't available here."
 FATE_POPUP_CONTINUE = "assets/fate/popup_continue.png"    # "Continue playing?"
@@ -83,4 +83,19 @@ FATE_COMPLETION_LOOT = "assets/fate/completion_loot.png"  # popup Completion Loo
 FATE_SELECT_SUMMON = "assets/fate/select_summon.png"      # teks "Choose a Summon"
 FATE_AUTO_SELECT = "assets/fate/auto_select.png"          # tombol Auto Select di konfirmasi party (party sendiri)
 FATE_AUTO_SELECT_ADD = "assets/fate/auto_select_add.png"  # tombol Add di popup Auto Select
-FATE_NEXT_PAGE = "assets/fate/next_page.png"              # tombol ▶ (halaman berikutnya) di bawah daftar
+# Tombol nomor halaman (biru) di bawah daftar. ▶ bukan "halaman berikutnya" tapi geser 1-5 → 6-10,
+# ▶▶ = halaman terakhir, jadi pindah halaman pakai tombol nomornya.
+FATE_PAGE_BUTTONS = {n: f"assets/fate/page_{n}.png" for n in (2, 3, 4, 5)}
+FATE_POPUP_SIDE_STORY = "assets/fate/popup_side_story.png"  # "...reading through the following side story." (episode terkunci)
+FATE_BTN_CLOSE = "assets/fate/btn_close.png"              # tombol Close di popup itu
+FATE_SPOIL_ME = "assets/fate/spoil_me.png"                # teks "Spoil Me" (kotak centang di kirinya)
+FATE_BTN_PLAY = "assets/fate/btn_play.png"                # tombol Play (biru = bisa, abu-abu = belum centang)
+
+# --- Finder: slot 1st–4th & Settings (Set Filters) ---
+FINDER_SETTINGS = "assets/finder/settings.png"          # tombol "⚙ Settings" di tab Finder
+FINDER_TOGGLE_UP = "assets/finder/toggle_up.png"        # ▲ : gambar raid di slot tersembunyi
+FINDER_TOGGLE_DOWN = "assets/finder/toggle_down.png"    # ▼ : gambar raid di slot tampil
+FINDER_SET_FILTERS = "assets/finder/set_filters.png"    # judul popup "Set Filters"
+FINDER_SELECT_RAID = "assets/finder/select_raid.png"    # "Select a raid battle." (isi tile)
+FINDER_IN_USE = "assets/finder/in_use.png"              # "In Use: Filter" (raid sudah ada di slot)
+RAID_THUMB_DIR = "assets/raids/thumb"                   # <id>.png: gambar raid di slot & daftar Settings

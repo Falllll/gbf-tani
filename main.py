@@ -3,8 +3,9 @@ import threading
 import time
 import traceback
 
-from gbf_tani import config, context, session
-from gbf_tani.config import account_ids, accounts, background, fate, humanizer, raid_ids, timer, timer_seconds
+from gbf_tani import config, context, session, skyscope
+from gbf_tani.config import (account_ids, accounts, background, fate, humanizer, raid_ids, timer,
+                             timer_seconds)
 from gbf_tani.flows import fate as fate_flow
 from gbf_tani.flows.navigator import check_tab
 from gbf_tani.humanizer import Humanizer
@@ -43,13 +44,16 @@ def _run():
             print(f"   Bot buka sendiri {config.FATE_URL}")
         else:
             print(f"   ⚠️ Bookmark R HARUS membuka {config.FATE_URL}")
+    elif config.skyscope:
+        print("📋 Mode Skyscope: antrian raid finder per akun, berhenti kalau antrian habis")
+        _check_skyscope()
     elif len(raid_ids) > highest:
         unused = ", ".join(str(r) for r in raid_ids[highest:])
         print(f"⚠️ raid_id berisi {len(raid_ids)} raid tapi akun terakhir = {highest} → raid {unused} tidak dipakai")
 
     if "finder" in config.config_data:
         print('ℹ️ "finder" di config.json sudah tidak dipakai (finder / solo dipilih otomatis dari halaman) — boleh dihapus')
-    if not fate:
+    if not fate and not config.skyscope:
         print("🧭 Mode otomatis: halaman backup request → finder, halaman solo → solo")
 
     if fate and humanizer:
@@ -61,7 +65,9 @@ def _run():
     elif accounts == 1:
         missing = []
         note = _raid_note(1, config.selected_raid, missing)
-        if not fate:
+        if config.skyscope:
+            print(f"🎯 {note[0].upper()}{note[1:]}")
+        elif not fate:
             print(f"🎯 {note[0].upper()}{note[1:]}")
             _stop_if_missing(missing)
         session.start()
@@ -75,11 +81,28 @@ def _raid_note(index, raid, missing):
     """'raid finder 163 (Agastia)' untuk baris info akun; raid_id yang tidak ada di data.json dicatat ke missing."""
     if fate:
         return "fate episodes"
+    if config.skyscope:
+        return f"skyscope: {skyscope.describe(index)}"
     rid = config.raid_id_for_account(index)
     if raid:
         return f"raid finder {rid} ({raid['name']})"
     missing.append(str(rid))
     return f"raid finder {rid} (❌ tidak ada di data.json)"
+
+
+def _check_skyscope():
+    """Tiap akun yang jalan harus punya antrian, dan semua raid-nya ada di data.json."""
+    errors = []
+    for index in account_ids:
+        queue = config.skyscope_queues.get(index)
+        if not queue:
+            errors.append(f'akun {index} belum punya antrian di "skyscope"')
+            continue
+        missing = [str(e["raid"]) for e in queue if not config.find_raid(e["raid"])]
+        if missing:
+            errors.append(f"akun {index}: raid {', '.join(missing)} tidak ada di data.json")
+    if errors:
+        raise SystemExit("❌ Skyscope: " + "; ".join(errors))
 
 
 def _stop_if_missing(missing):
@@ -106,8 +129,10 @@ def _step():
     """Satu langkah bot. Return False kalau akun ini sudah selesai (mode fate: episode habis)."""
     if fate:
         return fate_flow.step()
+    if config.skyscope and skyscope.finished():
+        return False
     check_tab()
-    return True
+    return not (config.skyscope and skyscope.finished())
 
 
 # ---------------------------------------------------------------------------

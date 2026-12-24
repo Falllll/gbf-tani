@@ -26,6 +26,7 @@ from gbf_tani.gui.model import (
     resize,
     save_config,
     save_manual,
+    skyscope_queue,
     state_from_config,
     validate,
 )
@@ -33,6 +34,7 @@ from gbf_tani.gui.runner import STOP_TIMEOUT, BotRunner
 from gbf_tani.gui.widgets import SearchPicker
 
 MAX_LOG_LINES = 3000
+RUNNABLE_MODES = ("farm", "fate", "skyscope")
 POLL_MS = 100
 PORT_POLL_SECONDS = 2.5
 OPEN_TIMEOUT = 20  # detik nunggu port browser kebuka setelah klik Buka
@@ -48,6 +50,8 @@ def _duration(seconds):
     seconds = int(seconds)
     return f"{seconds // 3600:02d}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
 
+
+COPY_ALL = "All accounts"  # pilihan "Copy to…" di antrian Skyscope
 
 class App(ctk.CTk):
     def __init__(self):
@@ -73,7 +77,7 @@ class App(ctk.CTk):
         self.port_state = {}         # nomor akun → hasil tab_status terakhir
         self._watch = (self.form.background, self.form.account_count)  # dibaca thread cek port (bukan widget Tk)
 
-        self.mode = "fate" if self.form.mode == "fate" else "farm"
+        self.mode = {"fate": "fate", "skyscope": "skyscope"}.get(self.form.mode, "farm")
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(3, weight=1)
         self._build_header()
@@ -126,7 +130,8 @@ class App(ctk.CTk):
         bar.grid(row=2, column=0, sticky="ew", padx=18, pady=(0, 10))
         t.caps(bar, "Mode").pack(side="left", padx=(0, 10))
         self.modes = {}
-        for key, title in (("farm", "Raid & Quest"), ("fate", "Fate Episodes"), ("solomonis", "Solomonis Evoking")):
+        for key, title in (("farm", "Raid & Quest"), ("fate", "Fate Episodes"), ("solomonis", "Solomonis Evoking"),
+                           ("skyscope", "Skyscope")):
             btn = t.segment(bar, title, lambda k=key: self._show_mode(k))
             btn.configure(height=32, width=10)
             btn.pack(side="left", padx=(0, 6))
@@ -137,7 +142,7 @@ class App(ctk.CTk):
         self.mode = key
         for name, btn in self.modes.items():
             t.style_segment(btn, name == key)
-        runnable = key in ("farm", "fate")
+        runnable = key in RUNNABLE_MODES
         if hasattr(self, "summary_text") and not self.runner.running():
             self._refresh_summary()
         if runnable:
@@ -145,7 +150,7 @@ class App(ctk.CTk):
             self.main_area.grid()
             if changed:
                 self._collect_rows()
-                self._render_accounts()  # kartu akun & petunjuk beda antara Raid dan Fate
+                self._render_accounts()  # kartu akun & petunjuk beda antara Raid, Fate dan Skyscope
         else:
             self.main_area.grid_remove()
             self.solomonis_panel.grid()
@@ -285,6 +290,7 @@ class App(ctk.CTk):
         self.account_widgets = {}
         background = self.v_background.get()
         fate = self.mode == "fate"
+        self.queue_vars = {}
 
         if background:
             picker = ctk.CTkFrame(self.accounts_hint, fg_color="transparent")
@@ -300,10 +306,20 @@ class App(ctk.CTk):
             row = ctk.CTkFrame(self.accounts_hint, fg_color="transparent")
             row.pack(fill="x", pady=(8, 0))
             t.secondary(row, "Open all", self._open_all_browsers, width=110, height=32).pack(side="left")
-            hint = ("Fate Episodes: the bot opens the Fate page itself.\n"
-                    "Only Reward · Stats Boost · Skill · Lvl Cap +1 episodes." if fate else
-                    "Finder / Solo is automatic from Page:\nBackup Requests → Finder · quest summon page → Solo")
+            if fate:
+                hint = ("Fate Episodes: the bot opens the Fate page itself.\n"
+                        "Only Reward · Stats Boost · Skill · Lvl Cap +1 episodes.")
+            elif self.mode == "skyscope":
+                hint = ("Skyscope: raids run top to bottom, then the account stops.\n"
+                        "The bot opens Backup Requests and sets the Finder slot itself.")
+            else:
+                hint = "Finder / Solo is automatic from Page:\nBackup Requests → Finder · quest summon page → Solo"
             t.label(row, hint, color=t.MUTED, size=11).pack(side="left", padx=10)
+        elif self.mode == "skyscope":
+            t.label(self.accounts_hint, "Uses your mouse & screen. Account 1 = leftmost game window.\n"
+                                        "Skyscope: raids run top to bottom, then the account stops.\n"
+                                        "   Bookmark R → Backup Requests. The bot sets the Finder slot itself.",
+                    color=t.MUTED, size=11).pack(side="left")
         elif fate:
             t.label(self.accounts_hint, "Uses your mouse & screen. Account 1 = leftmost game window.\n"
                                         "Fate Episodes: bookmark R must open\n"
@@ -357,7 +373,9 @@ class App(ctk.CTk):
         else:
             t.pill(head, "Window %d from left" % index, "Siap").pack(side="left", padx=8)
 
-        if not fate:  # fate tidak pakai raid
+        if self.mode == "skyscope":
+            self._queue_editor(card, index, background)
+        elif not fate:  # fate tidak pakai raid
             values = list(self.raid_labels) or [raid.get()]
             if raid.get() not in values:
                 values.insert(0, raid.get())
@@ -379,13 +397,75 @@ class App(ctk.CTk):
             widgets["caption"].grid(row=3, column=1, sticky="ew", padx=(10, 12))
             self.account_widgets[index] = widgets
             self._update_caption(index)
-            if fate:  # halaman fate dibuka bot sendiri
+            if fate or self.mode == "skyscope":  # halaman tetap (Fate / Backup Requests), dibuka bot sendiri
                 widgets["caption"].grid_configure(pady=(0, 10))
             else:
                 t.caps(card, "Page", color=t.DIM).grid(row=4, column=0, sticky="w", padx=12)
                 t.entry(card, url, width=120, placeholder="bookmark_url").grid(row=4, column=1, sticky="ew",
                                                                                 padx=(8, 12), pady=(3, 10))
         self.account_widgets[index] = widgets
+
+    def _queue_editor(self, card, index, background):
+        """Antrian Skyscope akun ini: [raid ▾] [runs] [✕] per baris + tombol Add raid."""
+        box = ctk.CTkFrame(card, fg_color="transparent")
+        box.grid(row=1, column=0, columnspan=2, sticky="ew", padx=12, pady=(0, 4 if background else 12))
+        box.grid_columnconfigure(1, weight=1)
+        rows = []
+        for position, (rid, runs) in enumerate(skyscope_queue(self.form, index)):
+            raid_var = ctk.StringVar(value=self._raid_choice(rid))
+            runs_var = ctk.StringVar(value=str(runs))
+            rows.append((raid_var, runs_var))
+            t.caps(box, f"{position + 1}.", color=t.DIM).grid(row=position, column=0, sticky="w", padx=(0, 6))
+            values = list(self.raid_labels) or [raid_var.get()]
+            if raid_var.get() not in values:
+                values.insert(0, raid_var.get())
+            SearchPicker(box, values, raid_var, title=f"Skyscope — account {index}", width=120).grid(
+                row=position, column=1, sticky="ew", pady=3)
+            t.entry(box, runs_var, width=56, placeholder="runs").grid(row=position, column=2, padx=(6, 2), pady=3)
+            t.label(box, "×", color=t.MUTED, size=12).grid(row=position, column=3, padx=(0, 4))
+            t.secondary(box, "✕", lambda n=index, p=position: self._queue_remove(n, p), width=30, height=28,
+                        text_color=t.RED).grid(row=position, column=4, pady=3)
+        self.queue_vars[index] = rows
+        actions = ctk.CTkFrame(box, fg_color="transparent")
+        actions.grid(row=len(rows), column=1, columnspan=4, sticky="ew", pady=(4, 0))
+        t.secondary(actions, "+ Add raid", lambda n=index: self._queue_add(n), width=110, height=28).pack(
+            side="left")
+        targets = [f"Account {n}" for n in range(1, self.form.account_count + 1) if n != index]
+        if targets:
+            if len(targets) > 1:
+                targets.append(COPY_ALL)
+            copy_var = ctk.StringVar(value="Copy to…")
+            t.menu(actions, targets, copy_var, lambda value, n=index: self._queue_copy(n, value),
+                   width=130).pack(side="left", padx=(8, 0))
+
+    def _queue_copy(self, index, value):
+        """Salin antrian akun ini ke akun lain (atau semua akun)."""
+        self._collect_rows()
+        source = [list(entry) for entry in skyscope_queue(self.form, index)]
+        if value == COPY_ALL:
+            targets = [n for n in range(1, self.form.account_count + 1) if n != index]
+        else:
+            targets = [int(value.split()[-1])]
+        for target in targets:
+            self.form.skyscope[target] = [list(entry) for entry in source]
+        self._render_accounts()
+        names = ", ".join(str(n) for n in targets)
+        self._status(f"Skyscope queue of account {index} copied to account {names}.")
+
+    def _queue_add(self, index):
+        self._collect_rows()
+        queue = skyscope_queue(self.form, index)
+        queue.append([queue[-1][0] if queue else self.form.raids[index - 1], 10])
+        self._render_accounts()
+
+    def _queue_remove(self, index, position):
+        self._collect_rows()
+        queue = skyscope_queue(self.form, index)
+        if len(queue) <= 1:
+            self._status("Skyscope needs at least one raid per account.", ok=False)
+            return
+        del queue[position]
+        self._render_accounts()
 
     def _raid_choice(self, raid_id):
         for (rid, _name), text in zip(self.raids, self.raid_labels):
@@ -501,7 +581,12 @@ class App(ctk.CTk):
     def _open_browser(self, index):
         self._collect_rows()
         choice = self._current_choice(index)
-        url = self.form.urls[index - 1] or browsers.ASSIST_URL
+        if self.mode == "fate":
+            url = FATE_URL
+        elif self.mode == "skyscope":
+            url = browsers.ASSIST_URL
+        else:
+            url = self.form.urls[index - 1] or browsers.ASSIST_URL
         port = browsers.port_for_account(index)
         if choice is None:
             self._status(f"Account {index}: pick a browser first.", ok=False)
@@ -557,6 +642,19 @@ class App(ctk.CTk):
             except ValueError:
                 pass
             self.form.urls[i] = url.get().strip()
+        for index, rows in getattr(self, "queue_vars", {}).items():
+            queue = []
+            for raid_var, runs_var in rows:
+                try:
+                    rid = int(raid_var.get().split("—")[0].strip())
+                except ValueError:
+                    continue
+                try:
+                    runs = int(runs_var.get().strip())
+                except ValueError:
+                    runs = 0  # validate() yang kasih tahu
+                queue.append([rid, runs])
+            self.form.skyscope[index] = queue
 
     def _on_accounts_change(self):
         self._collect_rows()
@@ -850,7 +948,7 @@ class App(ctk.CTk):
         s.background = self.v_background.get()
         if not s.background:
             s.enabled = [True] * s.account_count
-        s.mode = "fate" if self.mode == "fate" else "raid"
+        s.mode = {"fate": "fate", "skyscope": "skyscope"}.get(self.mode, "raid")
         s.full_auto = self.v_full_auto.get()
         s.fast_refresh = self.v_fast_refresh.get()
         s.revive_finder = self.v_revive_finder.get()
@@ -891,7 +989,7 @@ class App(ctk.CTk):
         return True
 
     def _start(self):
-        if getattr(self, "mode", "farm") not in ("farm", "fate"):
+        if getattr(self, "mode", "farm") not in RUNNABLE_MODES:
             return
         if self.runner.running() or not self._save(quiet=True):
             return
@@ -918,7 +1016,7 @@ class App(ctk.CTk):
         self.start_button.configure(state="disabled" if running else "normal",
                                     fg_color="#2c5c58" if running else t.ACCENT)
         self.stop_button.configure(state="normal" if running else "disabled")
-        if not running and getattr(self, "mode", "farm") not in ("farm", "fate"):
+        if not running and getattr(self, "mode", "farm") not in RUNNABLE_MODES:
             self.start_button.configure(state="disabled", fg_color="#2c5c58")
         if running:
             t.set_pill(self.header_pill, "● RUNNING", "Jalan")
@@ -1020,8 +1118,9 @@ class App(ctk.CTk):
             n = int(self.v_count.get())
             if self.v_background.get():
                 n = sum(self.form.enabled[:n])  # yang benar-benar dijalankan
-            parts = ["Background" if self.v_background.get() else "Mouse & screen", f"{n} accounts",
-                     "fate episodes" if self.mode == "fate" else ("full auto" if self.v_full_auto.get() else "manual")]
+            kind = {"fate": "fate episodes", "skyscope": "skyscope"}.get(
+                self.mode, "full auto" if self.v_full_auto.get() else "manual")
+            parts = ["Background" if self.v_background.get() else "Mouse & screen", f"{n} accounts", kind]
             if self.v_humanizer.get() and self.mode != "fate":
                 parts.append("humanizer")
             if self.v_timer.get():

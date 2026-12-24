@@ -7,6 +7,18 @@ from gbf_tani.vision.capture import screenshot
 from gbf_tani.log import log
 
 
+# Browser lain bisa render sedikit beda → skor gambar yang BENAR turun 0.1–0.17
+# (diukur: akun 3 judul fate 1.00 → 0.88, tombol SKIP 1.00 → 0.83). Jadi batas grayscale/warna
+# yang tinggi (≥ RELAX_FROM) otomatis dilonggarkan RELAX_STEP. Preprocess (biner) tidak diubah:
+# batasnya sudah rendah (0.4–0.6). exact=True → pakai batas apa adanya (sudah diukur, misal fate).
+RELAX_FROM = 0.8
+RELAX_STEP = 0.07
+
+
+def relaxed(threshold):
+    return threshold - RELAX_STEP if threshold >= RELAX_FROM else threshold
+
+
 class Match(NamedTuple):
     """Hasil match: titik tengah, skor, dan kotak area template (left, top, width, height)."""
     x: int
@@ -25,9 +37,10 @@ def _binarize(gray):
     )
 
 
-def match_template(screen, template_path, threshold=0.7, return_coords=False, preprocess=True):
+def match_template(screen, template_path, threshold=0.7, return_coords=False, preprocess=True, exact=False):
     """
-    Cari template di screen (BGR).
+    Cari template di screen (BGR). Mode grayscale mentah: batas ≥ 0.8 dilonggarkan (lihat relaxed),
+    kecuali exact=True.
     Return:
         return_coords=False → True/False
         return_coords=True  → Match(x, y, score, box) atau False
@@ -44,6 +57,8 @@ def match_template(screen, template_path, threshold=0.7, return_coords=False, pr
     else:
         screen_proc = gray_screen
         template_proc = template
+        if not exact:
+            threshold = relaxed(threshold)
 
     res = cv2.matchTemplate(screen_proc, template_proc, cv2.TM_CCOEFF_NORMED)
     _, max_val, _, max_loc = cv2.minMaxLoc(res)
@@ -67,11 +82,13 @@ def match_any(screen, template_paths, threshold=0.7, preprocess=True):
     return False
 
 
-def find_raw(template_path, threshold):
+def find_raw(template_path, threshold, exact=False):
     """
-    Screenshot baru + cocokkan grayscale mentah (tanpa preprocess).
+    Screenshot baru + cocokkan grayscale mentah (tanpa preprocess). Batas ≥ 0.8 dilonggarkan.
     Return (box, score). box = (left, top, width, height), atau None kalau tidak lolos threshold.
     """
+    if not exact:
+        threshold = relaxed(threshold)
     screen = screenshot()
     gray_screen = cv2.cvtColor(screen, cv2.COLOR_BGR2GRAY)
 
@@ -117,7 +134,7 @@ def find_image_box(template_path, threshold=0.8, debug=False):
     if debug:
         log(f"[DEBUG] match {template_path} score={max_val:.3f}")
 
-    if max_val >= threshold:
+    if max_val >= relaxed(threshold):
         h, w = template.shape[:2]
         return (max_loc[0], max_loc[1], w, h)
     return None

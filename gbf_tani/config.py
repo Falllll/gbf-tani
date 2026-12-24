@@ -93,6 +93,36 @@ def _require_urls(key):
     )
 
 
+def _require_skyscope(key):
+    """
+    Antrian raid Skyscope per akun:
+        "skyscope": {"1": [{"raid": 163, "runs": 20}, {"raid": 101, "runs": 10}], "2": [...]}
+    Return {nomor akun: [{"raid": id, "runs": n}, ...]}.
+    """
+    example = '{"1": [{"raid": 163, "runs": 20}, {"raid": 101, "runs": 10}]}'
+    value = config_data.get(key)
+    if not isinstance(value, dict) or not value:
+        raise SystemExit(f'❌ config.json: mode "skyscope" butuh "{key}": {example}')
+    queues = {}
+    for account, entries in value.items():
+        if not (isinstance(account, str) and account.isdigit() and int(account) >= 1):
+            raise SystemExit(f'❌ config.json: "{key}" — nomor akun harus angka dalam tanda kutip ("1"), '
+                             f"sekarang: {json.dumps(account)}")
+        if not isinstance(entries, list) or not entries:
+            raise SystemExit(f'❌ config.json: "{key}" akun {account} harus daftar raid, contoh: {example}')
+        queue = []
+        for entry in entries:
+            raid = entry.get("raid") if isinstance(entry, dict) else None
+            runs = entry.get("runs") if isinstance(entry, dict) else None
+            if not (isinstance(raid, int) and not isinstance(raid, bool)
+                    and isinstance(runs, int) and not isinstance(runs, bool) and runs >= 1):
+                raise SystemExit(f'❌ config.json: "{key}" akun {account}: tiap raid ditulis '
+                                 f'{{"raid": 163, "runs": 20}} (runs minimal 1), sekarang: {json.dumps(entry)}')
+            queue.append({"raid": raid, "runs": runs})
+        queues[int(account)] = queue
+    return queues
+
+
 # Angka, atau perkalian angka: "18000", "5 * 60 * 60", "1.5 * 60 * 60"
 _NUMBER = r"\d+(?:\.\d+)?"
 _PRODUCT_RE = re.compile(rf"^\s*{_NUMBER}(?:\s*\*\s*{_NUMBER})*\s*$")
@@ -125,10 +155,14 @@ config_data = _load_json(CONFIG_FILE)
 
 # Urutan sama dengan config.json: raid → battle → akun → sesi
 
-# Mode bot: "raid" (default: finder / solo dipilih otomatis dari halaman) atau "fate" (Fate Episodes)
-mode = "fate" if config_data.get("mode") == "fate" else "raid"
+# Mode bot: "raid" (default: finder / solo dipilih otomatis dari halaman), "fate" (Fate Episodes),
+# atau "skyscope" (antrian raid finder per akun: raid A ×20 → raid B ×10 → berhenti)
+mode = config_data.get("mode") if config_data.get("mode") in ("fate", "skyscope") else "raid"
 fate = mode == "fate"
+skyscope = mode == "skyscope"
+skyscope_queues = _require_skyscope("skyscope") if skyscope else {}
 FATE_URL = "https://game.granbluefantasy.jp/#quest/fate"
+ASSIST_URL = "https://game.granbluefantasy.jp/#quest/assist"  # Backup Requests (Skyscope)
 
 # Raid (dipakai kalau halamannya finder; mode finder / solo dipilih otomatis dari halaman)
 raid_ids = _require_raid_ids("raid_id")       # satu raid per akun: [akun 1, akun 2, ...]
@@ -148,7 +182,8 @@ if isinstance(config_data.get("accounts"), list) and not background:
         '❌ config.json: "accounts" berupa daftar nomor akun ([3]) cuma bisa dipakai kalau "background": true. '
         "Di mode biasa isi angka jumlah jendela, contoh 2."
     )
-bookmark_urls = _require_urls("bookmark_url") if background else None  # pengganti bookmark R, satu per akun
+# pengganti bookmark R, satu per akun. Fate & Skyscope pakai halaman tetap → tidak perlu diisi
+bookmark_urls = _require_urls("bookmark_url") if background and mode == "raid" else None
 
 # Sesi
 timer = _require_bool("timer")                # true → berhenti setelah timer_seconds waktu jalan, false → jalan terus
@@ -168,9 +203,11 @@ def find_raid(rid):
 
 def bookmark_url_for_account(index):
     """bookmark_url untuk akun ke-index (mulai 1). Daftar lebih pendek dari jumlah akun → pakai yang terakhir.
-    Mode fate: selalu halaman Fate Episodes."""
+    Mode fate: selalu halaman Fate Episodes. Mode skyscope: selalu Backup Requests."""
     if fate:
         return FATE_URL
+    if skyscope:
+        return ASSIST_URL
     return bookmark_urls[min(index, len(bookmark_urls)) - 1]
 
 

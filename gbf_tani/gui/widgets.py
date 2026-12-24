@@ -58,6 +58,7 @@ class SearchPicker(ctk.CTkFrame):
 
         current = self.variable.get()
         rows = []
+        chosen = None
         for value in self.values:
             selected = value == current
             btn = ctk.CTkButton(listing, text=value, anchor="w", height=30, corner_radius=6, font=t.font(13),
@@ -67,36 +68,50 @@ class SearchPicker(ctk.CTkFrame):
                                 command=lambda v=value: self._pick(v))
             btn.pack(fill="x", padx=4, pady=1)
             rows.append((value.lower(), btn))
+            if selected:
+                chosen = btn
 
         def refresh(*_):
             words = query.get().lower().split()
+            # lepas semua dulu lalu pasang ulang sesuai urutan asli: pack() pada tombol yang masih
+            # terpasang tidak memindahkan posisinya, jadi tanpa ini urutan kacau setelah kotak cari dihapus
+            for _text, btn in rows:
+                btn.pack_forget()
             shown = 0
             for text, btn in rows:
-                visible = all(word in text for word in words)
-                if visible:
+                if all(word in text for word in words):
                     btn.pack(fill="x", padx=4, pady=1)
                     shown += 1
-                else:
-                    btn.pack_forget()
             if shown:
                 empty.pack_forget()
             else:
                 empty.pack(anchor="w", padx=8, pady=8)
+            # daftar tadi sudah digulung ke raid yang dipilih → balik ke atas, hasil cari ada di situ
+            listing.update_idletasks()
+            listing._parent_canvas.yview_moveto(0)
 
         query.trace_add("write", refresh)
         search.bind("<Return>", lambda _e: self._pick_first(rows))
         popup.bind("<Escape>", lambda _e: self._close())
         popup.protocol("WM_DELETE_WINDOW", self._close)
 
+        def focus_search():
+            # langsung bisa ngetik: kursor teks di kotak cari
+            if popup.winfo_exists():
+                popup.focus_force()
+                search._entry.focus_force()
+
         def show():
             popup.lift()
-            popup.focus_force()
-            search.focus_set()
+            focus_search()
+            if chosen is not None:
+                _scroll_to(listing, chosen)
             try:
                 popup.grab_set()  # klik di luar jendela ini diabaikan sampai dipilih / ditutup
             except Exception:  # noqa: BLE001 — jendela belum tampil, abaikan
                 pass
         popup.after(80, show)
+        popup.after(300, focus_search)  # Windows: CTkToplevel suka ambil fokus lagi setelah muncul
 
     def _pick_first(self, rows):
         for _text, btn in rows:
@@ -118,3 +133,15 @@ class SearchPicker(ctk.CTkFrame):
                 pass
             self.popup.destroy()
         self.popup = None
+
+
+def _scroll_to(listing, btn):
+    """Gulung daftar supaya pilihan yang sedang aktif ada di tengah (bukan mulai dari paling atas)."""
+    listing.update_idletasks()
+    canvas = listing._parent_canvas
+    total = listing.winfo_height()
+    view = canvas.winfo_height()
+    if total <= view:
+        return
+    top = btn.winfo_y() - (view - btn.winfo_height()) / 2
+    canvas.yview_moveto(max(0.0, min(top, total - view)) / total)

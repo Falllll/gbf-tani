@@ -18,7 +18,7 @@ MAX_ACCOUNTS = 8
 
 # Key yang diatur form, urut seperti config.example.json (dipisah baris kosong per grup)
 KEY_GROUPS = (
-    ("mode", "raid_id"),
+    ("mode", "raid_id", "skyscope"),
     ("full_auto", "fast_refresh", "revive_finder"),
     ("accounts", "background", "bookmark_url"),
     ("timer", "timer_seconds", "humanizer"),
@@ -62,7 +62,7 @@ def raid_label(raid_id, name):
 
 @dataclass
 class FormState:
-    mode: str = "raid"                                         # "raid" atau "fate" (Fate Episodes)
+    mode: str = "raid"                                         # "raid", "fate" (Fate Episodes) atau "skyscope"
     background: bool = False
     account_count: int = 1
     enabled: list = field(default_factory=lambda: [True])     # background: akun mana yang dijalankan
@@ -74,6 +74,7 @@ class FormState:
     timer: bool = False
     timer_hours: float = 1.0
     humanizer: bool = True
+    skyscope: dict = field(default_factory=dict)               # Skyscope: {akun: [[raid_id, runs], ...]}
     extra: dict = field(default_factory=dict)                  # key lain di config.json, ikut disimpan apa adanya
 
 
@@ -125,7 +126,8 @@ def state_from_config(cfg, raids=None):
     state.raids = _per_account(cfg.get("raid_id"), state.account_count, default_raid)
     state.urls = _per_account(cfg.get("bookmark_url"), state.account_count, ASSIST_URL)
 
-    state.mode = "fate" if cfg.get("mode") == "fate" else "raid"
+    state.mode = cfg.get("mode") if cfg.get("mode") in ("fate", "skyscope") else "raid"
+    state.skyscope = _skyscope_from_config(cfg.get("skyscope"))
     for key in ("full_auto", "fast_refresh", "revive_finder", "timer", "humanizer"):
         if isinstance(cfg.get(key), bool):
             setattr(state, key, cfg[key])
@@ -135,6 +137,31 @@ def state_from_config(cfg, raids=None):
 
     state.extra = {k: v for k, v in cfg.items() if k not in FORM_KEYS and k not in OBSOLETE_KEYS}
     return state
+
+
+def _skyscope_from_config(value):
+    """{"1": [{"raid": 163, "runs": 20}]} → {1: [[163, 20]]}. Isi yang rusak dilewati."""
+    queues = {}
+    if not isinstance(value, dict):
+        return queues
+    for account, entries in value.items():
+        if not (isinstance(account, str) and account.isdigit()) or not isinstance(entries, list):
+            continue
+        rows = []
+        for entry in entries:
+            if isinstance(entry, dict) and isinstance(entry.get("raid"), int) and isinstance(entry.get("runs"), int):
+                rows.append([entry["raid"], entry["runs"]])
+        queues[int(account)] = rows
+    return queues
+
+
+def skyscope_queue(state, index):
+    """Antrian akun ke-index; belum ada → satu baris berisi raid akun itu ×10."""
+    queue = state.skyscope.get(index)
+    if queue is None:
+        raid = state.raids[min(index, len(state.raids)) - 1] if state.raids else 163
+        queue = state.skyscope[index] = [[raid, 10]]
+    return queue
 
 
 def resize(state, count):
@@ -163,10 +190,22 @@ def validate(state, raids):
     for i, rid in enumerate(state.raids, start=1):
         if known and rid not in known:
             errors.append(f"Account {i}: raid {rid} is not in data.json.")
-    if state.background:
+    if state.background and state.mode == "raid":  # fate & skyscope pakai halaman tetap
         for i, url in enumerate(state.urls, start=1):
             if not str(url).startswith(("http://", "https://")):
                 errors.append(f"Account {i}: page must start with https://")
+    if state.mode == "skyscope":
+        for i in range(1, state.account_count + 1):
+            if not state.enabled[i - 1]:
+                continue
+            queue = state.skyscope.get(i) or []
+            if not queue:
+                errors.append(f"Account {i}: Skyscope needs at least one raid.")
+            for rid, runs in queue:
+                if known and rid not in known:
+                    errors.append(f"Account {i}: raid {rid} is not in data.json.")
+                if not isinstance(runs, int) or runs < 1:
+                    errors.append(f"Account {i}: runs must be 1 or more.")
     if state.timer and not (state.timer_hours and state.timer_hours > 0):
         errors.append("Timer must be more than 0 hours.")
     return errors
@@ -196,6 +235,8 @@ def config_from_state(state):
     cfg = {
         "mode": state.mode,
         "raid_id": _single_or_list(state.raids[:count]),
+        "skyscope": {str(i): [{"raid": rid, "runs": runs} for rid, runs in state.skyscope[i]]
+                     for i in sorted(state.skyscope) if i <= count and state.skyscope[i]},
         "full_auto": state.full_auto,
         "fast_refresh": state.fast_refresh,
         "revive_finder": state.revive_finder,
@@ -206,6 +247,8 @@ def config_from_state(state):
         "timer_seconds": _timer_value(state.timer_hours),
         "humanizer": state.humanizer,
     }
+    if not cfg["skyscope"]:
+        del cfg["skyscope"]
     cfg.update(state.extra)
     return cfg
 
@@ -213,6 +256,9 @@ def config_from_state(state):
 def dump_config(cfg):
     """Teks config.json dengan gaya yang sama seperti config.example.json."""
     def value(v):
+        if isinstance(v, dict):  # skyscope: satu baris per akun
+            items = ",\n".join(f"        {json.dumps(k)}: {json.dumps(x, ensure_ascii=False)}" for k, x in v.items())
+            return "{\n" + items + "\n    }"
         if isinstance(v, list) and any(isinstance(x, str) for x in v):
             items = ",\n".join(f"        {json.dumps(x, ensure_ascii=False)}" for x in v)
             return f"[\n{items}\n    ]"

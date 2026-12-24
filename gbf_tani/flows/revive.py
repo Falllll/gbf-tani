@@ -25,7 +25,8 @@ from gbf_tani.vision.mouse import click_image
 from gbf_tani.log import log
 
 # Skor minimal (grayscale mentah). Deteksi & klik pakai cara cocok yang sama, jadi yang terdeteksi pasti bisa diklik.
-WIPE_THRESHOLD = 0.8
+# Party wipe (4 slot EMPTY): benar 0.95. Salah tertinggi: layar gelap / loading 0.83, party 3 orang + 1 EMPTY 0.74
+WIPE_THRESHOLD = 0.9
 BUTTON_THRESHOLD = 0.8
 
 REVIVE_WAIT = 10  # detik nunggu Salute / Rejoin muncul setelah reload
@@ -42,7 +43,7 @@ REVIVE_BUTTONS = (
 
 def is_party_wiped(screen):
     """True kalau 4 slot party EMPTY, atau tips party wipe kelihatan (cadangan)."""
-    if match_template(screen, assets.PAGE_PARTY_WIPED_EMPTY, threshold=WIPE_THRESHOLD, preprocess=False):
+    if match_template(screen, assets.PAGE_PARTY_WIPED_EMPTY, threshold=WIPE_THRESHOLD, preprocess=False, exact=True):
         return True
     return match_any(screen, assets.PARTY_WIPE_TIPS, threshold=0.5, preprocess=True)
 

@@ -200,5 +200,14 @@ class Browser:
                                                "deltaX": 0, "deltaY": pixels / self._dpr})
 
     def open_bookmark(self):
-        """Pengganti klik bookmark R: buka bookmark_url akun ini."""
-        self.send("Page.navigate", {"url": self.bookmark_url})
+        """Pengganti klik bookmark R: buka bookmark_url akun ini.
+        Kalau tab sudah di URL itu, Page.navigate tidak ngapa-ngapain (cuma beda #hash = halaman sama),
+        jadi di-reload biar halamannya benar-benar dimuat ulang dari atas."""
+        try:
+            current = self.evaluate("location.href")
+        except CdpError:
+            current = None
+        if current == self.bookmark_url:
+            self.send("Page.reload", {"ignoreCache": False})
+        else:
+            self.send("Page.navigate", {"url": self.bookmark_url})
