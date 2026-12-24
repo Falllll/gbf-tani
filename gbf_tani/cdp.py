@@ -32,11 +32,11 @@ _PRESS_MIN, _PRESS_MAX = 0.05, 0.12
 
 # Kalau sambungan ke tab putus (tab crash / ketutup / diganti): coba pulihkan sebelum menyerah.
 #   percobaan 1: sambung ulang ke tab game
-#   percobaan 2: sambung ulang + buka bookmark_url (memulihkan tab yang crash)
+#   percobaan 2: sambung ulang + reload halaman (memulihkan tab yang crash)
 _RECOVER_ATTEMPTS = 3
 _RECONNECT_TRIES = 10       # berapa kali nyari tab game lagi saat sambung ulang
 _RECONNECT_WAIT = 3         # detik antar percobaan nyari tab
-_AFTER_RELOAD_WAIT = 5      # detik nunggu halaman kebuka setelah buka bookmark_url
+_AFTER_RELOAD_WAIT = 5      # detik nunggu halaman kebuka setelah reload
 
 
 def port_for_account(index):
@@ -79,8 +79,12 @@ class Browser:
         return tab
 
     def _read_dpr(self):
-        result = self._send_raw("Runtime.evaluate", {"expression": "window.devicePixelRatio", "returnByValue": True})
-        self._dpr = float(result.get("result", {}).get("value") or 1.0)
+        """devicePixelRatio tanpa menjalankan JS di halaman game:
+        lebar viewport dalam pixel layar dibagi lebar viewport dalam pixel CSS."""
+        metrics = self._send_raw("Page.getLayoutMetrics")
+        device = metrics.get("layoutViewport", {}).get("clientWidth")
+        css = metrics.get("cssLayoutViewport", {}).get("clientWidth")
+        self._dpr = float(device) / float(css) if device and css else 1.0
 
     def _find_game_tab(self):
         try:
@@ -107,7 +111,7 @@ class Browser:
     def send(self, method, params=None):
         """
         Kirim satu perintah CDP dan tunggu jawabannya.
-        Kalau sambungan ke tab bermasalah, coba pulihkan dulu (sambung ulang, lalu buka bookmark_url);
+        Kalau sambungan ke tab bermasalah, coba pulihkan dulu (sambung ulang, lalu reload);
         baru menyerah (CdpError) kalau tetap gagal.
         """
         for attempt in range(1, _RECOVER_ATTEMPTS + 1):
@@ -121,7 +125,7 @@ class Browser:
                 self._recover(reload_page=attempt >= 2)
 
     def _recover(self, reload_page):
-        """Sambung ulang ke tab game (nyari ulang tabnya); kalau reload_page, buka bookmark_url juga."""
+        """Sambung ulang ke tab game (nyari ulang tabnya); kalau reload_page, reload halamannya juga."""
         self.close()
         last_error = None
         for _ in range(_RECONNECT_TRIES):
@@ -141,8 +145,8 @@ class Browser:
                 reload_page = True  # tab nyambung tapi ga merespons (misalnya crash) → buka ulang halaman
 
         if reload_page:
-            log(f"🔄 Buka ulang bookmark_url di browser port {self.port}...")
-            self._send_raw("Page.navigate", {"url": self.bookmark_url})
+            log(f"🔄 Reload halaman game di browser port {self.port}...")
+            self._send_raw("Page.reload", {"ignoreCache": False})
             time.sleep(_AFTER_RELOAD_WAIT)
             self._read_dpr()
         log(f"✅ Tersambung lagi ke browser port {self.port}")
@@ -172,6 +176,7 @@ class Browser:
         return msg.get("result", {})
 
     def evaluate(self, expression):
+        """Jalankan JS di halaman. CUMA dipakai tools/remote_bridge.py (riset) — bot tidak memanggil ini."""
         result = self.send("Runtime.evaluate", {"expression": expression, "returnByValue": True})
         return result.get("result", {}).get("value")
 
@@ -200,14 +205,32 @@ class Browser:
                                                "deltaX": 0, "deltaY": pixels / self._dpr})
 
     def open_bookmark(self):
-        """Pengganti klik bookmark R: buka bookmark_url akun ini.
-        Kalau tab sudah di URL itu, Page.navigate tidak ngapa-ngapain (cuma beda #hash = halaman sama),
-        jadi di-reload biar halamannya benar-benar dimuat ulang dari atas."""
-        try:
-            current = self.evaluate("location.href")
-        except CdpError:
-            current = None
-        if current == self.bookmark_url:
+        """Pengganti klik bookmark R TANPA masukin link (tanpa Page.navigate):
+        - tab sudah di halaman bookmark → reload (sama kayak F5);
+        - halaman bookmark ada di riwayat tab → lompat ke situ (sama kayak tombol Back/Forward browser);
+        - tidak ada di riwayat → return False; bot tidak memaksa buka link, pemain buka halamannya sendiri.
+        Return True kalau berhasil pindah/reload."""
+        history = self.send("Page.getNavigationHistory")
+        entries = history.get("entries", [])
+        current = history.get("currentIndex", -1)
+
+        if 0 <= current < len(entries) and _same_page(entries[current].get("url", ""), self.bookmark_url):
             self.send("Page.reload", {"ignoreCache": False})
-        else:
-            self.send("Page.navigate", {"url": self.bookmark_url})
+            return True
+
+        # yang paling dekat dulu: mundur (Back) dulu, baru maju (Forward)
+        candidates = list(reversed(entries[:max(current, 0)])) + entries[current + 1:]
+        for entry in candidates:
+            if _same_page(entry.get("url", ""), self.bookmark_url):
+                self.send("Page.navigateToHistoryEntry", {"entryId": entry["id"]})
+                return True
+        return False
+
+
+def _same_page(url_a, url_b):
+    """Halaman GBF ditentukan host + bagian #hash; query (?...) dan / di ujung diabaikan."""
+    def key(url):
+        base, _, fragment = url.partition("#")
+        host = base.split("?", 1)[0].rstrip("/").lower()
+        return host, fragment.rstrip("/")
+    return key(url_a) == key(url_b)

@@ -16,7 +16,7 @@ TODO (GW): revive saat Guild War minta pilih salah satu dari 2 item → perlu la
 """
 import time
 
-from gbf_tani import assets, session
+from gbf_tani import assets, config, session
 from gbf_tani.game.buttons import click_ok_button
 from gbf_tani.game.popups import check_captcha
 from gbf_tani.vision.capture import screenshot
@@ -108,7 +108,7 @@ def _revive_worked():
         else:
             wiped_in_row = 0
             if (match_template(screen, assets.BTN_ATTACK, threshold=0.5, preprocess=True)
-                    or match_template(screen, assets.BTN_AUTO, threshold=0.5, preprocess=True)):
+                    or match_template(screen, assets.BTN_AUTO, threshold=config.auto_threshold, preprocess=True)):
                 return True
         time.sleep(1)
     return True

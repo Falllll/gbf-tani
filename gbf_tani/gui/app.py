@@ -618,9 +618,13 @@ class App(ctk.CTk):
         else:
             if state == "open":
                 time.sleep(1.5)  # beri waktu halaman awal shortcut kebuka dulu
-                if browsers.tab_status(port) == "open":
-                    browsers.open_tab(port, url)
-            message, ok = f"Account {index}: ready on port {port}.", True
+                state = browsers.tab_status(port)
+            if state == "open":
+                # bot ga buka tab/link sendiri — pemain yang buka game di browser itu
+                message, ok = (f"Account {index}: browser is open on port {port}, but no GBF tab. "
+                               f"Open the game in it yourself."), False
+            else:
+                message, ok = f"Account {index}: ready on port {port}.", True
         self.after(0, lambda: self._status(message, ok=ok))
 
     def _open_all_browsers(self):
@@ -676,6 +680,7 @@ class App(ctk.CTk):
         self.v_full_auto = ctk.BooleanVar(value=s.full_auto)
         self.v_fast_refresh = ctk.BooleanVar(value=s.fast_refresh)
         self.v_revive_finder = ctk.BooleanVar(value=s.revive_finder)
+        self.v_auto_threshold = ctk.StringVar(value=f"{s.auto_threshold:g}")
         self.v_timer = ctk.BooleanVar(value=s.timer)
         self.v_hours = ctk.StringVar(value=f"{s.timer_hours:g}")
         self.v_humanizer = ctk.BooleanVar(value=s.humanizer)
@@ -695,7 +700,13 @@ class App(ctk.CTk):
                 color=t.MUTED, size=11, wraplength=380).pack(anchor="w", padx=60)
         t.switch(battle, "Revive in finder", self.v_revive_finder).pack(anchor="w", padx=14, pady=(10, 0))
         t.label(battle, "Off = leave the raid on party wipe. Solo always revives.",
-                color=t.MUTED, size=11, wraplength=380).pack(anchor="w", padx=60, pady=(0, 12))
+                color=t.MUTED, size=11, wraplength=380).pack(anchor="w", padx=60)
+        match = ctk.CTkFrame(battle, fg_color="transparent")
+        match.pack(anchor="w", padx=14, pady=(12, 0))
+        t.label(match, "Auto button match", size=13).pack(side="left")
+        t.entry(match, self.v_auto_threshold, width=64, placeholder="0.5").pack(side="left", padx=(10, 0))
+        t.label(battle, "Default 0.5. Log keeps saying \"Tombol auto tidak ditemukan\" while Auto is on screen → try 0.4.",
+                color=t.MUTED, size=11, wraplength=380).pack(anchor="w", padx=14, pady=(2, 12))
 
         self.manual_card = t.inner(view)
         self._build_manual_editor(self.manual_card)
@@ -952,6 +963,10 @@ class App(ctk.CTk):
         s.full_auto = self.v_full_auto.get()
         s.fast_refresh = self.v_fast_refresh.get()
         s.revive_finder = self.v_revive_finder.get()
+        try:
+            s.auto_threshold = float(self.v_auto_threshold.get().replace(",", "."))
+        except ValueError:
+            s.auto_threshold = -1  # ditolak validate()
         s.timer = self.v_timer.get()
         try:
             s.timer_hours = float(self.v_hours.get().replace(",", "."))

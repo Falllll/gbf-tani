@@ -32,6 +32,14 @@ def _require_bool(key):
     return value
 
 
+def _optional_number(key, default, low, high):
+    """Angka opsional di antara low–high (config lama tanpa key ini pakai default)."""
+    value = config_data.get(key, default)
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not low <= value <= high:
+        raise SystemExit(f'❌ config.json: "{key}" harus angka {low}–{high}, sekarang: {json.dumps(value)}')
+    return float(value)
+
+
 def _optional_bool(key, default):
     """Key boolean opsional (config lama tanpa key ini tetap jalan pakai default)."""
     value = config_data.get(key, default)
@@ -171,6 +179,7 @@ raid_id = raid_ids[0]                         # raid akun 1 / mode 1 akun
 # Battle
 full_auto = _require_bool("full_auto")        # true → full auto, false → manual (manual.json)
 fast_refresh = _require_bool("fast_refresh")  # FA saja: true → klik back 0.5–1 detik setelah auto, tanpa nunggu attack hilang
+auto_threshold = _optional_number("auto_threshold", 0.5, 0.2, 0.9)  # batas cocok tombol Auto di battle
 revive_finder = _optional_bool("revive_finder", True)  # FA saja: party wipe di raid finder → revive (false = langsung bookmark). Solo selalu revive
 
 # Akun

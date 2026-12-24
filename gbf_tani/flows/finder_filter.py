@@ -73,6 +73,8 @@ DEBUG_DIR = os.path.join(config.BASE_DIR, "debug")
 THUMB_TRIM = 3                     # baris bawah gambar raid yang dibuang (ujung balon event)
 
 WAIT_POPUP = 6
+POPUP_RETRY_WAIT = 5      # detik nunggu popup sebelum klik ulang tombolnya
+POPUP_CLICK_TRIES = 3     # klik pertama + 2x klik ulang
 RECHECK_LIMIT = 3
 
 
@@ -191,8 +193,7 @@ def _assign_via_settings(raid):
     match = _find(screenshot(), assets.FINDER_SETTINGS)
     if not match:
         return "failed"
-    click_box(match.box)
-    title = _wait_for(assets.FINDER_SET_FILTERS)
+    title = _click_until(match.box, assets.FINDER_SET_FILTERS)
     if title is None:
         log("⚠️ Popup Set Filters tidak muncul")
         return "failed"
@@ -210,8 +211,8 @@ def _assign_via_settings(raid):
     row, col = divmod(tile - 1, 3)
     x = left + TILE_ORIGIN[0] + col * TILE_STEP[0]
     y = top + TILE_ORIGIN[1] + row * TILE_STEP[1]
-    click_box((x + TILE_CLICK[0], y + TILE_CLICK[1], TILE_CLICK[2], TILE_CLICK[3]))
-    header = _wait_for(assets.FINDER_SELECT_RAID)
+    header = _click_until((x + TILE_CLICK[0], y + TILE_CLICK[1], TILE_CLICK[2], TILE_CLICK[3]),
+                          assets.FINDER_SELECT_RAID)
     if header is None:
         log(f"⚠️ Daftar raid tile {tile} tidak muncul")
         _close_all()
@@ -430,6 +431,19 @@ def _wait_for(template, timeout=WAIT_POPUP):
         if match or time.time() >= end:
             return match or None
         time.sleep(0.5)
+
+
+def _click_until(box, template, tries=POPUP_CLICK_TRIES, wait=POPUP_RETRY_WAIT):
+    """Klik box, tunggu popup (template) muncul. Kalau `wait` detik belum muncul → klik lagi.
+    Return match popup, atau None kalau sudah `tries` kali klik tetap tidak muncul."""
+    for attempt in range(1, tries + 1):
+        if attempt > 1:
+            log(f"🔁 Popup belum muncul {wait} detik → klik ulang ({attempt}/{tries})")
+        click_box(box)
+        match = _wait_for(template, timeout=wait)
+        if match:
+            return match
+    return None
 
 
 def _same_screen(a, b):

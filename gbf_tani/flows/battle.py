@@ -64,7 +64,8 @@ def fa(revive=True):
         if _handle_processing_popup(screen):
             continue
 
-        coords_auto = match_template(screen, assets.BTN_AUTO, threshold=0.5, return_coords=True, preprocess=True)
+        coords_auto = match_template(screen, assets.BTN_AUTO, threshold=config.auto_threshold, return_coords=True,
+                                     preprocess=True)
         if not coords_auto:
             fail_count += 1
             log(f"⚠️ Tombol auto tidak ditemukan ({fail_count}/10)")
@@ -92,7 +93,7 @@ def fa(revive=True):
         fail_count = 0
         log("✅ Tombol auto ditemukan → klik sekali")
         time.sleep(1)
-        click_image(assets.BTN_AUTO, threshold=0.5)
+        click_image(assets.BTN_AUTO, threshold=config.auto_threshold)
 
         if fast_refresh:
             # Mode cepat: tidak nunggu tombol attack hilang (skip animasi skill yang lama)

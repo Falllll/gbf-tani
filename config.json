@@ -1,12 +1,15 @@
 {
-    "mode": "fate",
-    "raid_id": 146,
+    "mode": "raid",
+    "raid_id": 171,
+    "skyscope": {
+        "1": [{"raid": 146, "runs": 1}]
+    },
 
-    "full_auto": false,
+    "full_auto": true,
     "fast_refresh": true,
-    "revive_finder": true,
+    "revive_finder": false,
 
-    "accounts": [2],
+    "accounts": [1],
     "background": true,
     "bookmark_url": "https://game.granbluefantasy.jp/#quest/assist",
 

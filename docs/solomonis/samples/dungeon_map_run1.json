@@ -1,0 +1,5256 @@
+{
+ "option": {
+  "title": "Allotropic Microcosm",
+  "bgm": "364_solomonis_map1_full.mp3",
+  "dungeon": {
+   "map_id": 4,
+   "current_node_id": 3,
+   "dungeon_status": 2,
+   "possession_arcarum3_dungeon_point": 0,
+   "deck_id": 31001,
+   "node_list": [
+    {
+     "node_id": 1,
+     "node_type": 0,
+     "position_x": 1134,
+     "position_y": 634,
+     "adjacent_node_ids": [
+      57,
+      62,
+      64,
+      65
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 2,
+     "node_type": 0,
+     "position_x": 1604,
+     "position_y": 580,
+     "adjacent_node_ids": [
+      68,
+      71,
+      73,
+      74
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 3,
+     "node_type": 0,
+     "position_x": 960,
+     "position_y": 931,
+     "adjacent_node_ids": [
+      22,
+      63,
+      124,
+      125
+     ],
+     "is_shrinking": false,
+     "is_visited": true,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 4,
+     "node_type": 0,
+     "position_x": 1703,
+     "position_y": 974,
+     "adjacent_node_ids": [
+      126,
+      148,
+      150,
+      153
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 5,
+     "node_type": 4,
+     "position_x": 2156,
+     "position_y": 321,
+     "adjacent_node_ids": [
+      84,
+      87,
+      88
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 6,
+     "node_type": 4,
+     "position_x": 568,
+     "position_y": 1030,
+     "adjacent_node_ids": [
+      102,
+      103,
+      106
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 7,
+     "node_type": 4,
+     "position_x": 1971,
+     "position_y": 1295,
+     "adjacent_node_ids": [
+      137,
+      152,
+      154
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 9,
+     "node_type": 0,
+     "position_x": 813,
+     "position_y": 332,
+     "adjacent_node_ids": [
+      20,
+      41,
+      45,
+      51
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 10,
+     "node_type": 10,
+     "position_x": 989,
+     "position_y": 648,
+     "adjacent_node_ids": [
+      58,
+      61,
+      63
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": 9
+    },
+    {
+     "node_id": 11,
+     "node_type": 10,
+     "position_x": 1411,
+     "position_y": 285,
+     "adjacent_node_ids": [
+      66,
+      72,
+      80
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": 12
+    },
+    {
+     "node_id": 12,
+     "node_type": 0,
+     "position_x": 1832,
+     "position_y": 350,
+     "adjacent_node_ids": [
+      78,
+      79,
+      83
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 13,
+     "node_type": 0,
+     "position_x": 2052,
+     "position_y": 617,
+     "adjacent_node_ids": [
+      77,
+      84,
+      85
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 14,
+     "node_type": 0,
+     "position_x": 1090,
+     "position_y": 994,
+     "adjacent_node_ids": [
+      123,
+      124
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 15,
+     "node_type": 0,
+     "position_x": 910,
+     "position_y": 1419,
+     "adjacent_node_ids": [
+      28,
+      110,
+      116
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 17,
+     "node_type": 10,
+     "position_x": 1597,
+     "position_y": 1062,
+     "adjacent_node_ids": [
+      127,
+      129
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": 16
+    },
+    {
+     "node_id": 18,
+     "node_type": 0,
+     "position_x": 1543,
+     "position_y": 1331,
+     "adjacent_node_ids": [
+      32,
+      130,
+      154
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 19,
+     "node_type": 0,
+     "position_x": 2396,
+     "position_y": 1466,
+     "adjacent_node_ids": [
+      33,
+      138,
+      140
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 20,
+     "node_type": 5,
+     "position_x": 637,
+     "position_y": 293,
+     "adjacent_node_ids": [
+      9,
+      40
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 21,
+     "node_type": 5,
+     "position_x": 1253,
+     "position_y": 389,
+     "adjacent_node_ids": [
+      55,
+      56,
+      66
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 22,
+     "node_type": 5,
+     "position_x": 1141,
+     "position_y": 887,
+     "adjacent_node_ids": [
+      3,
+      64
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 23,
+     "node_type": 5,
+     "position_x": 527,
+     "position_y": 730,
+     "adjacent_node_ids": [
+      47,
+      60
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 24,
+     "node_type": 2,
+     "position_x": 1691,
+     "position_y": 169,
+     "adjacent_node_ids": [
+      79,
+      80,
+      81
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 25,
+     "node_type": 2,
+     "position_x": 2351,
+     "position_y": 554,
+     "adjacent_node_ids": [
+      87,
+      93,
+      94
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 26,
+     "node_type": 5,
+     "position_x": 2109,
+     "position_y": 1008,
+     "adjacent_node_ids": [
+      146,
+      151
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 27,
+     "node_type": 5,
+     "position_x": 1579,
+     "position_y": 775,
+     "adjacent_node_ids": [
+      69,
+      149
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 28,
+     "node_type": 5,
+     "position_x": 704,
+     "position_y": 1390,
+     "adjacent_node_ids": [
+      15,
+      108,
+      109,
+      117
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 29,
+     "node_type": 5,
+     "position_x": 1264,
+     "position_y": 1376,
+     "adjacent_node_ids": [
+      115,
+      130
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 30,
+     "node_type": 2,
+     "position_x": 1374,
+     "position_y": 949,
+     "adjacent_node_ids": [
+      69,
+      123,
+      127
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 31,
+     "node_type": 5,
+     "position_x": 709,
+     "position_y": 563,
+     "adjacent_node_ids": [
+      50,
+      52,
+      59
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 32,
+     "node_type": 5,
+     "position_x": 1785,
+     "position_y": 1507,
+     "adjacent_node_ids": [
+      18,
+      132,
+      155
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 33,
+     "node_type": 2,
+     "position_x": 2435,
+     "position_y": 1262,
+     "adjacent_node_ids": [
+      19,
+      142,
+      143
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 34,
+     "node_type": 5,
+     "position_x": 2267,
+     "position_y": 743,
+     "adjacent_node_ids": [
+      86,
+      94,
+      146
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 35,
+     "node_type": 5,
+     "position_x": 1739,
+     "position_y": 721,
+     "adjacent_node_ids": [
+      75,
+      149
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 36,
+     "node_type": 7,
+     "position_x": 118,
+     "position_y": 758,
+     "adjacent_node_ids": [
+      37,
+      47,
+      96
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 37,
+     "node_type": 0,
+     "position_x": 212,
+     "position_y": 631,
+     "adjacent_node_ids": [
+      36,
+      38
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 38,
+     "node_type": 2,
+     "position_x": 276,
+     "position_y": 512,
+     "adjacent_node_ids": [
+      37,
+      39,
+      48
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 39,
+     "node_type": 0,
+     "position_x": 380,
+     "position_y": 420,
+     "adjacent_node_ids": [
+      38,
+      40
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 40,
+     "node_type": 6,
+     "position_x": 523,
+     "position_y": 382,
+     "adjacent_node_ids": [
+      20,
+      39,
+      51
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 41,
+     "node_type": 2,
+     "position_x": 721,
+     "position_y": 241,
+     "adjacent_node_ids": [
+      9,
+      42
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 42,
+     "node_type": 5,
+     "position_x": 819,
+     "position_y": 198,
+     "adjacent_node_ids": [
+      41,
+      43
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 43,
+     "node_type": 0,
+     "position_x": 971,
+     "position_y": 202,
+     "adjacent_node_ids": [
+      42,
+      44,
+      45,
+      46
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 44,
+     "node_type": 2,
+     "position_x": 1112,
+     "position_y": 210,
+     "adjacent_node_ids": [
+      43,
+      66
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 45,
+     "node_type": 3,
+     "position_x": 893,
+     "position_y": 264,
+     "adjacent_node_ids": [
+      9,
+      43
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 46,
+     "node_type": 7,
+     "position_x": 1028,
+     "position_y": 272,
+     "adjacent_node_ids": [
+      43,
+      54,
+      56
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 47,
+     "node_type": 0,
+     "position_x": 312,
+     "position_y": 732,
+     "adjacent_node_ids": [
+      23,
+      36,
+      48
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 48,
+     "node_type": 11,
+     "position_x": 402,
+     "position_y": 596,
+     "adjacent_node_ids": [
+      38,
+      47,
+      49,
+      50
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 49,
+     "node_type": 5,
+     "position_x": 541,
+     "position_y": 594,
+     "adjacent_node_ids": [
+      48,
+      59
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 50,
+     "node_type": 5,
+     "position_x": 516,
+     "position_y": 482,
+     "adjacent_node_ids": [
+      31,
+      48,
+      51
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 51,
+     "node_type": 0,
+     "position_x": 647,
+     "position_y": 409,
+     "adjacent_node_ids": [
+      9,
+      40,
+      50
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 52,
+     "node_type": 3,
+     "position_x": 805,
+     "position_y": 428,
+     "adjacent_node_ids": [
+      31,
+      53
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 53,
+     "node_type": 0,
+     "position_x": 943,
+     "position_y": 347,
+     "adjacent_node_ids": [
+      52,
+      57
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 54,
+     "node_type": 0,
+     "position_x": 1062,
+     "position_y": 409,
+     "adjacent_node_ids": [
+      46,
+      57
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 55,
+     "node_type": 0,
+     "position_x": 1157,
+     "position_y": 482,
+     "adjacent_node_ids": [
+      21,
+      65,
+      67
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 56,
+     "node_type": 5,
+     "position_x": 1131,
+     "position_y": 321,
+     "adjacent_node_ids": [
+      21,
+      46
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 57,
+     "node_type": 2,
+     "position_x": 978,
+     "position_y": 489,
+     "adjacent_node_ids": [
+      1,
+      53,
+      54,
+      58
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 58,
+     "node_type": 5,
+     "position_x": 824,
+     "position_y": 561,
+     "adjacent_node_ids": [
+      10,
+      57
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 59,
+     "node_type": 0,
+     "position_x": 676,
+     "position_y": 659,
+     "adjacent_node_ids": [
+      31,
+      49,
+      60,
+      61
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 60,
+     "node_type": 8,
+     "position_x": 693,
+     "position_y": 777,
+     "adjacent_node_ids": [
+      23,
+      59
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 61,
+     "node_type": 5,
+     "position_x": 806,
+     "position_y": 723,
+     "adjacent_node_ids": [
+      10,
+      59,
+      125
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 62,
+     "node_type": 2,
+     "position_x": 1053,
+     "position_y": 746,
+     "adjacent_node_ids": [
+      1,
+      63
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 63,
+     "node_type": 0,
+     "position_x": 929,
+     "position_y": 775,
+     "adjacent_node_ids": [
+      3,
+      10,
+      62
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 64,
+     "node_type": 5,
+     "position_x": 1193,
+     "position_y": 748,
+     "adjacent_node_ids": [
+      1,
+      22,
+      69
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 65,
+     "node_type": 2,
+     "position_x": 1219,
+     "position_y": 588,
+     "adjacent_node_ids": [
+      1,
+      55,
+      68
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 66,
+     "node_type": 0,
+     "position_x": 1335,
+     "position_y": 335,
+     "adjacent_node_ids": [
+      11,
+      21,
+      44
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 67,
+     "node_type": 5,
+     "position_x": 1343,
+     "position_y": 465,
+     "adjacent_node_ids": [
+      55,
+      68,
+      71
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 68,
+     "node_type": 5,
+     "position_x": 1427,
+     "position_y": 603,
+     "adjacent_node_ids": [
+      2,
+      65,
+      67
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 69,
+     "node_type": 3,
+     "position_x": 1389,
+     "position_y": 735,
+     "adjacent_node_ids": [
+      27,
+      30,
+      64,
+      70
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 70,
+     "node_type": 0,
+     "position_x": 1550,
+     "position_y": 675,
+     "adjacent_node_ids": [
+      69,
+      74
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 71,
+     "node_type": 5,
+     "position_x": 1470,
+     "position_y": 425,
+     "adjacent_node_ids": [
+      2,
+      67
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 72,
+     "node_type": 6,
+     "position_x": 1560,
+     "position_y": 319,
+     "adjacent_node_ids": [
+      11,
+      73
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 73,
+     "node_type": 5,
+     "position_x": 1625,
+     "position_y": 458,
+     "adjacent_node_ids": [
+      2,
+      72,
+      78
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 74,
+     "node_type": 5,
+     "position_x": 1718,
+     "position_y": 594,
+     "adjacent_node_ids": [
+      2,
+      70,
+      75
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 75,
+     "node_type": 0,
+     "position_x": 1808,
+     "position_y": 752,
+     "adjacent_node_ids": [
+      35,
+      74,
+      147
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 76,
+     "node_type": 5,
+     "position_x": 1967,
+     "position_y": 741,
+     "adjacent_node_ids": [
+      85,
+      147
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 77,
+     "node_type": 11,
+     "position_x": 1852,
+     "position_y": 628,
+     "adjacent_node_ids": [
+      13,
+      78
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 78,
+     "node_type": 0,
+     "position_x": 1800,
+     "position_y": 482,
+     "adjacent_node_ids": [
+      12,
+      73,
+      77
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 79,
+     "node_type": 5,
+     "position_x": 1661,
+     "position_y": 319,
+     "adjacent_node_ids": [
+      12,
+      24,
+      82
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 80,
+     "node_type": 2,
+     "position_x": 1503,
+     "position_y": 195,
+     "adjacent_node_ids": [
+      11,
+      24
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 81,
+     "node_type": 2,
+     "position_x": 1777,
+     "position_y": 193,
+     "adjacent_node_ids": [
+      24,
+      82,
+      89
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 82,
+     "node_type": 9,
+     "position_x": 1870,
+     "position_y": 215,
+     "adjacent_node_ids": [
+      79,
+      81,
+      83,
+      88
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 83,
+     "node_type": 7,
+     "position_x": 1929,
+     "position_y": 324,
+     "adjacent_node_ids": [
+      12,
+      82
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 84,
+     "node_type": 2,
+     "position_x": 2012,
+     "position_y": 465,
+     "adjacent_node_ids": [
+      5,
+      13,
+      86
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 85,
+     "node_type": 0,
+     "position_x": 2097,
+     "position_y": 715,
+     "adjacent_node_ids": [
+      13,
+      76,
+      146
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 86,
+     "node_type": 6,
+     "position_x": 2178,
+     "position_y": 586,
+     "adjacent_node_ids": [
+      34,
+      84
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 87,
+     "node_type": 0,
+     "position_x": 2190,
+     "position_y": 440,
+     "adjacent_node_ids": [
+      5,
+      25
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 88,
+     "node_type": 5,
+     "position_x": 2032,
+     "position_y": 230,
+     "adjacent_node_ids": [
+      5,
+      82,
+      89
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 89,
+     "node_type": 8,
+     "position_x": 1925,
+     "position_y": 191,
+     "adjacent_node_ids": [
+      81,
+      88,
+      90
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 90,
+     "node_type": 0,
+     "position_x": 2107,
+     "position_y": 188,
+     "adjacent_node_ids": [
+      89,
+      91
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 91,
+     "node_type": 2,
+     "position_x": 2219,
+     "position_y": 193,
+     "adjacent_node_ids": [
+      90,
+      92
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 92,
+     "node_type": 6,
+     "position_x": 2311,
+     "position_y": 324,
+     "adjacent_node_ids": [
+      91,
+      93
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 93,
+     "node_type": 0,
+     "position_x": 2387,
+     "position_y": 426,
+     "adjacent_node_ids": [
+      25,
+      92
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 94,
+     "node_type": 0,
+     "position_x": 2418,
+     "position_y": 642,
+     "adjacent_node_ids": [
+      25,
+      34,
+      144
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 95,
+     "node_type": 2,
+     "position_x": 2354,
+     "position_y": 785,
+     "adjacent_node_ids": [
+      144,
+      145
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 96,
+     "node_type": 2,
+     "position_x": 76,
+     "position_y": 862,
+     "adjacent_node_ids": [
+      36,
+      98
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 97,
+     "node_type": 8,
+     "position_x": 214,
+     "position_y": 929,
+     "adjacent_node_ids": [
+      98,
+      102
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 98,
+     "node_type": 0,
+     "position_x": 55,
+     "position_y": 988,
+     "adjacent_node_ids": [
+      96,
+      97,
+      99
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 99,
+     "node_type": 5,
+     "position_x": 197,
+     "position_y": 1048,
+     "adjacent_node_ids": [
+      98,
+      100,
+      102
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 100,
+     "node_type": 0,
+     "position_x": 236,
+     "position_y": 1165,
+     "adjacent_node_ids": [
+      99,
+      101
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 101,
+     "node_type": 11,
+     "position_x": 417,
+     "position_y": 1086,
+     "adjacent_node_ids": [
+      100,
+      102
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 102,
+     "node_type": 2,
+     "position_x": 354,
+     "position_y": 988,
+     "adjacent_node_ids": [
+      6,
+      97,
+      99,
+      101
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 103,
+     "node_type": 5,
+     "position_x": 599,
+     "position_y": 934,
+     "adjacent_node_ids": [
+      6,
+      104
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 104,
+     "node_type": 3,
+     "position_x": 692,
+     "position_y": 1005,
+     "adjacent_node_ids": [
+      103,
+      105
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 105,
+     "node_type": 0,
+     "position_x": 808,
+     "position_y": 972,
+     "adjacent_node_ids": [
+      104,
+      124
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 106,
+     "node_type": 5,
+     "position_x": 540,
+     "position_y": 1138,
+     "adjacent_node_ids": [
+      6,
+      107
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 107,
+     "node_type": 0,
+     "position_x": 650,
+     "position_y": 1225,
+     "adjacent_node_ids": [
+      106,
+      108,
+      118
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 108,
+     "node_type": 2,
+     "position_x": 535,
+     "position_y": 1323,
+     "adjacent_node_ids": [
+      28,
+      107
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 109,
+     "node_type": 0,
+     "position_x": 726,
+     "position_y": 1497,
+     "adjacent_node_ids": [
+      28,
+      110
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 110,
+     "node_type": 6,
+     "position_x": 872,
+     "position_y": 1552,
+     "adjacent_node_ids": [
+      15,
+      109,
+      112
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 111,
+     "node_type": 5,
+     "position_x": 999,
+     "position_y": 1450,
+     "adjacent_node_ids": [
+      112,
+      115,
+      116
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 112,
+     "node_type": 0,
+     "position_x": 1065,
+     "position_y": 1542,
+     "adjacent_node_ids": [
+      110,
+      111,
+      113,
+      114
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 113,
+     "node_type": 5,
+     "position_x": 1185,
+     "position_y": 1636,
+     "adjacent_node_ids": [
+      112,
+      133
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 114,
+     "node_type": 2,
+     "position_x": 1196,
+     "position_y": 1484,
+     "adjacent_node_ids": [
+      112,
+      131
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 115,
+     "node_type": 0,
+     "position_x": 1098,
+     "position_y": 1390,
+     "adjacent_node_ids": [
+      29,
+      111,
+      119
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 116,
+     "node_type": 0,
+     "position_x": 940,
+     "position_y": 1303,
+     "adjacent_node_ids": [
+      15,
+      111,
+      119
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 117,
+     "node_type": 0,
+     "position_x": 791,
+     "position_y": 1272,
+     "adjacent_node_ids": [
+      28,
+      118
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 118,
+     "node_type": 7,
+     "position_x": 872,
+     "position_y": 1191,
+     "adjacent_node_ids": [
+      107,
+      117,
+      121,
+      124
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 119,
+     "node_type": 8,
+     "position_x": 1064,
+     "position_y": 1267,
+     "adjacent_node_ids": [
+      115,
+      116,
+      120
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 120,
+     "node_type": 5,
+     "position_x": 1180,
+     "position_y": 1216,
+     "adjacent_node_ids": [
+      119,
+      121,
+      129
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 121,
+     "node_type": 5,
+     "position_x": 1036,
+     "position_y": 1124,
+     "adjacent_node_ids": [
+      118,
+      120,
+      122
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 122,
+     "node_type": 9,
+     "position_x": 1179,
+     "position_y": 1073,
+     "adjacent_node_ids": [
+      121,
+      123
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 123,
+     "node_type": 7,
+     "position_x": 1210,
+     "position_y": 949,
+     "adjacent_node_ids": [
+      14,
+      30,
+      122
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 124,
+     "node_type": 5,
+     "position_x": 929,
+     "position_y": 1030,
+     "adjacent_node_ids": [
+      3,
+      14,
+      105,
+      118
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 125,
+     "node_type": 2,
+     "position_x": 776,
+     "position_y": 856,
+     "adjacent_node_ids": [
+      3,
+      61
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 126,
+     "node_type": 5,
+     "position_x": 1539,
+     "position_y": 909,
+     "adjacent_node_ids": [
+      4,
+      127,
+      149
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 127,
+     "node_type": 0,
+     "position_x": 1445,
+     "position_y": 980,
+     "adjacent_node_ids": [
+      17,
+      30,
+      126
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 128,
+     "node_type": 8,
+     "position_x": 1528,
+     "position_y": 1193,
+     "adjacent_node_ids": [
+      129,
+      130,
+      153
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 129,
+     "node_type": 0,
+     "position_x": 1359,
+     "position_y": 1120,
+     "adjacent_node_ids": [
+      17,
+      120,
+      128
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 130,
+     "node_type": 5,
+     "position_x": 1371,
+     "position_y": 1298,
+     "adjacent_node_ids": [
+      18,
+      29,
+      128,
+      131
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 131,
+     "node_type": 0,
+     "position_x": 1342,
+     "position_y": 1475,
+     "adjacent_node_ids": [
+      114,
+      130,
+      132
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 132,
+     "node_type": 3,
+     "position_x": 1515,
+     "position_y": 1526,
+     "adjacent_node_ids": [
+      32,
+      131,
+      133
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 133,
+     "node_type": 0,
+     "position_x": 1655,
+     "position_y": 1607,
+     "adjacent_node_ids": [
+      113,
+      132,
+      134
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 134,
+     "node_type": 2,
+     "position_x": 1822,
+     "position_y": 1633,
+     "adjacent_node_ids": [
+      133,
+      136
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 135,
+     "node_type": 3,
+     "position_x": 1911,
+     "position_y": 1466,
+     "adjacent_node_ids": [
+      136,
+      155
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 136,
+     "node_type": 0,
+     "position_x": 1984,
+     "position_y": 1611,
+     "adjacent_node_ids": [
+      134,
+      135,
+      138
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 137,
+     "node_type": 0,
+     "position_x": 2095,
+     "position_y": 1495,
+     "adjacent_node_ids": [
+      7,
+      138,
+      139
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 138,
+     "node_type": 5,
+     "position_x": 2233,
+     "position_y": 1552,
+     "adjacent_node_ids": [
+      19,
+      136,
+      137
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 139,
+     "node_type": 6,
+     "position_x": 2095,
+     "position_y": 1326,
+     "adjacent_node_ids": [
+      137,
+      140
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 140,
+     "node_type": 0,
+     "position_x": 2246,
+     "position_y": 1331,
+     "adjacent_node_ids": [
+      19,
+      139,
+      141
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 141,
+     "node_type": 5,
+     "position_x": 2238,
+     "position_y": 1166,
+     "adjacent_node_ids": [
+      140,
+      143,
+      152
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 142,
+     "node_type": 7,
+     "position_x": 2455,
+     "position_y": 1085,
+     "adjacent_node_ids": [
+      33,
+      144
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 143,
+     "node_type": 0,
+     "position_x": 2376,
+     "position_y": 1036,
+     "adjacent_node_ids": [
+      33,
+      141,
+      145
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 144,
+     "node_type": 2,
+     "position_x": 2468,
+     "position_y": 873,
+     "adjacent_node_ids": [
+      94,
+      95,
+      142
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 145,
+     "node_type": 3,
+     "position_x": 2302,
+     "position_y": 924,
+     "adjacent_node_ids": [
+      95,
+      143,
+      146
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 146,
+     "node_type": 2,
+     "position_x": 2157,
+     "position_y": 882,
+     "adjacent_node_ids": [
+      26,
+      34,
+      85,
+      145
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 147,
+     "node_type": 2,
+     "position_x": 1990,
+     "position_y": 873,
+     "adjacent_node_ids": [
+      75,
+      76,
+      151
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": true,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 148,
+     "node_type": 5,
+     "position_x": 1805,
+     "position_y": 898,
+     "adjacent_node_ids": [
+      4,
+      149,
+      151
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 149,
+     "node_type": 6,
+     "position_x": 1638,
+     "position_y": 844,
+     "adjacent_node_ids": [
+      27,
+      35,
+      126,
+      148
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 150,
+     "node_type": 5,
+     "position_x": 1798,
+     "position_y": 1027,
+     "adjacent_node_ids": [
+      4,
+      153
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 151,
+     "node_type": 0,
+     "position_x": 1932,
+     "position_y": 1042,
+     "adjacent_node_ids": [
+      26,
+      147,
+      148,
+      152
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 152,
+     "node_type": 5,
+     "position_x": 2061,
+     "position_y": 1124,
+     "adjacent_node_ids": [
+      7,
+      141,
+      151
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 153,
+     "node_type": 5,
+     "position_x": 1684,
+     "position_y": 1132,
+     "adjacent_node_ids": [
+      4,
+      128,
+      150
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 154,
+     "node_type": 0,
+     "position_x": 1678,
+     "position_y": 1279,
+     "adjacent_node_ids": [
+      7,
+      18,
+      155
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    },
+    {
+     "node_id": 155,
+     "node_type": 5,
+     "position_x": 1822,
+     "position_y": 1365,
+     "adjacent_node_ids": [
+      32,
+      135,
+      154
+     ],
+     "is_shrinking": false,
+     "is_visited": false,
+     "is_quest_check": false,
+     "special_incident_id": null
+    }
+   ],
+   "miasma_info": {
+    "before": {
+     "cjs_name": "",
+     "is_miasmic": false,
+     "miasma_stop_countdown": null,
+     "level": null,
+     "step": null,
+     "base_pattern_id": null,
+     "pattern_id": null,
+     "center_node_id": null,
+     "center_position_x": null,
+     "center_position_y": null,
+     "bgm": "364_solomonis_map1_full.mp3"
+    },
+    "after": {
+     "cjs_name": "",
+     "is_miasmic": false,
+     "miasma_stop_countdown": null,
+     "level": null,
+     "step": null,
+     "base_pattern_id": null,
+     "pattern_id": null,
+     "center_node_id": null,
+     "center_position_x": null,
+     "center_position_y": null,
+     "bgm": "364_solomonis_map1_full.mp3"
+    },
+    "shrink_node_ids": []
+   },
+   "is_open_party_status_tab": false,
+   "is_open_hint_tab": true,
+   "is_shop_progress": false,
+   "is_disp_setting_popup": false,
+   "hint": {
+    "text": "Get guidebook effects<br>on battle, event, and<br>treasure chest spaces!",
+    "target_node_types": [
+     2,
+     5,
+     6
+    ]
+   },
+   "node_icon_info": [
+    {
+     "name": "Battle",
+     "text": "Face standard foes.",
+     "node_type": 2,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Strong Foe",
+     "text": "Face stronger foes.",
+     "node_type": 3,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Terrifying Foe",
+     "text": "Face even stronger foes.",
+     "node_type": 11,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Ruler",
+     "text": "Face the reigning foe of an area.",
+     "node_type": 4,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Boss",
+     "text": "Face the boss, the objective of an expedition. (Boss battles can't be retreated from.)",
+     "node_type": 1,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Treasure Chest",
+     "text": "Pick a guidebook effect to obtain.",
+     "node_type": 6,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Event",
+     "text": "A random event is triggered. (Battles here can't be retreated from.)",
+     "node_type": 5,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Teleporter",
+     "text": "Teleport to a different teleporter space.",
+     "node_type": 9,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Shop",
+     "text": "Browse wares sold for Sephira coins.",
+     "node_type": 8,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Healing",
+     "text": "Restores 30% your party's HP and revives anyone knocked out.",
+     "node_type": 7,
+     "special_incident_ids": []
+    },
+    {
+     "name": "Cultist",
+     "text": "Face foes who worship the Cult Founder.",
+     "node_type": 10,
+     "special_incident_ids": [
+      2,
+      3
+     ]
+    },
+    {
+     "name": "Cult Founder",
+     "text": "Face a foe whose power increases for each remaining Cultist.",
+     "node_type": 10,
+     "special_incident_ids": [
+      1
+     ]
+    },
+    {
+     "name": "Floating Castle Researcher",
+     "text": "Meet a researcher of the Floating Castle.",
+     "node_type": 10,
+     "special_incident_ids": [
+      8
+     ]
+    },
+    {
+     "name": "Floating Castle Portal",
+     "text": "A portal that may, or may not, lead to the Floating Castle.",
+     "node_type": 10,
+     "special_incident_ids": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "name": "Special Event",
+     "text": "Encounter an event specific to the area.",
+     "node_type": 10,
+     "special_incident_ids": [
+      4,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ],
+   "tutorial_info": {
+    "start_tutorial_id": null,
+    "select_id": null,
+    "mission": null,
+    "step": null,
+    "message_list": []
+   },
+   "total_turn": 0,
+   "carryover_select_num_min": 1,
+   "carryover_select_num_max": 1,
+   "difficulty": 3
+  },
+  "sex": 1,
+  "setting": {
+   "is_enable_quick_move": 1,
+   "is_play_npc_dead_scenario": 1,
+   "is_show_dungeon_hint": 1
+  },
+  "anniversary300_remind_popup": {},
+  "beginner300_remind_popup": null,
+  "classic300_remind_popup": null,
+  "gachaticket_popup": {},
+  "langMsg": {
+   "general_chat_type_message": {
+    "msgid": "general_chat_type_message",
+    "msg": "Type Message",
+    "msgs": ""
+   },
+   "guild_main_103": {
+    "msgid": "guild_main_103",
+    "msg": "Message",
+    "msgs": ""
+   },
+   "guild_main_106": {
+    "msgid": "guild_main_106",
+    "msg": "Message was sent.",
+    "msgs": ""
+   },
+   "guild_main_107": {
+    "msgid": "guild_main_107",
+    "msg": "This message is invalid.",
+    "msgs": ""
+   },
+   "guild_main_108": {
+    "msgid": "guild_main_108",
+    "msg": "Chat",
+    "msgs": ""
+   },
+   "guild_main_114": {
+    "msgid": "guild_main_114",
+    "msg": "Sticker was sent.",
+    "msgs": ""
+   },
+   "guild_main_145": {
+    "msgid": "guild_main_145",
+    "msg": "Message Board",
+    "msgs": ""
+   },
+   "guild_main_146": {
+    "msgid": "guild_main_146",
+    "msg": "Messages and stickers can<br>be sent again in 5 seconds.",
+    "msgs": ""
+   },
+   "guild_main_147": {
+    "msgid": "guild_main_147",
+    "msg": "Chat Stickers",
+    "msgs": ""
+   },
+   "guild_main_148": {
+    "msgid": "guild_main_148",
+    "msg": "An error occurred. Message couldn't be sent.",
+    "msgs": ""
+   },
+   "guild_main_149": {
+    "msgid": "guild_main_149",
+    "msg": "Type at least 1 character.",
+    "msgs": ""
+   },
+   "guild_main_150": {
+    "msgid": "guild_main_150",
+    "msg": "Messages can be up to %s characters.",
+    "msgs": ""
+   },
+   "logout_error_01": {
+    "msgid": "logout_error_01",
+    "msg": "Error",
+    "msgs": ""
+   },
+   "logout_error_02": {
+    "msgid": "logout_error_02",
+    "msg": "Error",
+    "msgs": ""
+   },
+   "menu_pop_1": {
+    "msgid": "menu_pop_1",
+    "msg": "Co-op",
+    "msgs": ""
+   },
+   "menu_pop_2": {
+    "msgid": "menu_pop_2",
+    "msg": "Select Destination",
+    "msgs": ""
+   },
+   "menu_pop_3": {
+    "msgid": "menu_pop_3",
+    "msg": "Play Suspension",
+    "msgs": ""
+   },
+   "tutorial_movie_1": {
+    "msgid": "tutorial_movie_1",
+    "msg": "Granblue FAQ!",
+    "msgs": ""
+   },
+   "pop_treasure_title": {
+    "msgid": "pop_treasure_title",
+    "msg": "Treasure",
+    "msgs": ""
+   },
+   "pop_treasure_title_2": {
+    "msgid": "pop_treasure_title_2",
+    "msg": "Favorite",
+    "msgs": ""
+   },
+   "sequencequest_progress_1": {
+    "msgid": "sequencequest_progress_1",
+    "msg": "Battle",
+    "msgs": ""
+   },
+   "item_detail_1": {
+    "msgid": "item_detail_1",
+    "msg": "Item Details",
+    "msgs": ""
+   },
+   "common_plus_value": {
+    "msgid": "common_plus_value",
+    "msg": "+%s",
+    "msgs": ""
+   },
+   "permeation_1": {
+    "msgid": "permeation_1",
+    "msg": ": Permeation %s",
+    "msgs": ""
+   },
+   "prm_1": {
+    "msgid": "prm_1",
+    "msg": ": Prm %s",
+    "msgs": ""
+   },
+   "prm_2": {
+    "msgid": "prm_2",
+    "msg": "Prm %s1 / %s2",
+    "msgs": ""
+   },
+   "pop_get_title_1": {
+    "msgid": "pop_get_title_1",
+    "msg": "Trophy Achieved",
+    "msgs": ""
+   },
+   "pop_get_title_2": {
+    "msgid": "pop_get_title_2",
+    "msg": "You got %s other trophy.",
+    "msgs": "You got %s other trophies."
+   },
+   "pop_get_title_3": {
+    "msgid": "pop_get_title_3",
+    "msg": "Trophies",
+    "msgs": ""
+   },
+   "pop_select_set_title": {
+    "msgid": "pop_select_set_title",
+    "msg": "Party Slot Sets",
+    "msgs": ""
+   },
+   "pop_select_set_alert_1": {
+    "msgid": "pop_select_set_alert_1",
+    "msg": "Only Party Sets Ex A and Ex B<br>can be used in this quest.",
+    "msgs": ""
+   },
+   "pop_select_set_alert_2": {
+    "msgid": "pop_select_set_alert_2",
+    "msg": "&lt;Requirements to Unlock&gt;<br>Complete all stages of Extreme in Arcarum: The World Beyond to unlock.",
+    "msgs": ""
+   },
+   "pop_select_set_alert_3": {
+    "msgid": "pop_select_set_alert_3",
+    "msg": "Only Party Sets A and B<br>can be used in this quest. ",
+    "msgs": ""
+   },
+   "pop_select_set_alert_4": {
+    "msgid": "pop_select_set_alert_4",
+    "msg": "Party Set Extra can be used only in Replicard Sandbox.",
+    "msgs": ""
+   },
+   "pop_select_set_alert_5": {
+    "msgid": "pop_select_set_alert_5",
+    "msg": "%s can only be equipped to parties in Party Sets A or B.",
+    "msgs": ""
+   },
+   "pop_select_set_setA": {
+    "msgid": "pop_select_set_setA",
+    "msg": "Set A",
+    "msgs": ""
+   },
+   "pop_select_set_setB": {
+    "msgid": "pop_select_set_setB",
+    "msg": "Set B",
+    "msgs": ""
+   },
+   "pop_select_set_extraA": {
+    "msgid": "pop_select_set_extraA",
+    "msg": "Ex A",
+    "msgs": ""
+   },
+   "pop_select_set_extraB": {
+    "msgid": "pop_select_set_extraB",
+    "msg": "Ex B",
+    "msgs": ""
+   },
+   "pop_mission_update_title": {
+    "msgid": "pop_mission_update_title",
+    "msg": "Missions",
+    "msgs": ""
+   },
+   "pop_mission_update_guild_title": {
+    "msgid": "pop_mission_update_guild_title",
+    "msg": "Missions",
+    "msgs": ""
+   },
+   "pop_mission_update_user_title": {
+    "msgid": "pop_mission_update_user_title",
+    "msg": "Missions",
+    "msgs": ""
+   },
+   "pop_mission_update_eventmission_title": {
+    "msgid": "pop_mission_update_eventmission_title",
+    "msg": "Event Missions",
+    "msgs": ""
+   },
+   "pop_mission_update_eventpoint_title": {
+    "msgid": "pop_mission_update_eventpoint_title",
+    "msg": "Phoslogia Pages",
+    "msgs": ""
+   },
+   "pop_mission_update_beginnermission_title": {
+    "msgid": "pop_mission_update_beginnermission_title",
+    "msg": "Beginner's Missions",
+    "msgs": ""
+   },
+   "pop_skyscope_achieved_mission_title": {
+    "msgid": "pop_skyscope_achieved_mission_title",
+    "msg": "Skyscope",
+    "msgs": ""
+   },
+   "pop_skyscope_achieved_mission_over_mission_message": {
+    "msgid": "pop_skyscope_achieved_mission_over_mission_message",
+    "msg": "And %s other mission completed!",
+    "msgs": "And %s other missions completed!"
+   },
+   "pop_skyscope_achieved_mission_got_reward": {
+    "msgid": "pop_skyscope_achieved_mission_got_reward",
+    "msg": "And %s other reward obtained!",
+    "msgs": "And %s other rewards obtained!"
+   },
+   "pop_to_skyscope_button": {
+    "msgid": "pop_to_skyscope_button",
+    "msg": "Skyscope",
+    "msgs": ""
+   },
+   "pop_biography_achieved_mission_ok": {
+    "msgid": "pop_biography_achieved_mission_ok",
+    "msg": "Your Orders",
+    "msgs": ""
+   },
+   "pop_coaching_achieved_mission_title": {
+    "msgid": "pop_coaching_achieved_mission_title",
+    "msg": "Knickknack Academy",
+    "msgs": ""
+   },
+   "pop_coaching_achieved_mission_ok": {
+    "msgid": "pop_coaching_achieved_mission_ok",
+    "msg": "Go to Academy",
+    "msgs": ""
+   },
+   "pop_coaching_grade_up_title": {
+    "msgid": "pop_coaching_grade_up_title",
+    "msg": "Knickknack Academy",
+    "msgs": ""
+   },
+   "pop_coaching_grade_up_title_echelon": {
+    "msgid": "pop_coaching_grade_up_title_echelon",
+    "msg": "Echelon Completed",
+    "msgs": ""
+   },
+   "txt_coaching_grade": {
+    "msgid": "txt_coaching_grade",
+    "msg": "stages",
+    "msgs": ""
+   },
+   "txt_coaching_grade_echelon": {
+    "msgid": "txt_coaching_grade_echelon",
+    "msg": "echelons",
+    "msgs": ""
+   },
+   "pop_common_rank_up_title": {
+    "msgid": "pop_common_rank_up_title",
+    "msg": "Rank Rose",
+    "msgs": ""
+   },
+   "pop_select_reward_title": {
+    "msgid": "pop_select_reward_title",
+    "msg": "Evoker Recruitment Campaign",
+    "msgs": ""
+   },
+   "pop_select_reward_button": {
+    "msgid": "pop_select_reward_button",
+    "msg": "Campaign",
+    "msgs": ""
+   },
+   "pop_common_zenith_bonus_open_title": {
+    "msgid": "pop_common_zenith_bonus_open_title",
+    "msg": "Extended Mastery Bonus",
+    "msgs": ""
+   },
+   "pop_common_zc_up_title": {
+    "msgid": "pop_common_zc_up_title",
+    "msg": "Extended mastery",
+    "msgs": ""
+   },
+   "pop_common_jobmaster_title": {
+    "msgid": "pop_common_jobmaster_title",
+    "msg": "Completion Bonus Unlocked!",
+    "msgs": ""
+   },
+   "pop_common_jobability_title": {
+    "msgid": "pop_common_jobability_title",
+    "msg": "Skills",
+    "msgs": ""
+   },
+   "pop_common_comeback_title": {
+    "msgid": "pop_common_comeback_title",
+    "msg": "Welcome Back Missions",
+    "msgs": ""
+   },
+   "pop_common_comeback_ok": {
+    "msgid": "pop_common_comeback_ok",
+    "msg": "Missions",
+    "msgs": ""
+   },
+   "pop_common_profile_room_title": {
+    "msgid": "pop_common_profile_room_title",
+    "msg": "Item Unlocked",
+    "msgs": ""
+   },
+   "completion_bonus_text": {
+    "msgid": "completion_bonus_text",
+    "msg": "The following completion bonus was unlocked for %s!",
+    "msgs": "The following completion bonuses were unlocked for %s!"
+   },
+   "campaign_mission_1": {
+    "msgid": "campaign_mission_1",
+    "msg": "Summer Fiesta",
+    "msgs": ""
+   },
+   "campaign_mission_2": {
+    "msgid": "campaign_mission_2",
+    "msg": "And %s more summer mission has been cleared!",
+    "msgs": "And %s more summer missions have been cleared!"
+   },
+   "retire_replicard_common_1": {
+    "msgid": "retire_replicard_common_1",
+    "msg": "<br><br>This quest is incomplete, so %s AAP has been returned.<br><br>AAP: %s &gt;&gt; <span class='txt-after-ap'>%s</span>",
+    "msgs": ""
+   },
+   "campaign_mission_beginner_1": {
+    "msgid": "campaign_mission_beginner_1",
+    "msg": "New Skyfarer Special",
+    "msgs": ""
+   },
+   "campaign_mission_beginner_2": {
+    "msgid": "campaign_mission_beginner_2",
+    "msg": "And %s more beginner mission has been cleared!",
+    "msgs": "And %s more beginner missions have been cleared!"
+   },
+   "campaign_mission_beginner_3": {
+    "msgid": "campaign_mission_beginner_3",
+    "msg": "Beginner mission completed!",
+    "msgs": ""
+   },
+   "campaign_mission_winter_1": {
+    "msgid": "campaign_mission_winter_1",
+    "msg": "Winter Special",
+    "msgs": ""
+   },
+   "campaign_mission_winter_2": {
+    "msgid": "campaign_mission_winter_2",
+    "msg": "And %s more winter mission has been cleared!",
+    "msgs": "And %s more winter missions have been cleared!"
+   },
+   "campaign_mission_winter_3": {
+    "msgid": "campaign_mission_winter_3",
+    "msg": "Winter mission completed!",
+    "msgs": ""
+   },
+   "pop_button_close": {
+    "msgid": "pop_button_close",
+    "msg": "Close",
+    "msgs": ""
+   },
+   "pop_captcha_empty": {
+    "msgid": "pop_captcha_empty",
+    "msg": "Please enter one or more characters.",
+    "msgs": ""
+   },
+   "pop_captcha_incorrect": {
+    "msgid": "pop_captcha_incorrect",
+    "msg": "Please try again.<br>If you are having trouble reading the image, reset it by tapping Send.",
+    "msgs": ""
+   },
+   "weapon_1_type_label": {
+    "msgid": "weapon_1_type_label",
+    "msg": "Sabre",
+    "msgs": ""
+   },
+   "weapon_2_type_label": {
+    "msgid": "weapon_2_type_label",
+    "msg": "Dagger",
+    "msgs": ""
+   },
+   "weapon_3_type_label": {
+    "msgid": "weapon_3_type_label",
+    "msg": "Spear",
+    "msgs": ""
+   },
+   "weapon_4_type_label": {
+    "msgid": "weapon_4_type_label",
+    "msg": "Axe",
+    "msgs": ""
+   },
+   "weapon_5_type_label": {
+    "msgid": "weapon_5_type_label",
+    "msg": "Staff",
+    "msgs": ""
+   },
+   "weapon_6_type_label": {
+    "msgid": "weapon_6_type_label",
+    "msg": "Gun",
+    "msgs": ""
+   },
+   "weapon_7_type_label": {
+    "msgid": "weapon_7_type_label",
+    "msg": "Melee",
+    "msgs": ""
+   },
+   "weapon_8_type_label": {
+    "msgid": "weapon_8_type_label",
+    "msg": "Bow",
+    "msgs": ""
+   },
+   "weapon_9_type_label": {
+    "msgid": "weapon_9_type_label",
+    "msg": "Harp",
+    "msgs": ""
+   },
+   "weapon_10_type_label": {
+    "msgid": "weapon_10_type_label",
+    "msg": "Katana",
+    "msgs": ""
+   },
+   "attribute_1_type_label": {
+    "msgid": "attribute_1_type_label",
+    "msg": "Fire",
+    "msgs": ""
+   },
+   "attribute_2_type_label": {
+    "msgid": "attribute_2_type_label",
+    "msg": "Water",
+    "msgs": ""
+   },
+   "attribute_3_type_label": {
+    "msgid": "attribute_3_type_label",
+    "msg": "Earth",
+    "msgs": ""
+   },
+   "attribute_4_type_label": {
+    "msgid": "attribute_4_type_label",
+    "msg": "Wind",
+    "msgs": ""
+   },
+   "attribute_5_type_label": {
+    "msgid": "attribute_5_type_label",
+    "msg": "Light",
+    "msgs": ""
+   },
+   "attribute_6_type_label": {
+    "msgid": "attribute_6_type_label",
+    "msg": "Dark",
+    "msgs": ""
+   },
+   "attribute_0_type_name": {
+    "msgid": "attribute_0_type_name",
+    "msg": "None",
+    "msgs": ""
+   },
+   "attribute_1_type_name": {
+    "msgid": "attribute_1_type_name",
+    "msg": "Fire",
+    "msgs": ""
+   },
+   "attribute_2_type_name": {
+    "msgid": "attribute_2_type_name",
+    "msg": "Water",
+    "msgs": ""
+   },
+   "attribute_3_type_name": {
+    "msgid": "attribute_3_type_name",
+    "msg": "Earth",
+    "msgs": ""
+   },
+   "attribute_4_type_name": {
+    "msgid": "attribute_4_type_name",
+    "msg": "Wind",
+    "msgs": ""
+   },
+   "attribute_5_type_name": {
+    "msgid": "attribute_5_type_name",
+    "msg": "Light",
+    "msgs": ""
+   },
+   "attribute_6_type_name": {
+    "msgid": "attribute_6_type_name",
+    "msg": "Dark",
+    "msgs": ""
+   },
+   "coaching_grade_1": {
+    "msgid": "coaching_grade_1",
+    "msg": "Stage 1",
+    "msgs": ""
+   },
+   "coaching_grade_2": {
+    "msgid": "coaching_grade_2",
+    "msg": "Stage 2",
+    "msgs": ""
+   },
+   "coaching_grade_3": {
+    "msgid": "coaching_grade_3",
+    "msg": "Stage 3",
+    "msgs": ""
+   },
+   "coaching_grade_4": {
+    "msgid": "coaching_grade_4",
+    "msg": "Stage 4",
+    "msgs": ""
+   },
+   "coaching_grade_5": {
+    "msgid": "coaching_grade_5",
+    "msg": "Stage 5",
+    "msgs": ""
+   },
+   "coaching_grade_6": {
+    "msgid": "coaching_grade_6",
+    "msg": "Stage 6",
+    "msgs": ""
+   },
+   "coaching_grade_7": {
+    "msgid": "coaching_grade_7",
+    "msg": "Stage 7",
+    "msgs": ""
+   },
+   "coaching_grade_8": {
+    "msgid": "coaching_grade_8",
+    "msg": "Aspirant",
+    "msgs": ""
+   },
+   "coaching_grade_9": {
+    "msgid": "coaching_grade_9",
+    "msg": "Initiate",
+    "msgs": ""
+   },
+   "coaching_grade_10": {
+    "msgid": "coaching_grade_10",
+    "msg": "Acolyte",
+    "msgs": ""
+   },
+   "pop_title_event_card_hint": {
+    "msgid": "pop_title_event_card_hint",
+    "msg": "Card \u00d7 Hunting",
+    "msgs": ""
+   },
+   "pop_title_event_card_get": {
+    "msgid": "pop_title_event_card_get",
+    "msg": "Card Obtained",
+    "msgs": ""
+   },
+   "pop_title_event_card_complete": {
+    "msgid": "pop_title_event_card_complete",
+    "msg": "Collection Complete",
+    "msgs": ""
+   },
+   "pop_btn_ok_event_card": {
+    "msgid": "pop_btn_ok_event_card",
+    "msg": "Card \u00d7 Hunting",
+    "msgs": ""
+   },
+   "quest_1": {
+    "msgid": "quest_1",
+    "msg": "Raid Battles",
+    "msgs": ""
+   },
+   "quest_3": {
+    "msgid": "quest_3",
+    "msg": "None Used",
+    "msgs": ""
+   },
+   "quest_4": {
+    "msgid": "quest_4",
+    "msg": "There aren't any pending battles now.",
+    "msgs": ""
+   },
+   "quest_5": {
+    "msgid": "quest_5",
+    "msg": "There aren't any battles here now.",
+    "msgs": ""
+   },
+   "quest_6": {
+    "msgid": "quest_6",
+    "msg": "Raids",
+    "msgs": ""
+   },
+   "quest_9": {
+    "msgid": "quest_9",
+    "msg": "Effect: 100% boost to alllies' ATK",
+    "msgs": ""
+   },
+   "quest_10": {
+    "msgid": "quest_10",
+    "msg": "Quest",
+    "msgs": ""
+   },
+   "quest_11": {
+    "msgid": "quest_11",
+    "msg": "Select a Summon",
+    "msgs": ""
+   },
+   "quest_12": {
+    "msgid": "quest_12",
+    "msg": "&lt;Quest&gt;",
+    "msgs": ""
+   },
+   "quest_13": {
+    "msgid": "quest_13",
+    "msg": "The following elements can't<br>be used on this quest. Edit<br>your party and try again.",
+    "msgs": ""
+   },
+   "quest_14": {
+    "msgid": "quest_14",
+    "msg": "%sParty",
+    "msgs": ""
+   },
+   "quest_15": {
+    "msgid": "quest_15",
+    "msg": "The following characters can't<br>be used on this quest. Edit<br>your party and try again.",
+    "msgs": ""
+   },
+   "quest_16": {
+    "msgid": "quest_16",
+    "msg": "Only the following elements<br>can be used on this quest.<br>Edit your party and try again.",
+    "msgs": ""
+   },
+   "quest_17": {
+    "msgid": "quest_17",
+    "msg": "You play can't this battle. There is a guest character in your party. First clear this quest or retreat.",
+    "msgs": ""
+   },
+   "quest_18": {
+    "msgid": "quest_18",
+    "msg": "The following characters need<br>to be used on this quest. Edit<br>your party and try again.",
+    "msgs": ""
+   },
+   "quest_19": {
+    "msgid": "quest_19",
+    "msg": "The following rarity requirements<br>aren't being met. Edit<br>your party and try again.",
+    "msgs": ""
+   },
+   "quest_20": {
+    "msgid": "quest_20",
+    "msg": "You can't play this quest. You must include the following character types:",
+    "msgs": ""
+   },
+   "quest_21": {
+    "msgid": "quest_21",
+    "msg": "(Until it's cleared once.)",
+    "msgs": ""
+   },
+   "quest_22": {
+    "msgid": "quest_22",
+    "msg": "&lt;Quest&gt;",
+    "msgs": ""
+   },
+   "quest_23": {
+    "msgid": "quest_23",
+    "msg": "You don't meet the<br>requirements to play<br>this quest.",
+    "msgs": ""
+   },
+   "quest_24": {
+    "msgid": "quest_24",
+    "msg": "You don't have enough of the required<br>items to play this quest.",
+    "msgs": ""
+   },
+   "quest_25": {
+    "msgid": "quest_25",
+    "msg": "You raid quest party can't be<br>used in challenge battles.",
+    "msgs": ""
+   },
+   "quest_27": {
+    "msgid": "quest_27",
+    "msg": "Auto Select",
+    "msgs": ""
+   },
+   "quest_28": {
+    "msgid": "quest_28",
+    "msg": "You used auto select to form a party!",
+    "msgs": ""
+   },
+   "quest_29": {
+    "msgid": "quest_29",
+    "msg": "Party",
+    "msgs": ""
+   },
+   "quest_30": {
+    "msgid": "quest_30",
+    "msg": "Change your party members?",
+    "msgs": ""
+   },
+   "quest_32": {
+    "msgid": "quest_32",
+    "msg": "Quest",
+    "msgs": ""
+   },
+   "quest_33": {
+    "msgid": "quest_33",
+    "msg": "Use AP",
+    "msgs": ""
+   },
+   "quest_37": {
+    "msgid": "quest_37",
+    "msg": "This player is loaning another summon now.<br>Select another  summon.",
+    "msgs": ""
+   },
+   "quest_40": {
+    "msgid": "quest_40",
+    "msg": "Auto Select",
+    "msgs": ""
+   },
+   "quest_41": {
+    "msgid": "quest_41",
+    "msg": "You withdrew from this quest.<br><br>",
+    "msgs": ""
+   },
+   "quest_42": {
+    "msgid": "quest_42",
+    "msg": "<br><br>This is an uncleared quest. <br>AP will be returned: %s<br><br>%s&gt;&gt;<span class='txt-after-ap'>%s</span>",
+    "msgs": ""
+   },
+   "quest_43": {
+    "msgid": "quest_43",
+    "msg": "Quest",
+    "msgs": ""
+   },
+   "quest_44": {
+    "msgid": "quest_44",
+    "msg": "%s is in progress. You must first retreat before travelling to another island.",
+    "msgs": ""
+   },
+   "quest_45": {
+    "msgid": "quest_45",
+    "msg": "Casino Liner",
+    "msgs": ""
+   },
+   "quest_47": {
+    "msgid": "quest_47",
+    "msg": "You withdrew from a quest in progress.<br><br>This is an uncleared quest. <br>AP will be returned: %s<br><br>%s&gt;&gt;<span class='txt-after-ap'>%s</span>",
+    "msgs": ""
+   },
+   "quest_48": {
+    "msgid": "quest_48",
+    "msg": "Not enough %s",
+    "msgs": ""
+   },
+   "quest_49": {
+    "msgid": "quest_49",
+    "msg": "Use Item",
+    "msgs": ""
+   },
+   "quest_50": {
+    "msgid": "quest_50",
+    "msg": "Use Item",
+    "msgs": ""
+   },
+   "quest_51": {
+    "msgid": "quest_51",
+    "msg": "%sh %sm %ss",
+    "msgs": ""
+   },
+   "quest_52": {
+    "msgid": "quest_52",
+    "msg": "%sm",
+    "msgs": ""
+   },
+   "quest_53": {
+    "msgid": "quest_53",
+    "msg": "Use Item",
+    "msgs": ""
+   },
+   "quest_54": {
+    "msgid": "quest_54",
+    "msg": "%s recovered, so<br>you couldn't use this item.",
+    "msgs": ""
+   },
+   "quest_55": {
+    "msgid": "quest_55",
+    "msg": "Not enough %s",
+    "msgs": ""
+   },
+   "quest_56": {
+    "msgid": "quest_56",
+    "msg": "Trade Treasure",
+    "msgs": ""
+   },
+   "quest_57": {
+    "msgid": "quest_57",
+    "msg": "Trade Treasure",
+    "msgs": ""
+   },
+   "quest_58": {
+    "msgid": "quest_58",
+    "msg": "Technical issues are occurring. Treasure couldn't be traded.",
+    "msgs": ""
+   },
+   "quest_59": {
+    "msgid": "quest_59",
+    "msg": "Trade Treasure",
+    "msgs": ""
+   },
+   "quest_60": {
+    "msgid": "quest_60",
+    "msg": "You traded away %s.",
+    "msgs": ""
+   },
+   "quest_61": {
+    "msgid": "quest_61",
+    "msg": "Clear chapter 2 to get Rackam!",
+    "msgs": ""
+   },
+   "quest_62": {
+    "msgid": "quest_62",
+    "msg": "The Veil Is Lifted",
+    "msgs": ""
+   },
+   "quest_63": {
+    "msgid": "quest_63",
+    "msg": "A Chance Encounter",
+    "msgs": ""
+   },
+   "quest_64": {
+    "msgid": "quest_64",
+    "msg": "Rose-Petal Glint",
+    "msgs": ""
+   },
+   "quest_65": {
+    "msgid": "quest_65",
+    "msg": "Quests added to your favorites will appear here.",
+    "msgs": ""
+   },
+   "quest_66": {
+    "msgid": "quest_66",
+    "msg": "This raid battle has ended.<br>Check your pending battles.",
+    "msgs": ""
+   },
+   "quest_67": {
+    "msgid": "quest_67",
+    "msg": "Quest ID:%s<br>Lvl:%s<br>Image:%s<br>Lvl:%s<br>AP:%s<br>Quests:%s<br>Quests Cleared:%s<br>Reward:%s",
+    "msgs": ""
+   },
+   "quest_68": {
+    "msgid": "quest_68",
+    "msg": "%s",
+    "msgs": ""
+   },
+   "quest_69": {
+    "msgid": "quest_69",
+    "msg": "You don't meet the<br>requirements to play<br>this quest.<br><br><div class='ng'>Requirements:",
+    "msgs": ""
+   },
+   "quest_71": {
+    "msgid": "quest_71",
+    "msg": "This quest does not have<br>a battle part. Turn off<br>Skip Cutscenes to start.",
+    "msgs": ""
+   },
+   "quest_72": {
+    "msgid": "quest_72",
+    "msg": "Chapter Unlocked!",
+    "msgs": ""
+   },
+   "quest_73": {
+    "msgid": "quest_73",
+    "msg": "Close",
+    "msgs": ""
+   },
+   "quest_74": {
+    "msgid": "quest_74",
+    "msg": "Main Quest",
+    "msgs": ""
+   },
+   "quest_75": {
+    "msgid": "quest_75",
+    "msg": "Free Quest",
+    "msgs": ""
+   },
+   "quest_76": {
+    "msgid": "quest_76",
+    "msg": "Character Quest",
+    "msgs": ""
+   },
+   "quest_77": {
+    "msgid": "quest_77",
+    "msg": "Marathon Quest",
+    "msgs": ""
+   },
+   "quest_79": {
+    "msgid": "quest_79",
+    "msg": "Favorite Quests",
+    "msgs": ""
+   },
+   "quest_80": {
+    "msgid": "quest_80",
+    "msg": "Remove %s from your favorites?",
+    "msgs": ""
+   },
+   "quest_81": {
+    "msgid": "quest_81",
+    "msg": "Raid Battle",
+    "msgs": ""
+   },
+   "quest_82": {
+    "msgid": "quest_82",
+    "msg": "You retreated from the raid battle.",
+    "msgs": ""
+   },
+   "quest_84": {
+    "msgid": "quest_84",
+    "msg": "About Strike Time",
+    "msgs": ""
+   },
+   "quest_85": {
+    "msgid": "quest_85",
+    "msg": "Quests",
+    "msgs": ""
+   },
+   "quest_86": {
+    "msgid": "quest_86",
+    "msg": "Unlock Character",
+    "msgs": ""
+   },
+   "quest_87": {
+    "msgid": "quest_87",
+    "msg": "About Crews",
+    "msgs": ""
+   },
+   "quest_89": {
+    "msgid": "quest_89",
+    "msg": "Special Quest",
+    "msgs": ""
+   },
+   "quest_90": {
+    "msgid": "quest_90",
+    "msg": "You are currently taking part in a raid battle. You can't play this quest.",
+    "msgs": ""
+   },
+   "quest_91": {
+    "msgid": "quest_91",
+    "msg": "Fate Episodes",
+    "msgs": ""
+   },
+   "quest_92": {
+    "msgid": "quest_92",
+    "msg": "Fate Episodes",
+    "msgs": ""
+   },
+   "quest_96": {
+    "msgid": "quest_96",
+    "msg": "World",
+    "msgs": ""
+   },
+   "quest_97": {
+    "msgid": "quest_97",
+    "msg": "Quest Clear",
+    "msgs": ""
+   },
+   "quest_98": {
+    "msgid": "quest_98",
+    "msg": "The items that you get will be totalled, and the quest will end.",
+    "msgs": ""
+   },
+   "quest_99": {
+    "msgid": "quest_99",
+    "msg": "Only players rank %s or higher can start this quest.",
+    "msgs": ""
+   },
+   "quest_100": {
+    "msgid": "quest_100",
+    "msg": "You have already played this quest as many times as you can.",
+    "msgs": ""
+   },
+   "quest_101": {
+    "msgid": "quest_101",
+    "msg": "You have already played this quest<br>as many times as you can. Try again<br>at 5 a.m. (JST).",
+    "msgs": ""
+   },
+   "quest_103": {
+    "msgid": "quest_103",
+    "msg": "Held: ",
+    "msgs": ""
+   },
+   "quest_112": {
+    "msgid": "quest_112",
+    "msg": "This raid battle has already ended. The Home screen will now appear.",
+    "msgs": ""
+   },
+   "quest_113": {
+    "msgid": "quest_113",
+    "msg": "This raid battle has run out of time.<br>The Home screen will now appear.",
+    "msgs": ""
+   },
+   "quest_114": {
+    "msgid": "quest_114",
+    "msg": "You don't have enough EP.<br>The Home screen will now appear.",
+    "msgs": ""
+   },
+   "quest_115": {
+    "msgid": "quest_115",
+    "msg": "This raid battle is already full.<br>The Home screen will now appear.",
+    "msgs": ""
+   },
+   "quest_116": {
+    "msgid": "quest_116",
+    "msg": "This event is only playable at the Tokyo Game Show.<br>You haven't checked in, so you can't play.",
+    "msgs": ""
+   },
+   "quest_117": {
+    "msgid": "quest_117",
+    "msg": "An unknown issue has occurred.<br>The Home screen will now appear.",
+    "msgs": ""
+   },
+   "quest_118": {
+    "msgid": "quest_118",
+    "msg": "Party",
+    "msgs": ""
+   },
+   "quest_119": {
+    "msgid": "quest_119",
+    "msg": "You can't play this battle. Your rank isn't high enough.",
+    "msgs": ""
+   },
+   "quest_120": {
+    "msgid": "quest_120",
+    "msg": "Pending Battles",
+    "msgs": ""
+   },
+   "quest_121": {
+    "msgid": "quest_121",
+    "msg": "Battle Log",
+    "msgs": ""
+   },
+   "quest_124": {
+    "msgid": "quest_124",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_125": {
+    "msgid": "quest_125",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_126": {
+    "msgid": "quest_126",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_127": {
+    "msgid": "quest_127",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_128": {
+    "msgid": "quest_128",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_129": {
+    "msgid": "quest_129",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_130": {
+    "msgid": "quest_130",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_131": {
+    "msgid": "quest_131",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_132": {
+    "msgid": "quest_132",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_133": {
+    "msgid": "quest_133",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_135": {
+    "msgid": "quest_135",
+    "msg": "Quest",
+    "msgs": ""
+   },
+   "quest_136": {
+    "msgid": "quest_136",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_137": {
+    "msgid": "quest_137",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_138": {
+    "msgid": "quest_138",
+    "msg": "EP",
+    "msgs": ""
+   },
+   "quest_140": {
+    "msgid": "quest_140",
+    "msg": "This quest can be played %s more time.",
+    "msgs": "This quest can be played %s more times."
+   },
+   "quest_141": {
+    "msgid": "quest_141",
+    "msg": "Elemental Damage",
+    "msgs": ""
+   },
+   "quest_143": {
+    "msgid": "quest_143",
+    "msg": "First satisfy the requirements to start this quest.",
+    "msgs": ""
+   },
+   "quest_144": {
+    "msgid": "quest_144",
+    "msg": " / ",
+    "msgs": ""
+   },
+   "quest_145": {
+    "msgid": "quest_145",
+    "msg": "Limited-Time Quests",
+    "msgs": ""
+   },
+   "quest_146": {
+    "msgid": "quest_146",
+    "msg": "Play",
+    "msgs": ""
+   },
+   "quest_147": {
+    "msgid": "quest_147",
+    "msg": "Claim Loot",
+    "msgs": ""
+   },
+   "quest_148": {
+    "msgid": "quest_148",
+    "msg": "Backup Requests",
+    "msgs": ""
+   },
+   "quest_149": {
+    "msgid": "quest_149",
+    "msg": "Backup Requests",
+    "msgs": ""
+   },
+   "quest_150": {
+    "msgid": "quest_150",
+    "msg": "Raid Battles",
+    "msgs": ""
+   },
+   "quest_151": {
+    "msgid": "quest_151",
+    "msg": "Current Settings",
+    "msgs": ""
+   },
+   "quest_152": {
+    "msgid": "quest_152",
+    "msg": "Support Summon Auto Settings",
+    "msgs": ""
+   },
+   "title_hell_skip_result": {
+    "msgid": "title_hell_skip_result",
+    "msg": "Unparalleled Foe",
+    "msgs": ""
+   },
+   "title_hell_confirm": {
+    "msgid": "title_hell_confirm",
+    "msg": "Unparalleled Foe",
+    "msgs": ""
+   },
+   "user_66": {
+    "msgid": "user_66",
+    "msg": " day ",
+    "msgs": ""
+   },
+   "user_67": {
+    "msgid": "user_67",
+    "msg": " hour ",
+    "msgs": ""
+   },
+   "user_68": {
+    "msgid": "user_68",
+    "msg": " min ",
+    "msgs": ""
+   },
+   "user_69": {
+    "msgid": "user_69",
+    "msg": " sec",
+    "msgs": ""
+   },
+   "quest_limitation_weapon_1": {
+    "msgid": "quest_limitation_weapon_1",
+    "msg": "The quest can't be started with any of the following equipped:",
+    "msgs": ""
+   },
+   "quest_limitation_weapon_2": {
+    "msgid": "quest_limitation_weapon_2",
+    "msg": " ",
+    "msgs": ""
+   },
+   "quest_limitation_summon_1": {
+    "msgid": "quest_limitation_summon_1",
+    "msg": "The following summons can't<br>be used on this quest.<br>Edit your party and try again.",
+    "msgs": ""
+   },
+   "quest_limitation_summon_2": {
+    "msgid": "quest_limitation_summon_2",
+    "msg": "Remove these summons from your party:",
+    "msgs": ""
+   },
+   "quest_limitation_job_1": {
+    "msgid": "quest_limitation_job_1",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_teamraid_supporter_1": {
+    "msgid": "quest_teamraid_supporter_1",
+    "msg": "Event Home",
+    "msgs": ""
+   },
+   "quest_teamraid_supporter_2": {
+    "msgid": "quest_teamraid_supporter_2",
+    "msg": "You can't fight %s when your bait chunk cap is set to %s.",
+    "msgs": ""
+   },
+   "quest_teamraid_supporter_3": {
+    "msgid": "quest_teamraid_supporter_3",
+    "msg": "You can't fight %s when your eerie candle cap is set to %s.",
+    "msgs": ""
+   },
+   "quest_teamraid_supporter_4": {
+    "msgid": "quest_teamraid_supporter_4",
+    "msg": "You can't fight %s when your snow clone cap is set to %s.",
+    "msgs": ""
+   },
+   "quest_ng_party_type": {
+    "msgid": "quest_ng_party_type",
+    "msg": "Your currently selected party<br>can't be used for this quest.<br><br>(You may need to select a party<br>from a different Party Set.)",
+    "msgs": ""
+   },
+   "quest_abstract_1": {
+    "msgid": "quest_abstract_1",
+    "msg": "Quest",
+    "msgs": ""
+   },
+   "quest_abstract_2": {
+    "msgid": "quest_abstract_2",
+    "msg": "Use %s AP to start this quest?<br>Support summons aren't available here.",
+    "msgs": ""
+   },
+   "quest_abstract_3": {
+    "msgid": "quest_abstract_3",
+    "msg": "There's no battle in this %s-AP quest.<br>No support summon is used.",
+    "msgs": ""
+   },
+   "revenge_bonus_select_1": {
+    "msgid": "revenge_bonus_select_1",
+    "msg": "Rebound Bonus",
+    "msgs": ""
+   },
+   "arcade_mode_1": {
+    "msgid": "arcade_mode_1",
+    "msg": "ARCADE MODE",
+    "msgs": ""
+   },
+   "survival_mode_1": {
+    "msgid": "survival_mode_1",
+    "msg": "SURVIVAL MODE",
+    "msgs": ""
+   },
+   "quest_assist_pop_1": {
+    "msgid": "quest_assist_pop_1",
+    "msg": "Battle Filter",
+    "msgs": ""
+   },
+   "quest_assist_pop_2": {
+    "msgid": "quest_assist_pop_2",
+    "msg": "You're about to unhide requests from the event %s.<br><br><div class=\"txt-color-red\">This can't be undone.</div>",
+    "msgs": ""
+   },
+   "quest_assist_id_1": {
+    "msgid": "quest_assist_id_1",
+    "msg": "Raid ID",
+    "msgs": ""
+   },
+   "quest_no_skill": {
+    "msgid": "quest_no_skill",
+    "msg": "Weapon skills and summon auras don't take effect in this quest.",
+    "msgs": ""
+   },
+   "quest_extra_1": {
+    "msgid": "quest_extra_1",
+    "msg": "Special Quest",
+    "msgs": ""
+   },
+   "quest_extra_2": {
+    "msgid": "quest_extra_2",
+    "msg": "Challenge Quest",
+    "msgs": ""
+   },
+   "quest_extra_3": {
+    "msgid": "quest_extra_3",
+    "msg": "Bonus Story",
+    "msgs": ""
+   },
+   "quest_use_ceiling_1": {
+    "msgid": "quest_use_ceiling_1",
+    "msg": "You don't have enough cerulean stones.",
+    "msgs": ""
+   },
+   "riddle_text_1": {
+    "msgid": "riddle_text_1",
+    "msg": "Give Up",
+    "msgs": ""
+   },
+   "air_space_1": {
+    "msgid": "air_space_1",
+    "msg": "Skydoms",
+    "msgs": ""
+   },
+   "quest_adventure_1": {
+    "msgid": "quest_adventure_1",
+    "msg": "Skip Side-Scrolling Scene",
+    "msgs": ""
+   },
+   "quest_adventure_2": {
+    "msgid": "quest_adventure_2",
+    "msg": "You are about to skip this side-scrolling scene.<br><span class='color-yellow'>You can still receive items you might pick up.</span>",
+    "msgs": ""
+   },
+   "quest_adventure_3": {
+    "msgid": "quest_adventure_3",
+    "msg": "Items Picked Up",
+    "msgs": ""
+   },
+   "quest_lobby_pop_1": {
+    "msgid": "quest_lobby_pop_1",
+    "msg": "Quest",
+    "msgs": ""
+   },
+   "quest_without_summon_1": {
+    "msgid": "quest_without_summon_1",
+    "msg": "Use %s AP to start this quest? No summons can be used here.",
+    "msgs": ""
+   },
+   "quest_airspace_guide_1": {
+    "msgid": "quest_airspace_guide_1",
+    "msg": "Travel Skydoms",
+    "msgs": ""
+   },
+   "quest_airspace_guide_2": {
+    "msgid": "quest_airspace_guide_2",
+    "msg": "Skydom Opened",
+    "msgs": ""
+   },
+   "airspace_name_1": {
+    "msgid": "airspace_name_1",
+    "msg": "Nalhegrande Skydom",
+    "msgs": ""
+   },
+   "airspace_name_2": {
+    "msgid": "airspace_name_2",
+    "msg": "Great Oarlyegrande Skydom",
+    "msgs": ""
+   },
+   "airspace_name_3": {
+    "msgid": "airspace_name_3",
+    "msg": "Estalucia",
+    "msgs": ""
+   },
+   "airspace_name_4": {
+    "msgid": "airspace_name_4",
+    "msg": "Ecksegrande Skydom",
+    "msgs": ""
+   },
+   "quest_supporter_1": {
+    "msgid": "quest_supporter_1",
+    "msg": "",
+    "msgs": ""
+   },
+   "quest_supporter_2": {
+    "msgid": "quest_supporter_2",
+    "msg": "fire",
+    "msgs": ""
+   },
+   "quest_supporter_3": {
+    "msgid": "quest_supporter_3",
+    "msg": "water",
+    "msgs": ""
+   },
+   "quest_supporter_4": {
+    "msgid": "quest_supporter_4",
+    "msg": "earth",
+    "msgs": ""
+   },
+   "quest_supporter_5": {
+    "msgid": "quest_supporter_5",
+    "msg": "wind",
+    "msgs": ""
+   },
+   "quest_supporter_6": {
+    "msgid": "quest_supporter_6",
+    "msg": "light",
+    "msgs": ""
+   },
+   "quest_supporter_7": {
+    "msgid": "quest_supporter_7",
+    "msg": "dark",
+    "msgs": ""
+   },
+   "quest_start_numbers_name_1": {
+    "msgid": "quest_start_numbers_name_1",
+    "msg": "Equip %s as your main weapon to start this quest.",
+    "msgs": ""
+   },
+   "quest_numbers_fate_1": {
+    "msgid": "quest_numbers_fate_1",
+    "msg": "Weapon skills, summon auras, and crew skills don't take effect in this quest.",
+    "msgs": ""
+   },
+   "pop_numbers_continue_ok": {
+    "msgid": "pop_numbers_continue_ok",
+    "msg": "Play Next",
+    "msgs": ""
+   },
+   "quest_difficulty_9": {
+    "msgid": "quest_difficulty_9",
+    "msg": "Extreme+",
+    "msgs": ""
+   },
+   "bookmark_quest_1": {
+    "msgid": "bookmark_quest_1",
+    "msg": "Favorite this quest?",
+    "msgs": ""
+   },
+   "bookmark_quest_2": {
+    "msgid": "bookmark_quest_2",
+    "msg": "You can't favorite any more quests.",
+    "msgs": ""
+   },
+   "assist_bonus_1": {
+    "msgid": "assist_bonus_1",
+    "msg": "Assist Bonus",
+    "msgs": ""
+   },
+   "arcarum_quest_3": {
+    "msgid": "arcarum_quest_3",
+    "msg": "Arcarum: The World Beyond",
+    "msgs": ""
+   },
+   "arcarum_quest_7": {
+    "msgid": "arcarum_quest_7",
+    "msg": "%s characters can't be used",
+    "msgs": ""
+   },
+   "arcarum_quest_8": {
+    "msgid": "arcarum_quest_8",
+    "msg": "The following elemental characters can't be<br>in your party: %s",
+    "msgs": ""
+   },
+   "arcarum_quest_9": {
+    "msgid": "arcarum_quest_9",
+    "msg": " and ",
+    "msgs": ""
+   },
+   "arcarum_quest_10": {
+    "msgid": "arcarum_quest_10",
+    "msg": " / ",
+    "msgs": ""
+   },
+   "arcarum_quest_11": {
+    "msgid": "arcarum_quest_11",
+    "msg": "%s",
+    "msgs": ""
+   },
+   "arcarum_quest_12": {
+    "msgid": "arcarum_quest_12",
+    "msg": "",
+    "msgs": ""
+   },
+   "arcarum_quest_13": {
+    "msgid": "arcarum_quest_13",
+    "msg": "The following character types can't be<br>in your party: %s",
+    "msgs": ""
+   },
+   "arcarum_quest_14": {
+    "msgid": "arcarum_quest_14",
+    "msg": " / ",
+    "msgs": ""
+   },
+   "pop_can_not_multi_battle_1": {
+    "msgid": "pop_can_not_multi_battle_1",
+    "msg": "Clear Chapter %s1<br>and %s2 will join your party.<br>Play this quest?",
+    "msgs": ""
+   },
+   "quest_supporter_confirm_1": {
+    "msgid": "quest_supporter_confirm_1",
+    "msg": "Verification Complete",
+    "msgs": ""
+   },
+   "quest_supporter_confirm_2": {
+    "msgid": "quest_supporter_confirm_2",
+    "msg": "Thank you for your cooperation.",
+    "msgs": ""
+   },
+   "extra_deck_not_open": {
+    "msgid": "extra_deck_not_open",
+    "msg": "Party Set Extra must be unlocked in order to start this quest.<br><br>Clear all Extreme difficulty quests in Arcarum: The World Beyond to unlock it and proceed.",
+    "msgs": ""
+   },
+   "caution_pop_1": {
+    "msgid": "caution_pop_1",
+    "msg": "This %s2 quest can't be played as there aren't enough remaining attempts for the %s1 quest.<br><br>The limit resets each day at 5 a.m. (JST).",
+    "msgs": ""
+   },
+   "caution_pop_2": {
+    "msgid": "caution_pop_2",
+    "msg": "The %s quest can't be started because a quest of another difficulty has already been started.<br><br>The limit will reset daily at 5 a.m. (JST) ",
+    "msgs": ""
+   },
+   "set_assist_event_1": {
+    "msgid": "set_assist_event_1",
+    "msg": "Display %s raid battles?<br><br><div class=\"txt-color-yellow\">(Filter can be changed again momentarily.)</div>",
+    "msgs": ""
+   },
+   "set_assist_event_2": {
+    "msgid": "set_assist_event_2",
+    "msg": "Hide %s raid battles?<br><br><div class=\"txt-color-yellow\">(Filter can be changed again momentarily.)</div>",
+    "msgs": ""
+   },
+   "pop_finished_specialbattle_1": {
+    "msgid": "pop_finished_specialbattle_1",
+    "msg": "Final Rally",
+    "msgs": ""
+   },
+   "pop_finished_specialbattle_2": {
+    "msgid": "pop_finished_specialbattle_2",
+    "msg": "This Final Rally has ended.<br>The event home screen will now appear.",
+    "msgs": ""
+   },
+   "pop_finished_valiantbattle_1": {
+    "msgid": "pop_finished_valiantbattle_1",
+    "msg": "Valiant Battle",
+    "msgs": ""
+   },
+   "pop_finished_valiantbattle_2": {
+    "msgid": "pop_finished_valiantbattle_2",
+    "msg": "This Valiant Battle has ended.<br>The event home screen will now appear.",
+    "msgs": ""
+   },
+   "pop_confirm_auth_title": {
+    "msgid": "pop_confirm_auth_title",
+    "msg": "Please Verify",
+    "msgs": ""
+   },
+   "pop_episode_added_title": {
+    "msgid": "pop_episode_added_title",
+    "msg": "Fate Episode Added",
+    "msgs": ""
+   },
+   "pop_title_rank_250": {
+    "msgid": "pop_title_rank_250",
+    "msg": "Mythic Feats",
+    "msgs": ""
+   },
+   "rank_250_hint_1": {
+    "msgid": "rank_250_hint_1",
+    "msg": "Look upon the mirror and see a confrere. In the world inverted would you step fifteen tens. There divinity consumes the battlefield.",
+    "msgs": ""
+   },
+   "rank_250_hint_2": {
+    "msgid": "rank_250_hint_2",
+    "msg": "A heart beats not alone. Would you show man and beast shackled by bond. A blue sky would hear the bursting throb.",
+    "msgs": ""
+   },
+   "rank_250_hint_3": {
+    "msgid": "rank_250_hint_3",
+    "msg": "Bitterwood roots seen not since the beginning of creation. Would faith take the one on a descent into the ascent of radix.",
+    "msgs": ""
+   },
+   "rank_250_vyrn_1": {
+    "msgid": "rank_250_vyrn_1",
+    "msg": "150 steps, huh?<br>We've already walked more!",
+    "msgs": ""
+   },
+   "rank_250_vyrn_2": {
+    "msgid": "rank_250_vyrn_2",
+    "msg": "Beast bonded with man...<br>Guess it's not an ordinary<br>animal!",
+    "msgs": ""
+   },
+   "rank_250_vyrn_3": {
+    "msgid": "rank_250_vyrn_3",
+    "msg": "\"Roots...\"<br>Think that's a way of saying<br> to check back home?",
+    "msgs": ""
+   },
+   "rank_250_lyria_1": {
+    "msgid": "rank_250_lyria_1",
+    "msg": "Confrere... That means friend.<br>So we should do something with<br>someone?",
+    "msgs": ""
+   },
+   "rank_250_lyria_2": {
+    "msgid": "rank_250_lyria_2",
+    "msg": "A bond is where fate pulls<br>people together.<br>Like how I met Katalina!",
+    "msgs": ""
+   },
+   "rank_250_lyria_3": {
+    "msgid": "rank_250_lyria_3",
+    "msg": "Radix means source!<br>Let's look around the island<br>where [:nickname] grew up.",
+    "msgs": ""
+   },
+   "pop_drop_item_detail_1": {
+    "msgid": "pop_drop_item_detail_1",
+    "msg": "Drop Items",
+    "msgs": ""
+   },
+   "ng_job_domain_1": {
+    "msgid": "ng_job_domain_1",
+    "msg": "Trophy Requirement",
+    "msgs": ""
+   },
+   "ng_job_domain_2": {
+    "msgid": "ng_job_domain_2",
+    "msg": "Clear the quest with one of the following classes to get the trophy %s.",
+    "msgs": ""
+   },
+   "ng_job_domain_3": {
+    "msgid": "ng_job_domain_3",
+    "msg": "\u2022 %s",
+    "msgs": ""
+   },
+   "campaign_title_1": {
+    "msgid": "campaign_title_1",
+    "msg": "Campaign",
+    "msgs": ""
+   },
+   "campaign_pop_text_ok": {
+    "msgid": "campaign_pop_text_ok",
+    "msg": "Announcement",
+    "msgs": ""
+   },
+   "campaign_pop_text_ok_steam": {
+    "msgid": "campaign_pop_text_ok_steam",
+    "msg": "News",
+    "msgs": ""
+   },
+   "multi_owner_pop_1": {
+    "msgid": "multi_owner_pop_1",
+    "msg": "???",
+    "msgs": ""
+   },
+   "multi_owner_1": {
+    "msgid": "multi_owner_1",
+    "msg": "Select Difficulty",
+    "msgs": ""
+   },
+   "multi_owner_calamitous": {
+    "msgid": "multi_owner_calamitous",
+    "msg": "Select Raid Battle",
+    "msgs": ""
+   },
+   "sub_apbp_pop_recover_action_point": {
+    "msgid": "sub_apbp_pop_recover_action_point",
+    "msg": "AP",
+    "msgs": ""
+   },
+   "sub_apbp_pop_recover_battle_point": {
+    "msgid": "sub_apbp_pop_recover_battle_point",
+    "msg": "EP",
+    "msgs": ""
+   },
+   "sub_apbp_pop_disabled_recover": {
+    "msgid": "sub_apbp_pop_disabled_recover",
+    "msg": "Current %s1: %s2<br>Cannot recover additional %s3 when<br>the limit has already been exceeded.",
+    "msgs": ""
+   },
+   "sub_apbp_use_item": {
+    "msgid": "sub_apbp_use_item",
+    "msg": "Use Item",
+    "msgs": ""
+   },
+   "sub_apbp_action_point": {
+    "msgid": "sub_apbp_action_point",
+    "msg": "AP",
+    "msgs": ""
+   },
+   "sub_apbp_battle_point": {
+    "msgid": "sub_apbp_battle_point",
+    "msg": "EP",
+    "msgs": ""
+   },
+   "replicard_recover_1": {
+    "msgid": "replicard_recover_1",
+    "msg": "AAP",
+    "msgs": ""
+   },
+   "replicard_recover_2": {
+    "msgid": "replicard_recover_2",
+    "msg": "AAP",
+    "msgs": ""
+   },
+   "replicard_recover_3": {
+    "msgid": "replicard_recover_3",
+    "msg": "Current AAP: %s<br>Cannot recover additional AAP when<br>the limit has already been exceeded.",
+    "msgs": ""
+   },
+   "replicard_recover_4": {
+    "msgid": "replicard_recover_4",
+    "msg": "Use Item",
+    "msgs": ""
+   },
+   "replicard_tutorial_14": {
+    "msgid": "replicard_tutorial_14",
+    "msg": "All battles in Replicard Sandbox use Party Set Extra.",
+    "msgs": ""
+   },
+   "replicard_tutorial_15": {
+    "msgid": "replicard_tutorial_15",
+    "msg": "Parties in Party Set Extra can be edited from the usual Party menu.",
+    "msgs": ""
+   },
+   "replicard_book_effect_1": {
+    "msgid": "replicard_book_effect_1",
+    "msg": "Active Effects",
+    "msgs": ""
+   },
+   "replicard_book_change_1": {
+    "msgid": "replicard_book_change_1",
+    "msg": "Special Guidebooks",
+    "msgs": ""
+   },
+   "replicard_book_change_2": {
+    "msgid": "replicard_book_change_2",
+    "msg": "Change current guidebook set?",
+    "msgs": ""
+   },
+   "replicard_ep_select": {
+    "msgid": "replicard_ep_select",
+    "msg": "Select Scenario",
+    "msgs": ""
+   },
+   "season_message_title_1": {
+    "msgid": "season_message_title_1",
+    "msg": "For You",
+    "msgs": ""
+   },
+   "season_message_title_2": {
+    "msgid": "season_message_title_2",
+    "msg": "For You",
+    "msgs": ""
+   },
+   "morphe_and_phoebe_1": {
+    "msgid": "morphe_and_phoebe_1",
+    "msg": "Phoebe",
+    "msgs": ""
+   },
+   "morphe_and_phoebe_2": {
+    "msgid": "morphe_and_phoebe_2",
+    "msg": "Morphe",
+    "msgs": ""
+   },
+   "ascendant_prayer_1": {
+    "msgid": "ascendant_prayer_1",
+    "msg": "Ascendant Prayer",
+    "msgs": ""
+   },
+   "btn_reset_and_start": {
+    "msgid": "btn_reset_and_start",
+    "msg": "Reset and Start",
+    "msgs": ""
+   },
+   "btn_continue": {
+    "msgid": "btn_continue",
+    "msg": " Continue",
+    "msgs": ""
+   },
+   "pop_title_continue_confirm": {
+    "msgid": "pop_title_continue_confirm",
+    "msg": "Continue Feature",
+    "msgs": ""
+   },
+   "tower_deck_title": {
+    "msgid": "tower_deck_title",
+    "msg": "Tower of Babyl Party Setup",
+    "msgs": ""
+   },
+   "quest_skip_1": {
+    "msgid": "quest_skip_1",
+    "msg": "Start Recap",
+    "msgs": ""
+   },
+   "quest_skip_2": {
+    "msgid": "quest_skip_2",
+    "msg": "All battles and scenes from ch. %s1 to ch. %s2%addText will be skipped. These quests can be replayed individually after clearing the recap.",
+    "msgs": ""
+   },
+   "quest_skip_3": {
+    "msgid": "quest_skip_3",
+    "msg": "Start Recap",
+    "msgs": ""
+   },
+   "quest_skip_4": {
+    "msgid": "quest_skip_4",
+    "msg": "Clear",
+    "msgs": ""
+   },
+   "quest_skip_5": {
+    "msgid": "quest_skip_5",
+    "msg": "+???",
+    "msgs": ""
+   },
+   "quest_skip_result_1": {
+    "msgid": "quest_skip_result_1",
+    "msg": "Quests Cleared",
+    "msgs": ""
+   },
+   "quest_skip_result_2": {
+    "msgid": "quest_skip_result_2",
+    "msg": "Loot was obtained from clearing<br>the main quest up to ch. %s%addText.",
+    "msgs": ""
+   },
+   "quest_skip_result_3": {
+    "msgid": "quest_skip_result_3",
+    "msg": "The following characters have joined your party.",
+    "msgs": ""
+   },
+   "quest_skip_result_4": {
+    "msgid": "quest_skip_result_4",
+    "msg": "The following islands can be traveled to.",
+    "msgs": ""
+   },
+   "pop_arousal_release_title": {
+    "msgid": "pop_arousal_release_title",
+    "msg": "Awakening Lvl Cap",
+    "msgs": ""
+   },
+   "pop_drop_up_expired": {
+    "msgid": "pop_drop_up_expired",
+    "msg": "The Extra Drops event has ended.",
+    "msgs": ""
+   },
+   "pop_episode_caution": {
+    "msgid": "pop_episode_caution",
+    "msg": "Caution",
+    "msgs": ""
+   },
+   "scene_select_character_name": {
+    "msgid": "scene_select_character_name",
+    "msg": "Dialogue Option",
+    "msgs": ""
+   },
+   "pop_no_synopsis_title": {
+    "msgid": "pop_no_synopsis_title",
+    "msg": "Skip this episode?",
+    "msgs": ""
+   },
+   "pop_no_synopsis_title_2": {
+    "msgid": "pop_no_synopsis_title_2",
+    "msg": "Skip Confirmation",
+    "msgs": ""
+   },
+   "angel_halo_pro_1": {
+    "msgid": "angel_halo_pro_1",
+    "msg": "Angel Halo Pro",
+    "msgs": ""
+   },
+   "lead_link_job": {
+    "msgid": "lead_link_job",
+    "msg": "Classes",
+    "msgs": ""
+   },
+   "lead_link_accumulate_battle": {
+    "msgid": "lead_link_accumulate_battle",
+    "msg": "Midsummer Festival",
+    "msgs": ""
+   },
+   "lead_link_questmulti": {
+    "msgid": "lead_link_questmulti",
+    "msg": "Raid Battles",
+    "msgs": ""
+   },
+   "lead_link_item": {
+    "msgid": "lead_link_item",
+    "msg": "Item List",
+    "msgs": ""
+   },
+   "lead_link_lobby": {
+    "msgid": "lead_link_lobby",
+    "msg": "Room",
+    "msgs": ""
+   },
+   "lead_link_teamraidteaser": {
+    "msgid": "lead_link_teamraidteaser",
+    "msg": "Party Examples",
+    "msgs": ""
+   },
+   "lead_link_learning_ability": {
+    "msgid": "lead_link_learning_ability",
+    "msg": "Tracer Skills",
+    "msgs": ""
+   },
+   "caution_1": {
+    "msgid": "caution_1",
+    "msg": "Warning!",
+    "msgs": ""
+   },
+   "pop_error_rank325_quest_start": {
+    "msgid": "pop_error_rank325_quest_start",
+    "msg": "You must have 4 or more types of weapons to start this quest.",
+    "msgs": ""
+   },
+   "pop_error_rank350_quest_start": {
+    "msgid": "pop_error_rank350_quest_start",
+    "msg": "You must have unlocked at least 4 classes, excluding Fighter, Knight, Priest, and Wizard, to start this quest.",
+    "msgs": ""
+   },
+   "pop_gacha_ticket_exchange_ok": {
+    "msgid": "pop_gacha_ticket_exchange_ok",
+    "msg": "Trade",
+    "msgs": ""
+   },
+   "pop_gacha_ticketbundle_exchange_ok": {
+    "msgid": "pop_gacha_ticketbundle_exchange_ok",
+    "msg": "Ticket Draw",
+    "msgs": ""
+   },
+   "page_title_common": {
+    "msgid": "page_title_common",
+    "msg": "Free Quest List",
+    "msgs": ""
+   },
+   "open_fate_title": {
+    "msgid": "open_fate_title",
+    "msg": "Episode Unlocked",
+    "msgs": ""
+   },
+   "to_memorial_item": {
+    "msgid": "to_memorial_item",
+    "msg": "Yupei/Longxin",
+    "msgs": ""
+   },
+   "expired_event": {
+    "msgid": "expired_event",
+    "msg": "Event Unavailable",
+    "msgs": ""
+   },
+   "expired_event_text": {
+    "msgid": "expired_event_text",
+    "msg": "Please wait until the next run of Rise of the Beasts.",
+    "msgs": ""
+   },
+   "title_pro_quest_list": {
+    "msgid": "title_pro_quest_list",
+    "msg": "Pro Quest List",
+    "msgs": ""
+   },
+   "title_pro_quest_disable": {
+    "msgid": "title_pro_quest_disable",
+    "msg": "Starting Quests",
+    "msgs": ""
+   },
+   "pop_pro_quest_bulk_text": {
+    "msgid": "pop_pro_quest_bulk_text",
+    "msg": "Quick Pro",
+    "msgs": ""
+   },
+   "pop_pro_quest_bulk_execute": {
+    "msgid": "pop_pro_quest_bulk_execute",
+    "msg": "Run Quick Pro",
+    "msgs": ""
+   },
+   "pop_pro_quest_bulk_ok": {
+    "msgid": "pop_pro_quest_bulk_ok",
+    "msg": "Fight All",
+    "msgs": ""
+   },
+   "pop_pro_quest_bulk_lack_treasure": {
+    "msgid": "pop_pro_quest_bulk_lack_treasure",
+    "msg": "You don't have enough treasure to start this quest.",
+    "msgs": ""
+   },
+   "txt_bulk_pro_ok": {
+    "msgid": "txt_bulk_pro_ok",
+    "msg": "Restore AP and Play",
+    "msgs": ""
+   },
+   "body_pro_quest_disable": {
+    "msgid": "body_pro_quest_disable",
+    "msg": "Pro skips can't be started as a quest has been cleared today.",
+    "msgs": ""
+   },
+   "pop_complete_bookmark_title": {
+    "msgid": "pop_complete_bookmark_title",
+    "msg": "Bookmark Saved",
+    "msgs": ""
+   },
+   "pop_complete_bookmark_btn_back": {
+    "msgid": "pop_complete_bookmark_btn_back",
+    "msg": "Back to Menu",
+    "msgs": ""
+   },
+   "pop_max_count_bookmark_title": {
+    "msgid": "pop_max_count_bookmark_title",
+    "msg": "Warning",
+    "msgs": ""
+   },
+   "pop_max_count_bookmark_body": {
+    "msgid": "pop_max_count_bookmark_body",
+    "msg": "You have reached the limit for the number of bookmarks.",
+    "msgs": ""
+   },
+   "pop_quest_info": {
+    "msgid": "pop_quest_info",
+    "msg": "Quest Details",
+    "msgs": ""
+   },
+   "pop_origin_class_open_title": {
+    "msgid": "pop_origin_class_open_title",
+    "msg": "A Return to the Beginning",
+    "msgs": ""
+   },
+   "main_act_2": {
+    "msgid": "main_act_2",
+    "msg": "New Arc",
+    "msgs": ""
+   },
+   "main_act_2_chapter_4": {
+    "msgid": "main_act_2_chapter_4",
+    "msg": "The Great Will",
+    "msgs": ""
+   },
+   "main_act_2_chapter_8": {
+    "msgid": "main_act_2_chapter_8",
+    "msg": "Friends",
+    "msgs": ""
+   },
+   "pop_text_only_pc": {
+    "msgid": "pop_text_only_pc",
+    "msg": "This quest can't be started because no characters besides the main character have been added to your party.",
+    "msgs": ""
+   },
+   "pop_ok_only_pc": {
+    "msgid": "pop_ok_only_pc",
+    "msg": "Party",
+    "msgs": ""
+   },
+   "quest_46": {
+    "msgid": "quest_46",
+    "msg": "Retreat",
+    "msgs": ""
+   },
+   "quest_105": {
+    "msgid": "quest_105",
+    "msg": "Resume Quests",
+    "msgs": ""
+   },
+   "quest_106": {
+    "msgid": "quest_106",
+    "msg": "Leave",
+    "msgs": ""
+   },
+   "quest_107": {
+    "msgid": "quest_107",
+    "msg": "Retreat",
+    "msgs": ""
+   },
+   "quest_108": {
+    "msgid": "quest_108",
+    "msg": "Leave",
+    "msgs": ""
+   },
+   "quest_109": {
+    "msgid": "quest_109",
+    "msg": "You retreated from the quest.",
+    "msgs": ""
+   },
+   "quest_110": {
+    "msgid": "quest_110",
+    "msg": "Leave",
+    "msgs": ""
+   },
+   "quest_111": {
+    "msgid": "quest_111",
+    "msg": "You left the quest.",
+    "msgs": ""
+   },
+   "quest_retire_pop": {
+    "msgid": "quest_retire_pop",
+    "msg": "%s1<br><br>%s2",
+    "msgs": ""
+   },
+   "arcarum_quest_4": {
+    "msgid": "arcarum_quest_4",
+    "msg": "Any progress from the last checkpoint<br>won't be saved.<br><br><span class='txt-lose-attention'>Are you sure you want to end this expedition?</span>",
+    "msgs": ""
+   },
+   "arcarum_quest_5": {
+    "msgid": "arcarum_quest_5",
+    "msg": "Expedition",
+    "msgs": ""
+   },
+   "arcarum_quest_6": {
+    "msgid": "arcarum_quest_6",
+    "msg": "You retreated from the quest.<br>The expedition has ended.",
+    "msgs": ""
+   },
+   "arcarum_tutorial_quest_1": {
+    "msgid": "arcarum_tutorial_quest_1",
+    "msg": "Tutorial",
+    "msgs": ""
+   },
+   "arcarum_tutorial_quest_2": {
+    "msgid": "arcarum_tutorial_quest_2",
+    "msg": "You can't retreat.<br>The tutorial is still in progress.",
+    "msgs": ""
+   },
+   "txt_retire_cleared_return_ap": {
+    "msgid": "txt_retire_cleared_return_ap",
+    "msg": "<br><br>%s AP has been returned.<br><br>%s&gt;&gt;<span class='txt-after-ap'>%s</span>",
+    "msgs": ""
+   },
+   "pop_step_campaign_name_beginner300": {
+    "msgid": "pop_step_campaign_name_beginner300",
+    "msg": "New Skyfarer Step Up Special",
+    "msgs": ""
+   },
+   "pop_step_campaign_gacha_name_beginner300": {
+    "msgid": "pop_step_campaign_gacha_name_beginner300",
+    "msg": "New Skyfarer Step Up Special",
+    "msgs": ""
+   },
+   "pop_step_campaign_ok_beginner300": {
+    "msgid": "pop_step_campaign_ok_beginner300",
+    "msg": "Step Up Special",
+    "msgs": ""
+   },
+   "pop_step_campaign_name_classic300": {
+    "msgid": "pop_step_campaign_name_classic300",
+    "msg": "Step Up Classic Special",
+    "msgs": ""
+   },
+   "pop_step_campaign_gacha_name_classic300": {
+    "msgid": "pop_step_campaign_gacha_name_classic300",
+    "msg": "Classic Special 10-part draw",
+    "msgs": ""
+   },
+   "pop_step_campaign_ok_classic300": {
+    "msgid": "pop_step_campaign_ok_classic300",
+    "msg": "Exclusive Offer",
+    "msgs": ""
+   },
+   "pop_step_campaign_name_anniversary300": {
+    "msgid": "pop_step_campaign_name_anniversary300",
+    "msg": "Birthday Step Up Special",
+    "msgs": ""
+   },
+   "pop_step_campaign_gacha_name_anniversary300": {
+    "msgid": "pop_step_campaign_gacha_name_anniversary300",
+    "msg": "Birthday Step Up Special",
+    "msgs": ""
+   },
+   "pop_step_campaign_ok_anniversary300": {
+    "msgid": "pop_step_campaign_ok_anniversary300",
+    "msg": "Exclusive Offer",
+    "msgs": ""
+   }
+  },
+  "aap": 0,
+  "max_aap": 100,
+  "anenounce": null,
+  "force_process_ids": []
+ },
+ "data": "%3Cdiv%20id%3D%22asset-css%22%20data-css%3D%22%2Farcarum3%2Fdungeon.css%22%3E%3C%2Fdiv%3E%3Cdiv%20id%3D%22root%22%3E%3C%2Fdiv%3E%3Cdiv%20id%3D%22pop%22%3E%3C%2Fdiv%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22pop-stamina%22%3E%0A%09%3Cdiv%20class%3D%22txt-pop-lead%22%3E%0A%09%3C%25%20if%20%28%2BrecoveryType%20%3D%3D%3D%202%29%20%7B%20%25%3E%0A%09%09%0A%09%09%3Cdiv%20class%3D%22prt-chapter-info%22%3E%0A%09%09%09%3Cimg%20class%3D%22img-enemy%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fassets%2Fenemy%2Fm%2F%3C%25%3D%20cjs_id%20%25%3E.png%22%20alt%3D%22%3C%25%3D%20cjs_id%20%25%3E%22%20%2F%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-chapter-info%22%3E%0A%09%09%09%09You%20have%20%3C%25%3D%20quest_ap%20-%20sp%20%25%3E%20too%20few%20%3C%25%3D%20point_name%20%25%3E%20to%20start%3Cbr%3E%3C%25%3D%20chapter_name%20%25%3E.%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%3C%2Fdiv%3E%0A%09%0A%09%3C%25%20%7Delse%7B%20%25%3E%0A%09%09You%20have%20%3C%25%3D%20quest_ap%20-%20sp%20%25%3E%20too%20few%20%3C%25%3D%20point_name%20%25%3E%3Cbr%3Eto%20start%20%3C%25%3D%20chapter_name%20%25%3E.%3Cbr%3E%0A%09%3C%25%20%7D%20%25%3E%0A%09Use%20this%20item%20to%20restore%20%3C%25%3D%20point_name%20%25%3E%3F%0A%09%3C%25%20if%28item_shortage%20%26%26%20item_shortage_num%20%3E%3D%201%29%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22txt-shortage%22%3E%0A%09%09%09You%20won%27t%20have%20enough%20%3C%25%3D%20point_name%20%25%3E%20even%3Cbr%3Eif%20you%20use%20all%20%3C%25%3D%20item_shortage_name%20%25%3E%20you%20have%2C%3Cbr%3Eso%20you%20can%27t%20play%20this%20quest.%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%3C%2Fdiv%3E%0A%0A%3Cdiv%20class%3D%22prt-item-box%22%3E%0A%09%3C%25%20_.each%28recover_items%2C%20function%28n%2C%20index%29%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22prt-item-disp%22%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-item-name%22%3E%3C%25%3D%20n.name%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%3Cdiv%20class%3D%22prt-item-img%22%3E%0A%09%09%09%09%3Cimg%20class%3D%22img-recover-item%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fassets%2Fitem%2Fnormal%2Fs%2F%3C%25%3D%20n.image%20%25%3E.jpg%22%20alt%3D%22%3C%25%3D%20n.image%20%25%3E%22%20%2F%3E%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-recover-num%22%3E%3C%25%3D%20point_name%20%25%3E%E3%80%80%3C%25%3D%20sp%20%25%3E%26gt%3B%26gt%3B%3Cspan%20class%3D%22txt-after-point%20index-%3C%25%3D%20index%20%25%3E%22%3E%3C%25%3D%20recoveryLimitValue%20%3C%20n.after_point%20%26%26%20%2BrecoveryType%20%21%3D%3D%201%20%3F%20recoveryLimitValue%20%3A%20n.after_point%20%25%3E%3C%2Fspan%3E%3C%2Fdiv%3E%0A%0A%09%09%09%3C%25%20if%280%20%3C%20n.number%29%7B%20%25%3E%0A%09%09%09%09%3Cdiv%20class%3D%22btn-select-num%22%3E%0A%09%09%09%09%09%3Cselect%20class%3D%22use-item-num%22%20data-index%3D%22%3C%25%3D%20index%20%25%3E%22%20data-current-point%3D%22%3C%25%3D%20sp%20%25%3E%22%20data-recovery-point%3D%22%3C%25%3D%20n.recoveryPoint%20%25%3E%22%20data-current-num%3D%22%3C%25%3D%20n.number%20%25%3E%22%3E%0A%09%09%09%09%09%09%3C%25%20for%28var%20i%20%3D%201%3B%20i%20%3C%3D%20n.canUseNum%3B%20i%2B%2B%29%7B%20%25%3E%0A%09%09%09%09%09%09%09%3Coption%20value%3D%22%3C%25%3D%20i%20%25%3E%22%3C%25%20if%28n.use_num%20%3D%3D%20i%29%7B%20%25%3E%20selected%3C%25%20%7D%20%25%3E%3E%3C%25%3D%20i%20%25%3E%3C%2Foption%3E%0A%09%09%09%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%09%09%09%3C%2Fselect%3E%20%0A%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%3C%25%20%7Delse%7B%20%25%3E%0A%09%09%09%09%3Cdiv%20class%3D%22txt-no-items%22%3EYou%20don%27t%20have%20this%20item.%3C%2Fdiv%3E%0A%09%09%09%3C%25%20%7D%20%25%3E%0A%0A%09%09%09%3Cdiv%20class%3D%22prt-use-button%22%3E%0A%09%09%09%09%3Cdiv%20class%3D%22btn-use-full%20index-%3C%25%3D%20index%20%25%3E%3C%25%20if%28n.number%20%3C%201%29%7B%20%25%3E%20disable%3C%25%20%7D%20%25%3E%22%20data-item-id%3D%22%3C%25%3D%20n.item_id%20%25%3E%22%20data-item-num%3D%22%3C%25%3D%20n.number%20%25%3E%22%20data-item-name%3D%22%3C%25%3D%20n.name%20%25%3E%22%20data-recovery-percent%3D%22%3C%25%3D%20n.recovery_percent%20%25%3E%22%20data-use-num%3D%22%3C%25%3D%20n.use_num%20%25%3E%22%20data-after-sp%3D%22%3C%25%3D%20n.after_point%20%25%3E%22%20data-chapter-name%3D%22%3C%25%3D%20chapter_name%20%25%3E%22%20data-recovery-point%3D%22%3C%25%3D%20n.recoveryPoint%20%25%3E%22%3EUse%3C%2Fdiv%3E%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-item-number%22%3E%3C%25%3D%20n.number%20%25%3E%20%3C%25%20if%28n.recovery_percent%20%3D%3D%20100%20%7C%7C%20%21item_shortage%29%7B%20%25%3E%26gt%3B%26gt%3B%3Cspan%20class%3D%22txt-after-num%20index-%3C%25%3D%20index%20%25%3E%22%3E%3C%25%3D%20n.number%20-%20n.use_num%20%25%3E%3C%2Fspan%3E%20%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%29%3B%20%25%3E%0A%3C%2Fdiv%3E%0A%0A%3Cdiv%20id%3D%22prt-over-limit-message%22%20class%3D%22prt-over-limit-message%3C%25%20if%28isOverLimitPoint%29%7B%20%25%3E%20show%3C%25%20%7D%20%25%3E%22%3E%0A%09Only%20%3C%25%3D%20recoveryLimitValue%20%25%3E%20%3C%25%3D%20point_name%20%25%3E%20can%20be%20recovered%20at%20once.%0A%3C%2Fdiv%3E%0A%0A%3Cdiv%20id%3D%22prt-after-point-over-limit-message%22%20class%3D%22%3C%25%3D%20clsx%28%7B%20show%3A%20isAfterApOverLimit%20%7D%29%20%25%3E%22%3E%0A%09Restoring%20%3C%25%3D%20point_name%20%25%3E%20above%20%3C%25%3D%20recoveryLimitValue%20%25%3E%20will%20disable%3Cbr%3Erestoration%20until%20%3C%25%3D%20point_name%20%25%3E%20falls%20below%20%3C%25%3D%20recoveryLimitValue%20-%201%20%25%3E%20again.%0A%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22pop-use-item%22%3E%0A%09%3Cdiv%20class%3D%22txt-pop-lead%22%3E%0A%09%3C%25%20if%28can_exe_quest%20%3D%3D%200%29%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22txt-shortage-use%22%3E%0A%09%09%09You%20have%20%3C%25%3D%20quest_ap%20-%20sp%20%25%3E%20too%20few%20%3C%25%3D%20point_name%20%25%3E%20to%20start%3Cbr%3E%3C%25%3D%20chapter_name%20%25%3E.%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%09Spend%20%3C%25%3D%20item_name%20%25%3E%20to%20play.%0A%3C%2Fdiv%3E%0A%0A%3Cdiv%20class%3D%22txt-item-name%22%3E%3C%25%3D%20item_name%20%25%3E%3C%2Fdiv%3E%0A%0A%3Cdiv%20class%3D%22prt-confirm-img%22%3E%0A%09%3Cimg%20class%3D%22img-recover-item%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fassets%2Fitem%2Fnormal%2Fs%2F%3C%25%3D%20item_id%20%25%3E.jpg%22%20alt%3D%22%3C%25%3D%20item_id%20%25%3E%22%20%2F%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22prt-confirm-txt%22%3E%0A%09Held%3A%20%3C%25%3D%20item_num%20%25%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22btn-buy-num%22%3E%0A%09%3Cselect%20class%3D%22num-set%20use-item%22%3E%0A%09%09%3C%25%20for%20%28i%20%3D%201%3B%20i%20%3C%3D%20can_use_num%3B%20i%2B%2B%29%7B%20%25%3E%0A%09%09%09%3Coption%20value%3D%22%3C%25%3D%20i%20%25%3E%22%3E%3C%25%3D%20i%20%25%3E%3C%2Foption%3E%0A%09%09%3C%25%20%7D%20%25%3E%0A%09%3C%2Fselect%3E%0A%09%20%0A%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22pop-empty-item%22%3E%0A%09%3Cdiv%20class%3D%22txt-pop-lead%22%3E%0A%09%09You%20have%20%3C%25%3D%20quest_ap%20-%20sp%20%25%3E%20too%20few%20%3C%25%3D%20point_name%20%25%3E%3Cbr%3Eto%20start%20%3C%25%3D%20chapter_name%20%25%3E.%3Cbr%3E%0A%09%3C%2Fdiv%3E%0A%09%3Cdiv%20class%3D%22prt-item-empty%22%3E%0A%09%09%3C%25%20_.each%28recover_item_ids%2C%20function%28value%29%20%7B%20%25%3E%0A%09%09%09%3Cdiv%20class%3D%22prt-empty-img%22%3E%0A%09%09%09%09%3Cimg%20class%3D%22img-empty-item%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fassets%2Fitem%2Fnormal%2Fs%2F%3C%25%3D%20value%20%25%3E.jpg%22%20alt%3D%22%3C%25%3D%20value%20%25%3E%22%20%2F%3E%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%3C%25%20%7D%29%3B%20%25%3E%0A%09%3C%2Fdiv%3E%0A%09%3Cdiv%20class%3D%22txt-item-empty%22%3E%0A%09%09You%20don%27t%20have%20any%20recovery%20items%20to%20use.%0A%09%3C%2Fdiv%3E%0A%09%3Cdiv%20class%3D%22prt-button-area%22%3E%0A%09%09%3Cdiv%20class%3D%22btn-shop%22%3EShop%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22btn-stone%22%3EBuy%20with%20crystals%3C%2Fdiv%3E%0A%09%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-exchange%22%3E%0A%09%0A%09%3Cdiv%20class%3D%22cnt-confirm%20ap-check%22%20article-id%3D%22%3C%25%3D%20id%20%20%25%3E%22%3E%0A%09%09%3Cimg%20class%3D%22img-item%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fassets%2Fitem%2Fnormal%2Fs%2F%3C%25%3D%20image_path%20%25%3E.jpg%22%3E%0A%09%09%3Cdiv%20class%3D%22item-name%22%3E%3C%25%3D%20name%20%25%3E%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22item-explain%22%3E%3C%25%3D%20comment%20%25%3E%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22item-price%22%20price%3D%22%3C%25%3D%20price%20%25%3E%22%3ERequired%3A%20%3C%25%3D%20price%20%25%3E%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22btn-buy-num%22%3E%0A%09%09%09%3Cselect%20class%3D%22num-set%20exchange%22%3E%0A%09%09%09%09%3C%25%20for%20%28i%20%3D%201%3B%20i%20%3C%3D%20max_number%3B%20i%2B%2B%29%7B%20%25%3E%0A%09%09%09%09%09%3C%25%20if%28%20%28i%20%3C%2016%29%20%7C%7C%20%28i%20%25%205%20%3D%3D%200%29%20%29%7B%20%25%3E%0A%09%09%09%09%09%09%3Coption%20value%3D%22%3C%25%3D%20i%20%25%3E%22%20style%3D%22color%3A%20black%3B%22%3E%3C%25%3D%20i%20%25%3E%3C%2Foption%3E%0A%09%09%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%09%3C%2Fselect%3E%0A%09%09%09%20%0A%09%09%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22txt-after-money%22%3ECrystals%3A%E3%80%80%3Cspan%20class%3D%22before-money%22%3E%3C%2Fspan%3E%20%26gt%3B%26gt%3B%20%3Cspan%20class%3D%22after-money%22%3E%3C%2Fspan%3E%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22result%22%3E%3C%2Fdiv%3E%0A%09%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22pop-result%22%3E%0A%09%3C%25%20if%28change_use_num%20%3D%3D%201%29%7B%20%25%3E%0A%09%3Cdiv%20class%3D%22txt-pop-lead%20shortage%22%3E%0A%09%09%3C%25%3D%20point_name%20%25%3E%20has%20already%20recovered%2C%20so%20you%20couldn%27t%20use%20this%20item.%0A%09%3C%2Fdiv%3E%0A%3C%25%20%7D%20%25%3E%0A%0A%3Cdiv%20class%3D%22prt-result-img%22%3E%0A%09%3Cimg%20class%3D%22img-recover-item%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fassets%2Fitem%2Fnormal%2Fs%2F%3C%25%3D%20item_id%20%25%3E.jpg%22%20alt%3D%22%3C%25%3D%20item_id%20%25%3E%22%20%2F%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22prt-result-txt%22%3E%0A%09Your%20%3C%25%3D%20point_name%20%25%3E%20recovered.%3Cbr%3E%0A%09%3C%25%3D%20point_name%20%25%3E%E3%80%80%3C%25%3D%20sp%20%25%3E%26gt%3B%26gt%3B%3C%25%3D%20Math.floor%28after_sp%29%20%25%3E%3Cbr%3E%0A%09Held%3A%20%3C%25%3D%20item_num%20%25%3E%20%26gt%3B%26gt%3B%20%3C%25%3D%20item_num%20-%20use_num%20%25%3E%0A%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-quest-open%22%3E%0A%09%3Cdiv%20class%3D%22txt-open-quest%22%3E%3C%25%3D%20quest%20%25%3E%20has%20been%20unlocked%21%3C%2Fdiv%3E%0A%09%3Cdiv%20class%3D%22txt-introduction%22%3E%3C%25%3D%20intro%20%25%3E%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-synopsis-cleared-quest%22%3E%0A%09%3C%25%20if%28synopsis%20%21%3D%3D%20%27%27%29%20%7B%20%25%3E%0A%09%09Summary%3Cbr%3E%3Cbr%3E%0A%09%09%3Cdiv%20class%3D%22prt-pop-synopsis%22%3E%3C%25%3D%20synopsis%20%25%3E%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%09%3C%25%20if%28ngNames.length%29%20%7B%20%25%3E%0A%09%09%0A%09%09%3Cdiv%20class%3D%22prt-need-conditions%22%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-conditions-title%22%3ECan%27t%20Use%3C%2Fdiv%3E%0A%09%09%09%3Cdiv%20class%3D%22prt-list-wapper%22%3E%0A%09%09%09%09%3Cul%20class%3D%22prt-conditions-list%22%3E%0A%09%09%09%09%09%3C%25%20ngNames.forEach%28function%28_condition%29%7B%20%25%3E%0A%09%09%09%09%09%09%3Cli%20class%3D%22txt-condition%20notice%22%3E%E2%80%A2%20%3C%25%3D%20_condition%20%25%3E%3C%2Fli%3E%0A%09%09%09%09%09%3C%25%20%7D%29%3B%20%25%3E%0A%09%09%09%09%3C%2Ful%3E%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%09%3C%25%20if%28startNames.length%29%20%7B%20%25%3E%0A%09%09%0A%09%09%3Cdiv%20class%3D%22prt-need-conditions%22%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-conditions-title%22%3ERequirements%3C%2Fdiv%3E%0A%09%09%09%3Cdiv%20class%3D%22prt-list-wapper%22%3E%0A%09%09%09%09%3Cul%20class%3D%22prt-conditions-list%22%3E%0A%09%09%09%09%09%3C%25%20startNames.forEach%28function%28_condition%29%7B%20%25%3E%0A%09%09%09%09%09%09%3Cli%20class%3D%22txt-condition%20notice%22%3E%E2%80%A2%20%3C%25%3D%20_condition%20%25%3E%3C%2Fli%3E%0A%09%09%09%09%09%3C%25%20%7D%29%3B%20%25%3E%0A%09%09%09%09%3C%2Ful%3E%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%09%3Cdiv%20class%3D%22prt-bookmark-register%22%3E%3C%2Fdiv%3E%0A%09%3C%25%20if%28typeof%20isHideSkipButton%20%3D%3D%3D%20%27undefined%27%20%7C%7C%20%21isHideSkipButton%29%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22prt-skip-setting%22%3E%0A%09%09%09%3Cinput%20id%3D%22skip-setting%22%20name%3D%22event-skip-setting%22%20type%3D%22checkbox%22%20value%3D%220%22%20%3C%25%20if%20%28skipFlag%29%20%7B%20%25%3Echecked%3D%22checked%22%3C%25%20%7D%20%25%3E%3E%0A%09%09%09%3Clabel%20for%3D%22skip-setting%22%20class%3D%22btn-skip-check%22%3ESkip%20Cutscenes%3C%2Flabel%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-synopsis-next%22%3E%0A%09%3C%25%20if%20%28synopsis%20%21%3D%20%27%27%29%20%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22prt-pop-synopsis%22%3E%3C%25%3D%20synopsis%20%25%3E%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%09%3Cdiv%20class%3D%22txt-next-quest%22%3E%0A%09%09Continue%20playing%20the%20story%3F%0A%09%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-restart-quest%22%3E%0A%09%3Cdiv%20class%3D%22txt-restart%22%3E%3C%25%3D%20title%20%25%3E%20is%20in%20progress.%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%27prt-select%27%3E%0A%09%3Cdiv%20class%3D%22btn-withdraw%22%3ERetreat%3C%2Fdiv%3E%0A%09%3Cdiv%20class%3D%22btn-usual-ok%22%3E%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-withdraw%22%3E%0A%09%0A%09%0A%09%3C%25%20if%20%28typeof%20isRevivalScoreAttack%20%21%3D%3D%20%27undefined%27%20%26%26%20isRevivalScoreAttack%29%20%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22prt-lose%22%3E%0A%09%3C%25%20if%20%28%21revivalScoreAttack.isEventFinished%20%26%26%20revivalScoreAttack.point%20%3E%200%29%20%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22prt-revival-score-attack-title%22%3E%0A%09%09%09%3Cimg%20class%3D%22img-revival-score-attack-title%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fresult%2Fevent%2Frevival017%2Fpoint_result.png%22%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%09%3Cdiv%20class%3D%22prt-revival-score-attack-point-frame%22%3E%0A%09%09%3C%25%20if%20%28revivalScoreAttack.isEventFinished%29%20%7B%20%25%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-no-points%22%3EThe%20event%20has%20concluded.%3Cbr%3ELoot%20can%27t%20be%20obtained.%3C%2Fdiv%3E%0A%09%09%3C%25%20%7D%20else%20if%20%28revivalScoreAttack.isLimited%29%20%7B%20%25%3E%0A%09%09%09%0A%09%09%09%3Cdiv%20class%3D%22txt-no-points%22%3EYou%27ve%20reached%20the%20maximum%20number%20of%20attempts%20to%20obtain%20loot.%3Cbr%3ENo%20more%20loot%20can%20be%20obtained.%3C%2Fdiv%3E%0A%09%09%3C%25%20%7D%20else%20if%20%28revivalScoreAttack.point%20%3E%200%29%20%7B%20%25%3E%0A%09%09%09%3Cdiv%20class%3D%22prt-point%22%3E%0A%09%09%09%09%3Cdiv%20class%3D%22ico-point%22%3E%3C%2Fdiv%3ETribute%20points%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%09%3Cspan%20class%3D%22txt-temexp-plus%22%3E%2B%3C%25%3D%20revivalScoreAttack.point%20%25%3E%3C%2Fspan%3E%0A%09%09%3C%25%20%7D%20else%20%7B%20%25%3E%0A%09%09%09%0A%09%09%09%3Cdiv%20class%3D%22txt-no-points%22%3ENo%20loot%20obtained.%3C%2Fdiv%3E%0A%09%09%3C%25%20%7D%20%25%3E%0A%09%3C%2Fdiv%3E%0A%0A%09%3C%25%20if%20%28%21revivalScoreAttack.isEventFinished%29%20%7B%20%25%3E%0A%09%09%3C%25%20if%20%28%21revivalScoreAttack.isLimited%29%20%7B%20%25%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-lose-notice%22%3E%0A%09%09%09%09Tribute%20points%20and%20sacred%20offerings%20can%20be%20obtained%20based%20on%20the%20number%20of%20Hundredfold%20Offerings%20defeated.%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-lose-notice%22%3E%0A%09%09%09%09No%20tribute%20points%20and%20sacred%20offerings%20can%20be%20obtained%20when%20retrying%20Daily%20Tribute%20Bonanza%20if%20it%20was%20retreated%20from.%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%3C%25%20%7D%20%25%3E%0A%09%09%3Cdiv%20class%3D%22txt-lose-notice%22%3E%0A%09%09%09The%20number%20of%20attempts%20to%20obtain%20loot%20will%20reset%20every%20day%20at%205%20a.m.%20%28JST%29%20during%20the%20event%20period.%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20else%20%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22prt-lose%22%3E%0A%09%09%09%0A%09%09%09%3C%25%20const%20showSuccessiveInfo%20%3D%20typeof%20successiveInfo%20%21%3D%3D%20%27undefined%27%3B%20%25%3E%0A%0A%09%09%09%0A%09%09%09%3C%25%20if%20%28%20%21_.isUndefined%28arcarum%29%20%26%26%20Object.keys%28arcarum%29.length%20%3E%200%20%29%7B%20%25%3E%0A%09%09%09%09Retreat%20from%20battle%3F%0A%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%27%3E%0A%09%09%09%09%09Any%20items%2C%20EXP%2C%20and%20rupies%20earned%20in%3Cbr%3Ethis%20battle%20will%20be%20lost.%0A%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%3C%25%20%7Delse%20if%28typeof%20isArcarum3%20%21%3D%3D%20%27undefined%27%20%26%26%20isArcarum3%29%7B%20%25%3E%0A%09%09%09%09%0A%09%09%09%09%3Cdiv%20class%3D%22txt-withdraw-info%22%3ERetreat%20from%20this%20battle%20and%20return%20to%20the%20expedition%3F%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%27txt-withdraw-notice%20txt-lose-notice%27%3E%0A%09After%20retreating%2C%20you%20will%20be%20able%20to%20retry%20this%20battle%20by%20moving%20to%20this%20space%20again.%3Cbr%3E%3Cbr%3ERetreating%20won%27t%20use%20up%20a%20turn.%0A%3C%2Fdiv%3E%0A%09%09%09%3C%25%20%7D%20else%20%7B%20%25%3E%0A%09%09%09%09%3Cdiv%20class%3D%22prt-menu-list%22%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22prt-title%22%3E%0A%09%09%09%09%09%09%3Cdiv%20class%3D%22ico-rhombus%22%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%09%3Cdiv%20class%3D%22txt-item%22%3ELoot%20Collected%3C%2Fdiv%3E%0A%09%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%3Cdiv%20class%3D%22prt-menu-list%22%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22ico-item%22%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22txt-value%22%3E%3C%25%3D%20treasure5%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22ico-treasure1%22%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22txt-treasure1%22%3E%3C%25%3D%20treasure1%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22ico-treasure2%22%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22txt-treasure2%22%3E%3C%25%3D%20treasure2%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22ico-treasure3%22%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22txt-treasure3%22%3E%3C%25%3D%20treasure3%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22ico-coin%22%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22txt-coin%22%3E%3C%25%3D%20lupi%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%09%3C%2Fdiv%3E%0A%0A%09%09%09%09%3C%25%20if%20%28showSuccessiveInfo%29%20%7B%20%25%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22prt-menu-list%22%3E%0A%09%3Cdiv%20class%3D%22prt-title%22%3E%0A%09%09%3Cdiv%20class%3D%22ico-rhombus%22%3E%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22txt-item%22%3EHonors%20Earned%3C%2Fdiv%3E%0A%09%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%0A%3Cdiv%20class%3D%22prt-menu-list%22%3E%0A%09%3Cdiv%20class%3D%22txt-honor%22%3E%3C%25%3D%20successiveInfo.honor%20%25%3E%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%09%09%09%09%3C%25%20%7D%20%25%3E%0A%0A%09%09%09%09%0A%09%09%09%09%3C%25%20if%20%28%20quest_type%3D%3D10%20%29%7B%20%25%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22txt-current-pp%22%3EAvailable%20VP%3A%20%3Cspan%3E%3C%25%3D%20dungeon_point%20%25%3E%3C%2Fspan%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%20small%27%3E%0A%09%09%09%09%09%09If%20you%20retreat%2C%20the%20items%2C%20rupies%2C%20EXP%2C%20and%20VP%3Cbr%3Ethat%20you%20collected%20will%20be%20lost.%0A%09%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%0A%09%09%09%09%3C%25%20%7D%20else%20%7B%20%25%3E%0A%09%09%09%09%09%3C%25%20if%28%2Bquest_type%20%3D%3D%3D%207%29%7B%20%25%3E%0A%09%09%09%09%09%09%0A%09%09%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%27%3E%0A%09%09%09%09%09%09%09If%20you%20leave%2C%20the%20rupies%20and%20EXP%20that%20you%20collected%20will%20be%20lost.%0A%09%09%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%27%3E%0A%09%09%09%09%09%09%09Tenacity%20loot%20based%20on%20earned%20honors%20might%20be%20obtained%20upon%20leaving.%0A%09%09%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%09%3C%25%20%7D%20else%20if%28showSuccessiveInfo%29%20%7B%20%25%3E%0A%09%09%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%27%3E%0A%09%09%09%09%09%09%09If%20you%20retreat%2C%20the%20items%2C%20rupies%2C%20EXP%2C%20and%20honors%20for%20only%20the%20foes%20defeated%20before%20retreating%20can%20be%20collected.%0A%09%09%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%09%3C%25%20%7D%20else%20if%28isFightBonus%29%20%7B%20%25%3E%0A%09%09%09%09%09%09%0A%09%09%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%27%3E%0A%09%09%09%09%09%09%09If%20you%20retreat%2C%20the%20rupies%20and%20EXP%20that%20you%20collected%20will%20be%20lost.%0A%09%09%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%27%3E%0A%09%09%09%09%09%09%09Tenacity%20loot%20based%20on%20earned%20honors%20might%20be%20obtained%20upon%20retreating.%0A%09%09%09%09%09%09%3C%2Fdiv%3E%0A%0A%09%09%09%09%09%3C%25%20%7D%20else%20%7B%20%25%3E%0A%09%09%09%09%09%09%0A%09%09%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%27%3E%0A%09%09%09%09%09%09%09If%20you%20retreat%2C%20the%20items%2C%20rupies%2C%20and%20EXP%20that%20you%20collected%20will%20be%20lost.%0A%09%09%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%09%09%3C%25%20if%20%28use_ap%29%20%7B%20%25%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%20return-ap%27%3E%0A%09%09%09%09%09%09%3C%25%20if%28typeof%20isReplicard%20%21%3D%3D%20%27undefined%27%20%26%26%20isReplicard%29%7B%20%25%3E%0A%09%09%09%09%09%09%09%0A%09%09%09%09%09%09%09This%20quest%20is%20incomplete%2C%20so%20the%20AAP%20you%20spent%20will%20be%20returned.%0A%09%09%09%09%09%09%3C%25%20%7Delse%7B%20%25%3E%0A%09%09%09%09%09%09%09This%20quest%20is%20incomplete%2C%20so%20the%20AP%20you%20spent%20will%20be%20returned.%0A%09%09%09%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%3C%25%20%7D%20else%20if%20%28typeof%20isForceReturnAp%20%21%3D%3D%20%27undefined%27%20%26%26%20isForceReturnAp%29%20%7B%20%25%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%27txt-lose-notice%20return-ap%27%3EConsumed%20AP%20will%20be%20returned.%3C%2Fdiv%3E%0A%09%09%09%09%3C%25%20%7D%20%25%3E%0A%0A%09%09%09%09%0A%09%09%09%09%3C%25%20if%20%28typeof%20continueData%20%21%3D%3D%20%27undefined%27%20%26%26%20continueData.has_continue%29%20%7B%20%25%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22prt-sub-head%22%3EContinue%20Feature%3C%2Fdiv%3E%0A%09%09%09%09%09%3Cdiv%20class%3D%22txt-quest-continue%22%3E%0A%09%09%09%09%09%09You%20can%20continue%20this%20quest%20from%20wave%20%3C%25%3D%20continueData.raid_sequence%20%25%3E.%0A%09%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-withdraw-retire%22%3E%0A%09%3Cdiv%20class%3D%22prt-withdraw-retire%22%3E%0A%09%3C%25%3D%20retireText%20%25%3E%0A%0A%09%0A%09%3C%25%20if%20%28typeof%20continueData%20%21%3D%3D%20%27undefined%27%20%26%26%20continueData.has_continue%29%20%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22txt-quest-continue%22%3E%0A%09%09%09You%20can%20continue%20this%20quest%20from%20wave%20%3C%25%3D%20continueData.raid_sequence%20%25%3E.%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-quest-information%22%3E%0A%09%3C%25var%20synopsisWhite%20%3D%20arguments%5B0%5D.synopsisWhite%20%7C%7C%200%3Bvar%20_synopsisAddClass%20%3D%20arguments%5B0%5D.synopsisAddClass%20%7C%7C%20%27%27%3B%25%3E%3C%25%20if%28synopsis%20%21%3D%20%22%22%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-synopsis%3C%25%3D%20_synopsisAddClass%20%25%3E%3C%25%20if%28%2BsynopsisWhite%20%3D%3D%3D%201%29%7B%20%25%3E%20white%3C%25%20%7D%20%25%3E%22%3E%3C%25%3D%20synopsis%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20var%20needTrophies%20%3D%20%21%21%28typeof%20trophies%20%21%3D%3D%20%27undefined%27%20%26%26%20trophies.length%20%3E%200%29%3B%20%25%3E%3C%25%20var%20needRank%20%3D%20%21%21%28rank%20%26%26%202%20%3C%3D%20%2Brank%29%20%7C%7C%20%28rank%20%26%26%20arguments%5B0%5D.isTutorial%29%3B%20%25%3E%3C%25%20var%20needStartName%20%3D%20%21%21startNames.length%3B%20%25%3E%3C%25%20var%20needNumberWeapon%20%3D%20%21%21%28typeof%20startNumbersName%20%21%3D%3D%20%22undefined%22%20%26%26%20startNumbersName%29%3B%20%25%3E%3C%25%20var%20hasLevelCondition%20%3D%20typeof%20jobListRequiredLevel%20%21%3D%3D%20%27undefined%27%20%26%26%20jobListRequiredLevel.length%20%3E%200%3B%20%25%3E%3C%25%20var%20hasMasterLevelCondition%20%3D%20typeof%20jobListRequiredMasterLevel%20%21%3D%3D%20%27undefined%27%20%26%26%20jobListRequiredMasterLevel.length%20%3E%200%3B%20%25%3E%3C%25%20var%20hasWeaponCondition%20%3D%20typeof%20weaponNameList%20%21%3D%3D%20%27undefined%27%20%26%26%20%21_.isEmpty%28weaponNameList%29%3B%20%25%3E%3C%25%20var%20needSpecialParty%20%3D%20%21%21%28start_main_weapon_names%20%7C%7C%20start_npc_weapon_names%29%3B%20%25%3E%3C%25%20var%20needQuestClear%20%3D%20typeof%20openChapterList%20%21%3D%3D%20%27undefined%27%20%26%26%20openChapterList.length%20%3E%200%20%25%3E%3C%25%20var%20needProQuestClear%20%3D%20typeof%20displayOpenChapterList%20%21%3D%3D%20%27undefined%27%20%26%26%20displayOpenChapterList.length%20%3E%200%20%25%3E%3C%25%20const%20isStartConditionUnmet%20%3D%20%21isOpen%20%7C%7C%20%28typeof%20clearStartCondition%20%21%3D%3D%20%27undefined%27%20%26%26%20%21clearStartCondition%29%3B%20%25%3E%3C%25%20const%20_isProQuest%20%3D%20typeof%28isProQuest%29%20%21%3D%3D%20%27undefined%27%20%26%26%20isProQuest%3B%20%25%3E%3C%25%20if%20%28isStartConditionUnmet%29%20%7B%20%25%3E%3C%25%20if%20%28needTrophies%7C%7C%20needRank%7C%7C%20hasLevelCondition%7C%7C%20hasMasterLevelCondition%7C%7C%20hasWeaponCondition%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ERequirements%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-list-wapper%22%3E%3Cul%20class%3D%22prt-conditions-list%22%3E%3C%25%20if%28needRank%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Rank%20%3C%25%3D%20rank%20%25%3E%20or%20higher%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28typeof%20isOnlyExtraDeck%20%21%3D%3D%20%27undefined%27%20%26%26%20isOnlyExtraDeck%29%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Unlock%20Party%20Set%20Extra%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28hasLevelCondition%29%20%7B%20%25%3E%3C%25%20_.each%28jobListRequiredLevel%2C%20function%28list%29%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Lvl%20%3C%25%3D%20list.level%20%25%3E%20%3C%25%3D%20list.name%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28hasMasterLevelCondition%29%20%7B%20%25%3E%3C%25%20_.each%28jobListRequiredMasterLevel%2C%20function%28list%29%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Master%20Lvl%20%3C%25%3D%20list.level%20%25%3E%20%3C%25%3D%20list.name%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28hasWeaponCondition%29%20%7B%20%25%3E%3C%25%20_.each%28weaponNameList%2C%20function%28name%29%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Change%20the%20weapon%20%3C%25%3D%20name%20%25%3E%27s%20element.%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28needTrophies%29%20%7B%20%25%3E%3C%25%20_.each%28trophies%2C%20function%28name%29%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Earn%20the%20trophy%20%3C%25%3D%20name%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28openReplicardCondition.length%29%7B%20%25%3E%3C%25%20openReplicardCondition.forEach%28function%28c%29%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Unlock%20%3C%25%3D%20c.division_name%20%25%3E%20in%20%3C%25%3D%20c.dungeon_name%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%25%20%7D%20%25%3E%3C%2Ful%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28needQuestClear%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ERequired%20Quests%3C%2Fdiv%3E%3Cdiv%20class%3D%22txt-conditions-comment%22%3E%20%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-list-wapper%22%3E%3Cul%20class%3D%22prt-conditions-list%22%3E%3C%25%20openChapterList.forEach%28function%28condition%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%20notice%20quest%22%3E%3C%25%20if%28%21_.isEmpty%28condition.event%29%20%26%26%20condition.event.name%29%7B%20%25%3E%E2%80%A2%20%3C%25%3D%20condition.event.name%20%25%3E%20-%20%3C%25%3D%20condition.chapter_name%20%25%3E%3C%25%20%7Delse%20if%28%21_.isEmpty%28condition.sidestory%29%20%26%26%20condition.sidestory.name%29%7B%20%25%3E%E2%80%A2%20%3C%25%3D%20condition.sidestory.name%20%25%3E%20-%20%3C%25%3D%20condition.chapter_name%20%25%3E%3C%25%20%7Delse%7B%20%25%3E%E2%80%A2%20%3C%25%3D%20condition.chapter_name%20%25%3E%3C%25%20%7D%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%2Ful%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28needProQuestClear%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ERequired%20Quests%3C%2Fdiv%3E%3C%25%20displayOpenChapterList.forEach%28function%28displayOpenChapter%29%7B%20%25%3E%3Cdiv%20class%3D%22txt-conditions-comment%22%3E%3C%25%3D%20displayOpenChapter.message%20%25%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-list-wapper%22%3E%3Cul%20class%3D%22prt-conditions-list%22%3E%3C%25%20displayOpenChapter.chapter_list.forEach%28function%28condition%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%20notice%20quest%22%3E%E2%80%A2%20%3C%25%3D%20condition.chapter_name%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%2Ful%3E%3C%2Fdiv%3E%3C%25%20%7D%29%3B%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%20else%20%7B%20%25%3E%3C%25%20if%28%20limited_count%20%7C%7C%20%28typeof%28maxLimitedCount%29%20%21%3D%3D%20%27undefined%27%20%26%26%20maxLimitedCount%20%3E%200%29%20%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3C%25%20if%28typeof%28maxLimitedCount%29%20%21%3D%3D%20%27undefined%27%20%26%26%20maxLimitedCount%20%3E%200%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ETimes%20Playable%20Daily%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-conditions-box%22%3E%3Cdiv%20class%3D%22txt-conditions-box-comment%22%3E%3C%25%3D%20maxCampaignLimitedCount%20%7C%7C%20maxLimitedCount%20%25%3E%3C%2Fdiv%3E%3C%25%20if%20%28%2BmaxCampaignLimitedCount%20%3E%20%2BmaxDefaultLimitedCount%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-count-up%22%3E%3Cimg%20class%3D%22ico-count-up%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fui%2Ficon%2Fcampaign%2Fcount_up_m.png%22%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20else%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ETimes%20Playable%3C%2Fdiv%3E%3Cdiv%20class%3D%22txt-conditions-comment%22%3E%3C%25%3D%20limited_count%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20if%28typeof%20limited_count_type%20%21%3D%3D%20%22undefined%22%20%26%26%20%2Blimited_count_type%20%21%3D%3D%201%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-conditions-attention%22%3ETimes%20playable%20resets%3Cbr%3Eonce%20daily%20at%205%20a.m.%20%28JST%29%3C%2Fdiv%3E%3C%25%20if%28limitedCountMessage%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-limit-count-msg%22%3E%3C%25%3D%20limitedCountMessage%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%20%25%3E%3C%25const%20REWARD_LIMIT_TYPE%20%3D%20%7BWEEKLY%3A%201%2C%7D%3B%25%3E%3C%25%20if%20%28typeof%20rewardLimitType%20%21%3D%3D%20%27undefined%27%20%26%26%20rewardLimitType%20%26%26%20typeof%20rewardLimitParam%20%21%3D%3D%20%27undefined%27%20%26%26%20rewardLimitParam%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ELoot%20Restrictions%3C%2Fdiv%3E%3C%25%20if%20%28rewardLimitType%20%3D%3D%3D%20REWARD_LIMIT_TYPE.WEEKLY%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-conditions-comment%22%3E%3C%25%20if%20%28rewardLimitParam%20%3D%3D%3D%201%29%20%7B%20%25%3E%3C%25%3D%20rewardLimitParam%20%25%3E%20time%20per%20week%3C%25%20%7D%20else%20%7B%20%25%3E%3C%25%3D%20rewardLimitParam%20%25%3E%20times%20per%20week%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20if%28rewardLimitType%20%3D%3D%3D%20REWARD_LIMIT_TYPE.WEEKLY%29%20%7B%20%25%3E%3Cdiv%20class%3D%22%3C%25%3D%20clsx%28%27txt-conditions-attention%27%2C%20Game.lang%20%3D%3D%3D%20%27ja%27%20%26%26%20%27text-small%27%29%20%25%3E%22%3EResets%20every%20Monday%20at%205%20a.m.%20%28JST%29.%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%20%25%3E%3C%25const%20LOSE_REWARD_LIMIT_TYPY%20%3D%20%7BDAILY%3A%201%2C%7D%3B%25%3E%3C%25%20if%20%28%28typeof%20loseRewardLimitType%20%21%3D%3D%20%27undefined%27%20%26%26%20loseRewardLimitType%29%20%26%26%20%28typeof%20loseRewardLimitParam%20%21%3D%3D%20%27undefined%27%20%26%26%20loseRewardLimitParam%29%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ESpecial%20Tenacity%20Loot%20Restrictions%3C%2Fdiv%3E%3C%25%20if%20%28loseRewardLimitType%20%3D%3D%3D%20LOSE_REWARD_LIMIT_TYPY.DAILY%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-conditions-comment%22%3E%3C%25%20if%20%28rewardLimitParam%20%3D%3D%3D%201%29%20%7B%20%25%3E%3C%25%3D%20loseRewardLimitParam%20%25%3E%3C%25%20%7D%20else%20%7B%20%25%3E%3C%25%3D%20loseRewardLimitParam%20%25%3E%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22txt-conditions-attention%22%3ELoot%20restrictions%20reset%20daily%20at%205%20a.m.%20%28JST%29.%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28typeof%20loseRewardConditions%20%21%3D%3D%20%27undefined%27%20%26%26%20loseRewardConditions.length%20%3E%200%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ESpecial%20Tenacity%20Loot%20Requirements%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-list-wapper%22%3E%3Cul%20class%3D%22prt-conditions-list%22%3E%3C%25%20loseRewardConditions.forEach%28%28condition%29%20%3D%3E%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20%3C%25%3D%20condition%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%2Ful%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22txt-conditions-attention%22%3EAll%20requirements%20must%20be%20fulfilled.%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28ngNames.length%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ECan%27t%20Use%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-list-wapper%22%3E%3Cul%20class%3D%22prt-conditions-list%22%3E%3C%25%20ngNames.forEach%28function%28_condition%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%20notice%22%3E%E2%80%A2%20%3C%25%3D%20_condition%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%25%20if%28isFirstTimeOnly%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%20notice%22%3E%28Until%20it%27s%20cleared%20once.%29%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%2Ful%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28typeof%20limit_potion%20%21%3D%3D%20%22undefined%22%20%26%26%20%21isNaN%28parseFloat%28limit_potion%29%29%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ERestrictions%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-list-wapper%22%3E%3Cul%20class%3D%22prt-conditions-list%22%3E%3C%25%20if%20%28%20%2Blimit_potion%20%3D%3D%3D%200%20%29%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20No%20full%20elixir%20use%3C%2Fli%3E%3C%25%20%7D%20else%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Elixir%20uses%20allowed%3A%20%3C%25%3D%20limit_potion%20%25%3E%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28no_skill_battle%20%26%26%20%2Bno_skill_battle%20%3D%3D%3D%201%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Equipped%20weapon%20skills%20and%20summon%20auras%20have%20no%20effect.%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%2Ful%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7Delse%20if%28no_skill_battle%20%26%26%20%2Bno_skill_battle%20%3D%3D%3D%201%29%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3ERestrictions%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-list-wapper%22%3E%3Cul%20class%3D%22prt-conditions-list%22%3E%3C%25%20if%28typeof%20no_guild_support_battle%20%21%3D%3D%20%22undefined%22%20%26%26%20no_guild_support_battle%20%21%3D%3D%20%22%22%29%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Equipped%20weapon%20skills%2C%20summon%20auras%2C%20and%20crew%20skills%20have%20no%20effect.%3C%2Fli%3E%3C%25%20%7D%20else%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20Equipped%20weapon%20skills%20and%20summon%20auras%20have%20no%20effect.%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%2Ful%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28needStartName%20%7C%7C%20needNumberWeapon%20%7C%7C%20needSpecialParty%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3E%E7%B7%A8%E6%88%90%E5%88%B6%E9%99%90%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-list-wapper%22%3E%3Cul%20class%3D%22prt-conditions-list%22%3E%3C%25%20if%28needStartName%29%7B%20%25%3E%3C%25%20startNames.forEach%28function%28_condition%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%20notice%22%3E%E2%80%A2%20%3C%25%3D%20_condition%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%25%20if%28isFirstTimeOnly%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%20notice%22%3E%28Until%20it%27s%20cleared%20once.%29%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28needNumberWeapon%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%20notice%22%3E%E2%80%A2%20Equip%20%3C%25%3D%20startNumbersName%20%25%3E%20as%20your%20main%20weapon%20to%20start%20this%20quest.%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28needSpecialParty%29%7B%20%25%3E%3C%25%20if%28start_main_weapon_names%20%21%3D%3D%20%27%27%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20%3C%25%3D%20start_main_weapon_names%20%25%3E%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28start_npc_weapon_names%20%21%3D%3D%20%27%27%29%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20%3C%25%3D%20start_npc_weapon_names%20%25%3E%3C%2Fli%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%20%25%3E%3C%2Ful%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28typeof%20battleEffects%20%21%3D%3D%20%27undefined%27%20%26%26%20Object.values%28battleEffects%29.length%20%3E%200%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3EIn-Battle%20Effects%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-list-wapper%22%3E%3Cul%20class%3D%22prt-conditions-list%22%3E%3C%25%20battleEffects.forEach%28function%28battleEffect%29%20%7B%20%25%3E%3Cli%20class%3D%22txt-condition%22%3E%E2%80%A2%20%3C%25%3D%20battleEffect.comment%20%25%3E%3C%2Fli%3E%3C%25%20%7D%29%3B%20%25%3E%3C%2Ful%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28typeof%20isBeforeStartQuest%20%21%3D%3D%20%22undefined%22%20%26%26%20isBeforeStartQuest%20%3D%3D%3D%20true%29%7B%20%25%3E%3Cdiv%20class%3D%22txt-confirm-start-quest%22%3E%3C%25%20if%28_.isUndefined%28isSideStory%29%20%3D%3D%3D%20false%20%26%26%20isSideStory%20%3D%3D%3D%20true%29%7B%20%25%3E%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%82%92%E3%83%97%E3%83%AC%E3%82%A4%E3%81%97%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F%3C%25%20%7Delse%7B%20%25%3E%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%82%92%E3%83%97%E3%83%AC%E3%82%A4%E3%81%97%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28typeof%28startNumbersName%29%20%21%3D%3D%20%27undefined%27%20%26%26%20startNumbersName%20%21%3D%3D%20%27%27%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-body%20txt-numbers-weapon%22%3EBy%20clearing%20this%20fate%20episode%2C%20you%20will%20be%20able%20to%20absorb%2C%20sell%2C%20or%20reduce%20%3C%25%3D%20startNumbersName%20%25%3E.%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28typeof%20isAutoAssistInviteQuest%20%21%3D%3D%20%27undefined%27%20%26%26%20isAutoAssistInviteQuest%20%3D%3D%3D%20true%29%20%7B%20%25%3E%3Cdiv%20class%3D%22btn-autoassist%22%20data-quest-id%3D%22%3C%25%3D%20questId%20%25%3E%22%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28_isProQuest%20%3D%3D%3D%20false%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-bookmark-register%22%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20if%20%28isOpen%20%26%26%20_isProQuest%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-need-conditions%22%3E%3Cdiv%20class%3D%22txt-conditions-title%22%3EQuest%20Settings%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-bookmark-register%22%3E%3C%2Fdiv%3E%3Cdiv%20id%3D%22js-bulk-pro-setting%22%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%0A%3C%2Fscript%3E%0A%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-autoassist%22%3E%0A%09%3Cdiv%3E%0A%09%3C%25%20var%20_suffix%20%3D%20typeof%20suffix%20%21%3D%3D%20%27undefined%27%20%3F%20%60-%24%7Bsuffix%7D%60%20%3A%20%27%27%3B%20%25%3E%0A%09%E3%83%90%E3%83%88%E3%83%AB%E9%96%8B%E5%A7%8B%E6%99%82%E3%80%81%E8%87%AA%E5%8B%95%E3%81%A7%E6%95%91%E6%8F%B4%E4%BE%9D%E9%A0%BC%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%3Cbr%3E%0A%09%3Cdiv%20class%3D%22txt-notice%22%3E%E2%80%BB%E8%A8%AD%E5%AE%9A%E3%81%97%E3%81%9F%E3%83%9E%E3%83%AB%E3%83%81%E3%83%90%E3%83%88%E3%83%AB%E3%81%AE%E3%81%BF%E9%81%A9%E7%94%A8%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%3C%2Fdiv%3E%3Cbr%3E%0A%09%3Cinput%20id%3D%22is-auto-assist-invite%3C%25%3D%20_suffix%20%25%3E%22%20name%3D%22is_auto_assist_invite%22%20type%3D%22checkbox%22%3C%25%20if%20%28data.is_auto_assist_invite%29%20%7B%20%25%3E%20checked%3C%25%20%7D%20%25%3E%3E%0A%09%3Clabel%20for%3D%22is-auto-assist-invite%3C%25%3D%20_suffix%20%25%3E%22%20class%3D%22btn-usual-setting%22%3E%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%3C%2Flabel%3E%0A%09%3Cdiv%20class%3D%22prt-frame%22%3E%0A%09%09%3Cdiv%20class%3D%22prt-title%22%3E%E8%A9%B3%E7%B4%B0%E8%A8%AD%E5%AE%9A%3C%2Fdiv%3E%0A%09%09%E3%83%90%E3%83%88%E3%83%AB%E9%96%8B%E5%A7%8B%E6%99%82%E3%81%AB%E8%87%AA%E5%8B%95%E3%81%A7%E6%95%91%E6%8F%B4%E4%BE%9D%E9%A0%BC%E3%82%92%E5%87%BA%E3%81%99%E5%AF%BE%E8%B1%A1%E3%82%92%3Cbr%3E%E9%81%B8%E6%8A%9E%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%0A%09%09%3Cdiv%20class%3D%22prt-select-assist%20js-select-assist%3C%25%3D%20_suffix%20%25%3E%22%3E%0A%09%09%09%3Cinput%20id%3D%22auto-assist-invite-is-all%3C%25%3D%20_suffix%20%25%3E%22%20name%3D%22auto_assist_invite_is_all%22%20type%3D%22checkbox%22%3C%25%20if%20%28data%5B1%5D.on%29%20%7B%20%25%3E%20checked%3C%25%20%7D%20%25%3E%3C%25%20if%20%28%21data.is_auto_assist_invite%20%7C%7C%20%21data%5B1%5D.is_enable%29%20%7B%20%25%3E%20disabled%3C%25%20%7D%20%25%3E%3E%0A%09%09%09%3Clabel%20for%3D%22auto-assist-invite-is-all%3C%25%3D%20_suffix%20%25%3E%22%20class%3D%22btn-usual-setting-small%22%3E%E3%81%BF%E3%82%93%E3%81%AA%3C%2Flabel%3E%0A%09%09%09%3Cinput%20id%3D%22auto-assist-invite-is-friend%3C%25%3D%20_suffix%20%25%3E%22%20name%3D%22auto_assist_invite_is_friend%22%20type%3D%22checkbox%22%3C%25%20if%20%28data%5B2%5D.on%29%20%7B%20%25%3E%20checked%3C%25%20%7D%20%25%3E%3C%25%20if%20%28%21data.is_auto_assist_invite%20%7C%7C%20%21data%5B2%5D.is_enable%29%20%7B%20%25%3E%20disabled%3C%25%20%7D%20%25%3E%3E%0A%09%09%09%3Clabel%20for%3D%22auto-assist-invite-is-friend%3C%25%3D%20_suffix%20%25%3E%22%20class%3D%22btn-usual-setting-small%22%3E%E3%83%95%E3%83%AC%E3%83%B3%E3%83%89%3C%2Flabel%3E%0A%09%09%09%3Cinput%20id%3D%22auto-assist-invite-is-guild%3C%25%3D%20_suffix%20%25%3E%22%20name%3D%22auto_assist_invite_is_guild%22%20type%3D%22checkbox%22%3C%25%20if%20%28data%5B3%5D.on%29%20%7B%20%25%3E%20checked%3C%25%20%7D%20%25%3E%3C%25%20if%20%28%21data.is_auto_assist_invite%20%7C%7C%20%21data%5B3%5D.is_enable%29%20%7B%20%25%3E%20disabled%3C%25%20%7D%20%25%3E%3E%0A%09%09%09%3Clabel%20for%3D%22auto-assist-invite-is-guild%3C%25%3D%20_suffix%20%25%3E%22%20class%3D%22btn-usual-setting-small%22%3E%E9%A8%8E%E7%A9%BA%E5%9B%A3%3C%2Flabel%3E%0A%09%09%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22onm-ballon%22%3E%3C%2Fdiv%3E%0A%09%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-buttons-mypage%22%3E%0A%09%3Cdiv%20class%3D%22btn-usual-text%22%20data-href%3D%22mypage%22%3EHome%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-caution%22%3E%0A%09%3Cdiv%20class%3D%22txt-caution%22%3E%0A%09%09%3C%25%3D%20errMessage%20%25%3E%0A%09%3C%2Fdiv%3E%0A%09%3C%25%20if%20%28typeof%20ngUseDeck%20%3D%3D%3D%20%27undefined%27%29%20%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22prt-np%22%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-ng%22%3E%3C%25%3D%20condition%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-ng-list%22%3E%3C%25%3D%20ngNames%20%25%3E%3C%2Fdiv%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%3C%2Fscript%3E%0A%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-restart-quest-arcarum%22%3E%3Cdiv%20class%3D%22txt-restart%22%3EThe%20following%20quest%20is%20in%20progress.%3Cbr%3E%3C%25%20if%28%21%21obj.isIsland%29%7B%20%25%3EYou%20must%20first%20retreat%20before%20travelling%20to%3Cbr%3Eanother%20island.%3Cbr%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28%21obj.isIsland%20%7C%7C%20%21obj.isReplicard%29%7B%20%25%3E%3Cbr%3E%3C%25%3D%20arcarum.name%20%25%3E%3Cbr%3E%3C%25%3D%20title%20%25%3E%3Cbr%3E%3Cbr%3E%3C%25%20if%28%21obj.isIsland%29%7B%20%25%3E%3Cdiv%20class%3D%27prt-select%27%3E%3Cdiv%20class%3D%22btn-withdraw%22%3E%3C%25%20if%28obj.useRetireButton%29%7B%20%25%3EGive%20Up%3C%25%20%7Delse%7B%20%25%3ERetreat%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22btn-usual-ok%22%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%20%7Delse%7B%20%25%3E%3Cdiv%20class%3D%22prt-popup-frame%20replicard%22%3E%3C%25%3D%20arcarum.name%20%25%3E%3Cbr%3E%3C%25%3D%20title%20%25%3E%3Cdiv%20class%3D%22prt-select-buttons%22%3E%3Cdiv%20class%3D%22btn-withdraw%22%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22btn-restart%22%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%2Fscript%3E%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-restart-quest-arcarum-tutorial%22%3E%3Cdiv%20class%3D%22txt-restart%22%3EYou%20can%27t%20start%20the%20tutorial.%3Cbr%3EThe%20following%20quest%20is%20in%20progress.%3Cbr%3E%3Cbr%3E%3C%25%3D%20title%20%25%3E%3C%2Fdiv%3E%3C%25%20if%28questType%20%3D%3D%3D%2021%29%7B%20%25%3E%3Cdiv%20class%3D%27txt-sequence-notice%27%3EThe%20sortie%20will%20remain%20in%20progress%20even%20if%20you%20retreat%20from%20this%20battle.%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3Cdiv%20class%3D%27prt-select%27%3E%3Cdiv%20class%3D%22btn-withdraw%22%3ERetreat%3C%2Fdiv%3E%3Cdiv%20class%3D%22btn-usual-ok%22%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%2Fscript%3E%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-arcarum-world-episode%22%3E%3Cdiv%20class%3D%22prt-episode-wrapper%22%3E%3Cdiv%20class%3D%22prt-header%22%3E%3Cimg%20class%3D%22img-header%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fquest%2Ffate%2Fover_limitation%2F%3C%25%3D%20questId%20%25%3E.png%22%20alt%3D%22%3C%25%3D%20questId%20%25%3E%22%20%2F%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-episode-infomation%22%3E%3Cdiv%20class%3D%22prt-infomation-header%22%3E%3Cdiv%20class%3D%22txt-header%22%3ENo%20Battle%3C%2Fdiv%3E%3Cdiv%20class%3D%22txt-action-point%22%3EAP-%3C%25%3D%20actionPoint%20%25%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22txt-infomation%22%3EThe%20fate%20episode%20%3C%25%3D%20worldQuestSceneName%20%25%3E%20must%20be%20cleared%20before%20starting%20this%20one.%3C%2Fdiv%3E%3Cdiv%20class%3D%22txt-infomation%22%3EIt%20can%20be%20viewed%20after%20defeating%20The%20World%20in%20Replicard%20Sandbox.%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%2Fscript%3E%0A%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-restart-quest-sequence%22%3E%0A%09%3Cdiv%20class%3D%22txt-restart%22%3E%3C%25%3D%20title%20%25%3E%20is%20in%20progress.%3C%2Fdiv%3E%0A%09%3Cdiv%20class%3D%27txt-sequence-notice%27%3E%0A%09%09%3C%25%20if%20%28isOpenEvent%29%20%7B%20%25%3E%0A%09%09%09The%20sortie%20will%20remain%20in%20progress%20even%20if%20you%20retreat%20from%20this%20battle.%3C%2Fdiv%3E%0A%09%09%3C%25%20%7D%20else%20%7B%20%25%3E%0A%09%09%09The%20sortie%20will%20end%20if%20you%20retreat%20from%20this%20battle.%0A%09%09%3C%25%20%7D%20%25%3E%0A%09%3Cdiv%20class%3D%27prt-select%27%3E%0A%09%09%3Cdiv%20class%3D%22btn-withdraw%22%3ERetreat%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22btn-usual-ok%22%3E%3C%2Fdiv%3E%0A%09%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-withdraw-sequence%22%3E%0A%09%3Cdiv%20class%3D%22prt-lose%22%3E%0A%09%09%3Cdiv%20class%3D%22txt-lead-sequence%22%3ERetreat%20from%20battle%3F%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%27txt-lose-notice%27%3E%0A%09%09%09Any%20items%2C%20EXP%2C%20and%20rupies%20earned%20in%3Cbr%3Ethis%20battle%20will%20be%20lost.%3Cbr%3E%3Cbr%3E%0A%09%09%09%3C%25%20if%20%28isOpenEvent%29%20%7B%20%25%3E%0A%09%09%09%09The%20sortie%20will%20remain%20in%20progress%20even%20if%20you%20retreat%20from%20this%20battle.%0A%09%09%09%3C%25%20%7D%20else%20%7B%20%25%3E%0A%09%09%09%09The%20sortie%20will%20end%20if%20you%20retreat%20from%20this%20battle.%0A%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%0A%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-drop-item-list%22%3E%0A%09%3Cdiv%20class%3D%22prt-drop-frame%20prt-popup-frame%22%3E%0A%09%09%0A%09%09%3Cdiv%20class%3D%22prt-frame-title%3C%25%20if%20%28isMulti%20%3D%3D%3D%20true%29%20%7B%20%25%3E%20multi%3C%25%20%7D%20%25%3E%22%3E%3C%2Fdiv%3E%0A%09%09%0A%09%09%3Cdiv%20class%3D%22prt-drop-item-list%22%3E%0A%09%09%09%3C%25%20_.each%28list%2C%20function%28item%29%7B%20%25%3E%3Cdiv%20class%3D%22btn-drop-item-image%22%20data-item-id%3D%22%3C%25%3D%20item.item_id%20%25%3E%22%20data-item-kind%3D%22%3C%25%3D%20item.item_kind%20%25%3E%22%3E%3Cimg%20class%3D%22img-drop-item-thumbnail%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fassets%2F%3C%25%3D%20item.folder_name%20%25%3E%2Fm%2F%3C%25%3D%20item.item_id%20%25%3E.jpg%22%3E%3C%25%20if%20%28item.is_low_probability%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-low-probability%22%3E%3C%25%20if%20%28%2Bitem.low_probability%20%3D%3D%3D%202%29%20%7B%20%25%3ESuper%20Rare%21%3C%25%20%7D%20else%20%7B%20%25%3ELucky%20Loot%21%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%29%3B%20%25%3E%0A%09%09%3C%2Fdiv%3E%0A%09%09%3Cdiv%20class%3D%22txt-drop-item-list%22%3E%0A%09%09%09%3C%25%20if%20%28description%29%20%7B%20%25%3E%0A%09%09%09%09%3C%25%3D%20description%20%25%3E%0A%09%09%09%3C%25%20%7D%20else%20%7B%20%25%3E%0A%09%09%09%09Items%20not%20on%20the%20list%20may%20also%20drop.%3Cbr%3ESome%20items%20only%20drop%20from%20certain%20types%20of%20chests.%0A%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%2Fdiv%3E%0A%09%0A%09%3C%25%20if%28xenoSephirabox.length%20%3E%200%29%7B%20%25%3E%0A%09%09%3Cdiv%20class%3D%22prt-drop-frame%20prt-popup-frame%22%3E%0A%09%09%09%0A%09%09%09%3Cdiv%20class%3D%22prt-frame-title%20xeno-sephirabox-%3C%25%3D%20xenoSephiraboxColor%20%25%3E%22%3E%3C%2Fdiv%3E%0A%09%09%09%0A%09%09%09%3Cdiv%20class%3D%22prt-drop-item-list%22%3E%0A%09%09%09%09%3C%25%20_.each%28xenoSephirabox%2C%20function%28item%29%7B%20%25%3E%3Cdiv%20class%3D%22btn-drop-item-image%22%20data-item-id%3D%22%3C%25%3D%20item.item_id%20%25%3E%22%20data-item-kind%3D%22%3C%25%3D%20item.item_kind%20%25%3E%22%3E%3Cimg%20class%3D%22img-drop-item-thumbnail%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fassets%2F%3C%25%3D%20item.folder_name%20%25%3E%2Fm%2F%3C%25%3D%20item.item_id%20%25%3E.jpg%22%3E%3C%25%20if%20%28item.is_low_probability%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-low-probability%22%3E%3C%25%20if%20%28%2Bitem.low_probability%20%3D%3D%3D%202%29%20%7B%20%25%3ESuper%20Rare%21%3C%25%20%7D%20else%20%7B%20%25%3ELucky%20Loot%21%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%29%3B%20%25%3E%0A%09%09%09%3C%2Fdiv%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-drop-item-list%22%3EItems%20not%20on%20the%20list%20may%20also%20drop.%3C%2Fdiv%3E%0A%09%09%09%3C%25%20if%28isXenoSephiraboxSettingVisible%29%20%7B%20%25%3E%0A%09%09%09%09%3Cdiv%20class%3D%22setting-select-reward-wrapper%22%3E%0A%09%09%09%09%09%3Cimg%20class%3D%22btn-setting-select-reward%22%20width%3D%22148%22%20height%3D%2228%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fquest%2Fcommon%2Fxenomilitis%2Fbtn_setting_select_reward.png%22%20alt%3D%22btn_setting_select_reward%22%20%2F%3E%0A%09%09%09%09%3C%2Fdiv%3E%0A%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%3C%2Fdiv%3E%0A%09%3C%25%20%7D%20%25%3E%0A%3C%2Fscript%3E%0A%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-drop-item-detail%22%3E%0A%09%3Cdiv%20class%3D%22prt-drop-item-detail%22%3E%0A%09%09%0A%09%09%3Cdiv%20class%3D%22prt-drop-item-image%22%3E%0A%09%09%09%3Cimg%20class%3D%22img-drop-item-thumbnail%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2Fassets%2F%3C%25%3D%20type%20%25%3E%2Fm%2F%3C%25%3D%20id%20%25%3E.jpg%22%3E%0A%09%09%3C%2Fdiv%3E%0A%09%09%0A%09%09%3Cdiv%20class%3D%22prt-drop-item-name%22%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-drop-item-name%22%3E%3C%25%3D%20name%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%0A%09%09%09%3C%25%20if%20%28%2Bitem_kind%20%3D%3D%3D%201%29%20%7B%20%25%3E%0A%09%09%09%09%3Cdiv%20class%3D%22ico-drop-weapon-kind%20ico-weapon-s%3C%25%3D%20kind%20%25%3E%22%3E%3C%2Fdiv%3E%0A%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%3C%2Fdiv%3E%0A%09%09%0A%09%09%3C%25%20if%20%28%2Bitem_kind%20%3D%3D%3D%201%20%7C%7C%20%2Bitem_kind%20%3D%3D%3D%202%29%20%7B%20%25%3E%0A%09%09%09%3Cdiv%20class%3D%22prt-popup-frame%22%3E%3C%25%20if%20%28%2Bitem_kind%20%3D%3D%3D%202%29%20%7B%20%25%3ECall%3A%20%3C%25%3D%20special_skill.name%20%25%3E%3C%25%20if%20%28_.size%28skill%29%20%3E%200%29%20%7B%20%25%3E%3Cbr%3EAura%3A%20%3C%25%3D%20skill%5B0%5D.name%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%20else%20%7B%20%25%3ECharge%3A%20%3C%25%3D%20special_skill.name%20%25%3E%3C%25%20_.each%28skill%2C%20function%28n%29%7B%20%25%3E%3C%25%20if%20%28_.size%28n%29%20%3E%200%29%20%7B%20%25%3E%3Cbr%3ESkill%3A%20%3C%25%3D%20n.name%20%25%3E%3C%25%20if%20%28%2Bn.masterable_level%20%3E%201%29%20%7B%20%25%3E%3Cspan%20class%3D%22txt-master-level%22%3E%20%28Learn%20at%20lvl%20%3C%25%3D%20n.masterable_level%20%25%3E%29%3C%2Fspan%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20%7D%29%3B%20%25%3E%3C%25%20%7D%20%25%3E%3C%2Fdiv%3E%0A%09%09%0A%09%09%3C%25%20%7D%20else%20%7B%20%25%3E%0A%09%09%09%3Cdiv%20class%3D%22txt-drop-item-comment%22%3E%3C%25%3D%20comment%20%25%3E%3C%2Fdiv%3E%0A%09%09%3C%25%20%7D%20%25%3E%0A%09%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-equipment-detail%22%3E%3Cdiv%20class%3D%22prt-equipment-detail%22%3E%3Cimg%20class%3D%22img-equipment-thumb%3C%25%20if%20%28typeof%20isFamiliar%20%21%3D%3D%20%27undefined%27%20%26%26%20isFamiliar%29%20%7B%20%25%3E%20familiar%3C%25%20%7D%20%25%3E%22%20src%3D%22%3C%25%3D%20image%20%25%3E%22%3E%3Cdiv%20class%3D%22txt-equipment-name%22%3E%3C%25%3D%20name%20%25%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22prt-popup-frame%20txt-equipment-comment%22%3E%3C%25%3D%20comment%20%25%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%2Fscript%3E%0A%0A%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-btn-drop-item-list%22%3E%0A%09%3Cdiv%20class%3D%22btn-drop-item-list%22%20data-quest-id%3D%22%3C%25%3D%20questId%20%25%3E%22%3EDrop%20Items%3C%2Fdiv%3E%0A%3C%2Fscript%3E%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pagination%22%3E%3C%25%20if%20%28last%20%3E%201%29%20%7B%20%25%3E%0A%0A%3Cul%20class%3D%22lis-pagination%22%3E%0A%09%3Cli%20class%3D%22btn-prev-top%22%20disable%3D%22%3C%25%20if%20%28page%20%3C%3D%201%29%20%7B%20%25%3Etrue%3C%25%20%7Delse%7B%20%25%3Efalse%3C%25%20%7D%20%25%3E%22%20page%3D%22%3C%25%3D%20first%20%25%3E%22%3E%3C%2Fli%3E%0A%09%3Cli%20class%3D%22btn-prev%22%20disable%3D%22%3C%25%20if%20%28page%20%3C%3D%201%29%20%7B%20%25%3Etrue%3C%25%20%7Delse%7B%20%25%3Efalse%3C%25%20%7D%20%25%3E%22%20page%3D%22%3C%25%3D%20prev%20%25%3E%22%3E%3C%2Fli%3E%0A%09%3Cli%20class%3D%22btn-forward%22%20%20disable%3D%22%3C%25%20if%20%28page%20%3E%3D%20last%29%20%7B%20%25%3Etrue%3C%25%20%7Delse%7B%20%25%3Efalse%3C%25%20%7D%20%25%3E%22%20page%3D%22%3C%25%3D%20next%20%25%3E%22%3E%3C%2Fli%3E%0A%09%3Cli%20class%3D%22btn-forward-last%22%20disable%3D%22%3C%25%20if%20%28page%20%3E%3D%20last%29%20%7B%20%25%3Etrue%3C%25%20%7Delse%7B%20%25%3Efalse%3C%25%20%7D%20%25%3E%22%20page%3D%22%3C%25%3D%20last%20%25%3E%22%3E%3C%2Fli%3E%0A%3C%2Ful%3E%0A%3Cdiv%20class%3D%22prt-pagination-renewal%22%3E%3C%2Fdiv%3E%0A%3C%25%20%7D%20%25%3E%0A%0A%0A%0A%0A%0A%3C%2Fscript%3E%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pagination-renewal%22%3E%3Cdiv%20class%3D%22prt-slider-mask%22%3E%3C%2Fdiv%3E%0A%0A%3C%25%20if%20%28%21end%29%20var%20end%20%3D%20last%20%25%3E%0A%3C%25%20if%20%28%21lead%29%20var%20lead%20%3D%200%20%25%3E%0A%3C%25%20if%20%28%21slide%29%20var%20slide%20%3D%200%20%25%3E%0A%3C%25%20var%20_slide%20%3D%20slide%20%25%3E%0A%0A%0A%3C%25%20if%28typeof%20reverse%20%21%3D%3D%20%27undefined%27%20%26%26%20reverse%29%20%7B%20%25%3E%0A%3Cdiv%20class%3D%22onm-pagination-renewal%22%3E%0A%09%3C%25%20var%20page_num%20%3D%20end%3B%20%25%3E%0A%09%3C%25%20for%20%28var%20i%20%3D%201%2C%20maxLength%3DMath.ceil%28%28end%20-%20lead%20%2B%20_slide%29%20%2F%205%29%3B%20i%20%3C%3D%20maxLength%3B%20i%2B%2B%29%20%7B%20%25%3E%0A%09%09%3Cul%20class%3D%22lis-pagination-renewal%22%3E%0A%09%09%09%3C%25%20for%20%28var%20j%20%3D%201%3B%20j%20%3C%3D%205%3B%20j%2B%2B%29%20%7B%20%25%3E%0A%09%09%09%09%3C%25%20var%20target%20%3D%20page_num%20%25%3E%0A%09%09%09%09%3C%25%20if%20%28target%20%3E%20lead%20%26%26%20target%20%3E%3D%201%20%26%26%20_slide%20%3C%3D%200%29%20%7B%20%25%3E%0A%09%09%09%09%09%3Cli%20class%3D%22prt-page-number%3C%25%20if%28target%20%21%3D%20page%29%20%7B%20%25%3E%20btn-page-number%3C%25%20%7D%20%25%3E%22%20disable%3D%22%3C%25%20if%28target%20%3D%3D%20page%29%20%7B%20%25%3Etrue%3C%25%20%7D%20else%20%7B%20%25%3Efalse%3C%25%20%7D%20%25%3E%22%20page%3D%22%3C%25%3D%20target%20%25%3E%22%3E%0A%09%09%09%09%09%09%3Cdiv%20class%3D%22txt-page-number%22%3E%3C%25%3D%20target%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3C%2Fli%3E%0A%09%09%09%09%09%3C%25%20page_num--%3B%20%25%3E%0A%09%09%09%09%3C%25%20%7D%20else%20if%20%28%28j%20%3C%3D%205%20%26%26%20end%20%3E%205%29%20%7C%7C%20%28_slide%20%3E%200%20%26%26%20end%20%3E%205%29%29%20%7B%20%25%3E%0A%09%09%09%09%09%3Cli%20class%3D%22prt-page-number%20hide%22%20disable%3D%22false%22%3E%0A%09%09%09%09%09%09%3Cdiv%20class%3D%22txt-page-number%22%3E%3C%25%3D%20target%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3C%2Fli%3E%0A%09%09%09%09%09%3C%25%20_slide%20-%3D%201%3B%20%25%3E%0A%09%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%3C%2Ful%3E%0A%09%3C%25%20%7D%20%25%3E%0A%3C%2Fdiv%3E%0A%3Cul%20class%3D%22onm-pagination-direction-max%22%3E%0A%09%3Cli%20%0A%09%09class%3D%22lis-direction-max-prev%20btn-page-number%22%20%0A%09%09disable%3D%22%3C%25%3D%20%2Bpage%20%3D%3D%20last%20%25%3E%22%20%0A%09%09page%3D%22%3C%25%20if%28end%20%3D%3D%20last%29%20%7B%20%25%3E%3C%25%3D%20end%20%25%3E%3C%25%20%7D%20else%20%7B%20%25%3E%3C%25%3D%20end%2B1%20%25%3E%3C%25%20%7D%20%25%3E%22%3E%0A%09%3Cli%20%0A%09%09class%3D%22lis-direction-max-next%20btn-page-number%22%20%0A%09%09disable%3D%22%3C%25%3D%20%2Bpage%20%3D%3D%201%20%25%3E%22%20%0A%09%09page%3D%22%3C%25%3D%20lead%2B1%20%25%3E%22%3E%0A%3C%2Ful%3E%0A%0A%3C%25%20%7D%20else%20%7B%20%25%3E%0A%3Cdiv%20class%3D%22onm-pagination-renewal%22%3E%0A%09%3C%25%20var%20page_num%20%3D%201%3B%20%25%3E%0A%09%3C%25%20for%20%28var%20i%20%3D%201%2C%20maxLength%3DMath.ceil%28%28end%20-%20lead%20%2B%20_slide%29%20%2F%205%29%3B%20i%20%3C%3D%20maxLength%3B%20i%2B%2B%29%20%7B%20%25%3E%0A%09%09%3Cul%20class%3D%22lis-pagination-renewal%22%3E%0A%09%09%09%3C%25%20for%20%28var%20j%20%3D%201%3B%20j%20%3C%3D%205%3B%20j%2B%2B%29%20%7B%20%25%3E%0A%09%09%09%09%3C%25%20var%20target%20%3D%20lead%20%2B%20page_num%20%25%3E%0A%09%09%09%09%3C%25%20if%20%28target%20%3C%3D%20end%20%26%26%20_slide%20%3C%3D%200%29%20%7B%20%25%3E%0A%09%09%09%09%09%3Cli%20class%3D%22prt-page-number%3C%25%20if%28target%20%21%3D%20page%29%20%7B%20%25%3E%20btn-page-number%3C%25%20%7D%20%25%3E%22%20disable%3D%22%3C%25%20if%28target%20%3D%3D%20page%29%20%7B%20%25%3Etrue%3C%25%20%7D%20else%20%7B%20%25%3Efalse%3C%25%20%7D%20%25%3E%22%20page%3D%22%3C%25%3D%20target%20%25%3E%22%3E%0A%09%09%09%09%09%09%3Cdiv%20class%3D%22txt-page-number%22%3E%3C%25%3D%20target%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3C%2Fli%3E%0A%09%09%09%09%09%3C%25%20page_num%2B%2B%3B%20%25%3E%0A%0A%09%09%09%09%3C%25%20%7D%20else%20if%20%28%28j%20%3C%3D%205%20%26%26%20end%20%3E%205%29%20%7C%7C%20%28_slide%20%3E%200%20%26%26%20end%20%3E%205%29%29%20%7B%20%25%3E%0A%09%09%09%09%09%3Cli%20class%3D%22prt-page-number%20hide%22%20disable%3D%22false%22%3E%0A%09%09%09%09%09%09%3Cdiv%20class%3D%22txt-page-number%22%3E%3C%25%3D%20target%20%25%3E%3C%2Fdiv%3E%0A%09%09%09%09%09%3C%2Fli%3E%0A%09%09%09%09%09%3C%25%20_slide%20-%3D%201%3B%20%25%3E%0A%09%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%09%3C%25%20%7D%20%25%3E%0A%09%09%3C%2Ful%3E%0A%09%3C%25%20%7D%20%25%3E%0A%3C%2Fdiv%3E%0A%3Cul%20class%3D%22onm-pagination-direction-max%22%3E%0A%09%3Cli%20%0A%09%09class%3D%22lis-direction-max-prev%20btn-page-number%22%20%0A%09%09disable%3D%22%3C%25%3D%20%2Bpage%20%3D%3D%201%20%25%3E%22%20%0A%09%09page%3D%22%3C%25%3D%20lead%2B1%20%25%3E%22%3E%0A%09%3Cli%20%0A%09%09class%3D%22lis-direction-max-next%20btn-page-number%22%20%0A%09%09disable%3D%22%3C%25%3D%20%2Bpage%20%3D%3D%20last%20%25%3E%22%20%0A%09%09page%3D%22%3C%25%20if%28end%20%3D%3D%20last%29%20%7B%20%25%3E%3C%25%3D%20end%20%25%3E%3C%25%20%7D%20else%20%7B%20%25%3E%3C%25%3D%20end%2B1%20%25%3E%3C%25%20%7D%20%25%3E%22%3E%0A%3C%2Ful%3E%0A%3C%25%20%7D%20%25%3E%0A%0A%3C%2Fscript%3E%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pagination-text%22%3E%3C%25%20if%20%28last%20%3E%200%29%20%7B%20%25%3E%0A%09%3Cdiv%20class%3D%22txt-total-paging%22%3E%3C%25%3D%20page%20%25%3E%2F%3C%25%3D%20last%20%25%3E%3C%2Fdiv%3E%0A%3C%25%20%7D%20%25%3E%0A%3C%2Fscript%3E%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-gacha-ticket-exchange%22%3E%3C%25%20if%20%28typeof%20ticketImage%20%21%3D%3D%20%27undefined%27%20%26%26%20%21%21ticketImage%29%20%7B%20%25%3E%3Cdiv%20class%3D%22prt-ticket-image%22%3E%3Cimg%20class%3D%22img-ticket%22%20src%3D%22https%3A%2F%2Fprd-game-a-granbluefantasy.akamaized.net%2Fassets_en%2Fimg%2Fsp%2F%3C%25%3D%20ticketImage%20%25%3E%22%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%3D%20message_1%20%25%3E%3C%25%20if%20%28limit%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-attention%22%3E%3C%25%3D%20limit%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%3C%25%3D%20message_2%20%25%3E%3C%2Fscript%3E%0A%3Cscript%20type%3D%22text%2Ftemplate%22%20id%3D%22tpl-pop-step-campaign-remind%22%3E%3C%25%20if%28is_exchange_equipment%29%20%7B%20%25%3EYou%20have%20unclaimed%20items%20from%20the%20%3C%25%3D%20campaignName%20%25%3E.%3Cbr%3E%3C%25%20if%28is_over_limit%29%20%7B%20%25%3EHead%20to%20the%20event%20screen%20to%20pick%20them%20up.%3C%25%20%7D%20else%20%7B%20%25%3EPlease%20pick%20them%20up%20before%20they%20expire.%3C%25%20%7D%20%25%3E%3C%25%20%7D%20else%20%7B%20%25%3EYou%20still%20have%20draws%20available%20%3Cbr%3Ein%20the%20%3C%25%3D%20gachaName%20%25%3E.%3Cbr%3E%3C%25%20if%28is_over_limit%29%20%7B%20%25%3EHead%20to%20the%20event%20screen%20to%20use%20them.%3C%25%20%7D%20else%20%7B%20%25%3EPlease%20use%20them%20before%20they%20expire.%3C%25%20%7D%20%25%3E%3C%25%20%7D%20%25%3E%3C%25%20if%28%21is_over_limit%29%20%7B%20%25%3E%3Cdiv%20class%3D%22txt-limit%22%3EAvailable%20Until%3Cbr%3E%3C%25%3D%20limit%20%25%3E%3C%2Fdiv%3E%3C%25%20%7D%20%25%3E%0A%3C%2Fscript%3E%0A%0A",
+ "display_list": {
+  "79_10": {
+   "id": 16031896,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "79",
+   "registration_number": 0,
+   "created_at": "1776177928",
+   "updated_at": "1776177928",
+   "deleted_at": "0",
+   "image": "79",
+   "seq_id": "100950",
+   "name": "Primeval Horn",
+   "name_en": "Primeval Horn",
+   "comment": "One of Bahamut's horns. It's brimming with chaotic power.",
+   "comment_en": "One of Bahamut's horns. It's brimming with chaotic power.",
+   "location_id": "",
+   "rarity": "4",
+   "category_type": [
+    "0"
+   ],
+   "evo_comment": "Get from Wings of Terror (Impossible).",
+   "evo_comment_en": "Get from Wings of Terror (Impossible).",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "23956"
+  },
+  "215_10": {
+   "id": 16031893,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "215",
+   "registration_number": 0,
+   "created_at": "1776177923",
+   "updated_at": "1776177923",
+   "deleted_at": "0",
+   "image": "215",
+   "seq_id": "800032",
+   "name": "Eternity Sand",
+   "name_en": "Eternity Sand",
+   "comment": "The pure white sand contained within this vessel is a paragon of time unending. Freed from the shackles of temporality, the granules continue to shift back and forth for eternity.",
+   "comment_en": "The pure white sand contained within this vessel is a paragon of time unending. Freed from the shackles of temporality, the granules continue to shift back and forth for eternity.",
+   "location_id": "",
+   "rarity": "4",
+   "category_type": [
+    "6"
+   ],
+   "evo_comment": "",
+   "evo_comment_en": "",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "30"
+  },
+  "534_10": {
+   "id": 16031892,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "534",
+   "registration_number": 0,
+   "created_at": "1776177918",
+   "updated_at": "1776177918",
+   "deleted_at": "0",
+   "image": "534",
+   "seq_id": "110854",
+   "name": "Hollow Key",
+   "name_en": "Hollow Key",
+   "comment": "This mysterious key is believed to be able to interfere with events both past and future.",
+   "comment_en": "This mysterious key is believed to be able to interfere with events both past and future.",
+   "location_id": "",
+   "rarity": "4",
+   "category_type": [
+    "0"
+   ],
+   "evo_comment": "Get from Omen of the Broken Skies.",
+   "evo_comment_en": "Get from Omen of the Broken Skies.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "42982"
+  },
+  "572_10": {
+   "id": 15989023,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "572",
+   "registration_number": 0,
+   "created_at": "1775340984",
+   "updated_at": "1775340984",
+   "deleted_at": "0",
+   "image": "572",
+   "seq_id": "110888",
+   "name": "Ultimate Memory",
+   "name_en": "Ultimate Memory",
+   "comment": "A mysterious object said to hold vast stores of knowledge, of which only a fraction has been deciphered so far.",
+   "comment_en": "A mysterious object said to hold vast stores of knowledge, of which only a fraction has been deciphered so far.",
+   "location_id": "",
+   "rarity": "4",
+   "category_type": [
+    "0"
+   ],
+   "evo_comment": "Get from Rage of Super Ultimate Bahamut.",
+   "evo_comment_en": "Get from Rage of Super Ultimate Bahamut.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "15"
+  },
+  "585_10": {
+   "id": 16497888,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "585",
+   "registration_number": 0,
+   "created_at": "1793936257",
+   "updated_at": "1793936257",
+   "deleted_at": "0",
+   "image": "585",
+   "seq_id": "110889",
+   "name": "Automagod Plating",
+   "name_en": "Automagod Plating",
+   "comment": "Plating that has peeled off of an automagod. The nanomachines that comprise it contain vast amounts of information.",
+   "comment_en": "Plating that has peeled off of an automagod. The nanomachines that comprise it contain vast amounts of information.",
+   "location_id": "",
+   "rarity": "4",
+   "category_type": [
+    "0"
+   ],
+   "evo_comment": "Get from Diaspora (Impossible).",
+   "evo_comment_en": "Get from Diaspora (Impossible).",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "656"
+  },
+  "588_10": {
+   "id": 16418550,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "588",
+   "registration_number": 0,
+   "created_at": "1790621342",
+   "updated_at": "1790621342",
+   "deleted_at": "0",
+   "image": "588",
+   "seq_id": "110892",
+   "name": "Abominable Reminder",
+   "name_en": "Abominable Reminder",
+   "comment": "A stone fragment engraved with the emblem of Agastia. Traces of Wardant's supernatural energy radiate from it.",
+   "comment_en": "A stone fragment engraved with the emblem of Agastia. Traces of Wardant's supernatural energy radiate from it.",
+   "location_id": "",
+   "rarity": "4",
+   "category_type": [
+    "0"
+   ],
+   "evo_comment": "Get from Agastia (Impossible).",
+   "evo_comment_en": "Get from Agastia (Impossible).",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "31"
+  },
+  "592_10": {
+   "id": 15494197,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "592",
+   "registration_number": 0,
+   "created_at": "1759803343",
+   "updated_at": "1759803343",
+   "deleted_at": "0",
+   "image": "592",
+   "seq_id": "110895",
+   "name": "Provenance Crystal",
+   "name_en": "Provenance Crystal",
+   "comment": "Vermillion,\u00a0Azure, Gold, Emerald, White, and Black\u2014the six wedges act in equilibrium to form the pillars of the world.",
+   "comment_en": "Vermillion,\u00a0Azure, Gold, Emerald, White, and Black\u2014the six wedges act in equilibrium to form the pillars of the world.",
+   "location_id": "",
+   "rarity": "4",
+   "category_type": [
+    "0"
+   ],
+   "evo_comment": "Get from Hexachromatic Hierarch.",
+   "evo_comment_en": "Get from Hexachromatic Hierarch.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "381"
+  },
+  "593_10": {
+   "id": 15494202,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "593",
+   "registration_number": 0,
+   "created_at": "1759803377",
+   "updated_at": "1759803377",
+   "deleted_at": "0",
+   "image": "593",
+   "seq_id": "110896",
+   "name": "Apocalyptic Black Feather",
+   "name_en": "Apocalyptic Black Feather",
+   "comment": "A dreadful yet gorgeous feather containing tremendous power, shed by Lucilius.",
+   "comment_en": "A dreadful yet gorgeous feather containing tremendous power, shed by Lucilius.",
+   "location_id": "",
+   "rarity": "4",
+   "category_type": [
+    "0"
+   ],
+   "evo_comment": "Get from Dark Rapture Zero.",
+   "evo_comment_en": "Get from Dark Rapture Zero.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "47"
+  },
+  "615_10": {
+   "id": 16474372,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "615",
+   "registration_number": 0,
+   "created_at": "1792558045",
+   "updated_at": "1792558045",
+   "deleted_at": "0",
+   "image": "615",
+   "seq_id": "110894",
+   "name": "Manual of Esoteric Mastery",
+   "name_en": "Manual of Esoteric Mastery",
+   "comment": "A manual written by a witch said to have mastered every spell. It contains esoteric wisdom for skyfarers who would dare to venture into the vast unknown.",
+   "comment_en": "A manual written by a witch said to have mastered every spell. It contains esoteric wisdom for skyfarers who would dare to venture into the vast unknown.",
+   "location_id": "",
+   "rarity": "3",
+   "category_type": [
+    "0"
+   ],
+   "evo_comment": "Get from Esoteric Mastery Trial.",
+   "evo_comment_en": "Get from Esoteric Mastery Trial.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "5"
+  },
+  "616_10": {
+   "id": 16474371,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "616",
+   "registration_number": 0,
+   "created_at": "1792558041",
+   "updated_at": "1792558041",
+   "deleted_at": "0",
+   "image": "616",
+   "seq_id": "110894",
+   "name": "Tome of Esoteric Secrets",
+   "name_en": "Tome of Esoteric Secrets",
+   "comment": "A tome written by a witch said to have mastered every spell. It contains esoteric wisdom for skyfarers who would dare to shape the future.",
+   "comment_en": "A tome written by a witch said to have mastered every spell. It contains esoteric wisdom for skyfarers who would dare to shape the future.",
+   "location_id": "",
+   "rarity": "4",
+   "category_type": [
+    "0"
+   ],
+   "evo_comment": "Get from Esoteric Mastery Trial.",
+   "evo_comment_en": "Get from Esoteric Mastery Trial.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "15"
+  },
+  "10422_10": {
+   "id": 16538500,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "10422",
+   "registration_number": 0,
+   "created_at": "1796011711",
+   "updated_at": "1796011711",
+   "deleted_at": "0",
+   "image": "10422",
+   "seq_id": "301070",
+   "name": "Electrifying Grape Cider",
+   "name_en": "Electrifying Grape Cider",
+   "comment": "A locally produced cider made from the grapes of Levin and natural hot spring water. A refreshing drink for after a nice soak in the bath or for taking home as a souvenir.",
+   "comment_en": "A locally produced cider made from the grapes of Levin and natural hot spring water. A refreshing drink for after a nice soak in the bath or for taking home as a souvenir.",
+   "location_id": "",
+   "rarity": "3",
+   "category_type": [
+    "4"
+   ],
+   "evo_comment": "Get by playing the side story A Sweltering Eternal Getaway.",
+   "evo_comment_en": "Get by playing the side story A Sweltering Eternal Getaway.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "3"
+  },
+  "10684_10": {
+   "id": 16538686,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "10684",
+   "registration_number": 0,
+   "created_at": "1796019330",
+   "updated_at": "1796019330",
+   "deleted_at": "0",
+   "image": "10684",
+   "seq_id": "301650",
+   "name": "Demonblighted Fang",
+   "name_en": "Demonblighted Fang",
+   "comment": "A monster's fang marred with irregular cracks. Befoulment has steeped it in a sinister aura, preserving its form against the ravages of time.",
+   "comment_en": "A monster's fang marred with irregular cracks. Befoulment has steeped it in a sinister aura, preserving its form against the ravages of time.",
+   "location_id": "",
+   "rarity": "3",
+   "category_type": [
+    "4"
+   ],
+   "evo_comment": "Get by playing the following event quests.<br><br><ul class='yellow-list'><li>\u2022 Demonbound Fang (Very Hard Raid)</li><li>\u2022 Demonbound Direfang (Nightmare)</li></ul>",
+   "evo_comment_en": "Get by playing the following event quests.<br><br><ul class='yellow-list'><li>\u2022 Demonbound Fang (Very Hard Raid)</li><li>\u2022 Demonbound Direfang (Nightmare)</li></ul>",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "2026/11/28 17:00:00",
+   "check_enemy_attributes": "",
+   "number": "236"
+  },
+  "25090_10": {
+   "id": 16442967,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "25090",
+   "registration_number": 100,
+   "created_at": "1791474766",
+   "updated_at": "1791474766",
+   "deleted_at": "0",
+   "image": "25090",
+   "seq_id": "230800",
+   "name": "Belief in Justice",
+   "name_en": "Belief in Justice",
+   "comment": "The impartial scales watch over all actions in silence. Their condemnations are not punishments, but rather prayers for fairness to rule this world.",
+   "comment_en": "The impartial scales watch over all actions in silence. Their condemnations are not punishments, but rather prayers for fairness to rule this world.",
+   "location_id": "",
+   "rarity": "3",
+   "category_type": [
+    "8"
+   ],
+   "evo_comment": "Get from Evoking Solomonis.",
+   "evo_comment_en": "Get from Evoking Solomonis.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "20"
+  },
+  "25091_10": {
+   "id": 16442968,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "25091",
+   "registration_number": 100,
+   "created_at": "1791474771",
+   "updated_at": "1791474771",
+   "deleted_at": "0",
+   "image": "25091",
+   "seq_id": "230800",
+   "name": "Belief in The Hanged Man",
+   "name_en": "Belief in The Hanged Man",
+   "comment": "The man suspended upside-down watches all truths in silence with his inverted gaze. His forfeiture is not defeat, but rather a prayer that he may see this world clearly.",
+   "comment_en": "The man suspended upside-down watches all truths in silence with his inverted gaze. His forfeiture is not defeat, but rather a prayer that he may see this world clearly.",
+   "location_id": "",
+   "rarity": "3",
+   "category_type": [
+    "8"
+   ],
+   "evo_comment": "Get from Evoking Solomonis.",
+   "evo_comment_en": "Get from Evoking Solomonis.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "28"
+  },
+  "25092_10": {
+   "id": 16442970,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "25092",
+   "registration_number": 100,
+   "created_at": "1791474780",
+   "updated_at": "1791474780",
+   "deleted_at": "0",
+   "image": "25092",
+   "seq_id": "230800",
+   "name": "Belief in Death",
+   "name_en": "Belief in Death",
+   "comment": "The dual blades of oblivion cut down all denials in silence. The ruination they render is not the end of hope, but rather a prayer that they will reach a world that affirms them completely.",
+   "comment_en": "The dual blades of oblivion cut down all denials in silence. The ruination they render is not the end of hope, but rather a prayer that they will reach a world that affirms them completely.",
+   "location_id": "",
+   "rarity": "3",
+   "category_type": [
+    "8"
+   ],
+   "evo_comment": "Get from Evoking Solomonis.",
+   "evo_comment_en": "Get from Evoking Solomonis.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "4"
+  },
+  "25093_10": {
+   "id": 16442971,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "25093",
+   "registration_number": 200,
+   "created_at": "1791474787",
+   "updated_at": "1791474787",
+   "deleted_at": "0",
+   "image": "25093",
+   "seq_id": "230800",
+   "name": "Belief in Temperance",
+   "name_en": "Belief in Temperance",
+   "comment": "The liquid flowing between two chalices calms all disturbances in silence. Its temperance is not domination, but rather a prayer for this world's continued survival.",
+   "comment_en": "The liquid flowing between two chalices calms all disturbances in silence. Its temperance is not domination, but rather a prayer for this world's continued survival.",
+   "location_id": "",
+   "rarity": "3",
+   "category_type": [
+    "8"
+   ],
+   "evo_comment": "Get from Evoking Solomonis.",
+   "evo_comment_en": "Get from Evoking Solomonis.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": 0
+  },
+  "25094_10": {
+   "id": 16442966,
+   "user_id": "29690683",
+   "item_kind_id": "10",
+   "item_id": "25094",
+   "registration_number": 200,
+   "created_at": "1791474760",
+   "updated_at": "1791474760",
+   "deleted_at": "0",
+   "image": "25094",
+   "seq_id": "230800",
+   "name": "Belief in The Devil",
+   "name_en": "Belief in The Devil",
+   "comment": "\tThe blinding power born of demonic origins ensnares all desires in silence. Its rapacity is not corruption, but rather a prayer that it will reach a world that does not bind it down.",
+   "comment_en": "\tThe blinding power born of demonic origins ensnares all desires in silence. Its rapacity is not corruption, but rather a prayer that it will reach a world that does not bind it down.",
+   "location_id": "",
+   "rarity": "3",
+   "category_type": [
+    "8"
+   ],
+   "evo_comment": "Get from Evoking Solomonis.",
+   "evo_comment_en": "Get from Evoking Solomonis.",
+   "open_week": "",
+   "sell_flag": "",
+   "price": "",
+   "disable": "",
+   "range": "",
+   "article_kind": "",
+   "amount": "",
+   "unique_article_id": "",
+   "unit": "",
+   "unit_en": "",
+   "start_date": "",
+   "check_enemy_attributes": "",
+   "number": "57"
+  }
+ }
+}

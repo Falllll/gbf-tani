@@ -40,10 +40,11 @@ def button_bookmark():
     """Klik tombol bookmark kalau ada. Return True kalau diklik."""
     browser = context.browser()
     if browser is not None:
-        # --- background (CDP): bookmark bar tidak kelihatan → buka bookmark_url ---
-        log("🔖 Buka bookmark_url...")
+        # --- background (CDP): bookmark bar tidak kelihatan → balik lewat reload / riwayat tab ---
+        log("🔖 Balik ke halaman bookmark...")
         wait_before_click()
-        browser.open_bookmark()
+        if not _cdp_bookmark(browser):
+            return False
         time.sleep(2)
         return True
     return _click_if_visible(assets.BTN_BOOKMARK, "🔖 Tombol bookmark ditemukan, klik untuk balik ke bookmark...", wait=2)
@@ -56,11 +57,23 @@ def button_bookmark():
 def click_bookmark():
     browser = context.browser()
     if browser is not None:
-        # --- background (CDP): buka bookmark_url, pengganti klik bookmark R ---
+        # --- background (CDP): pengganti klik bookmark R, tanpa masukin link ---
         wait_before_click()
-        browser.open_bookmark()
-        return True
+        return _cdp_bookmark(browser)
     return click_image(assets.BTN_BOOKMARK, threshold=0.7)
+
+
+_MISSING_BOOKMARK_WAIT = 10  # detik nunggu sebelum coba lagi kalau halaman bookmark ga ada di riwayat tab
+
+
+def _cdp_bookmark(browser):
+    """Panggil browser.open_bookmark(); kalau halaman bookmark ga ada di riwayat tab, kasih tau pemain lalu tunggu."""
+    if browser.open_bookmark():
+        return True
+    log(f"⚠️ Halaman bookmark ga ada di riwayat tab ini. Buka sendiri sekali: {browser.bookmark_url} "
+        f"(bot ga masukin link sendiri). Coba lagi {_MISSING_BOOKMARK_WAIT} detik lagi...")
+    time.sleep(_MISSING_BOOKMARK_WAIT)
+    return False
 
 
 def click_back(threshold=0.5):

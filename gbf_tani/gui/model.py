@@ -15,11 +15,13 @@ from dataclasses import dataclass, field
 ASSIST_URL = "https://game.granbluefantasy.jp/#quest/assist"
 FATE_URL = "https://game.granbluefantasy.jp/#quest/fate"
 MAX_ACCOUNTS = 8
+AUTO_THRESHOLD = 0.5                     # bawaan batas cocok tombol Auto
+AUTO_RANGE = (0.2, 0.9)
 
 # Key yang diatur form, urut seperti config.example.json (dipisah baris kosong per grup)
 KEY_GROUPS = (
     ("mode", "raid_id", "skyscope"),
-    ("full_auto", "fast_refresh", "revive_finder"),
+    ("full_auto", "fast_refresh", "revive_finder", "auto_threshold"),
     ("accounts", "background", "bookmark_url"),
     ("timer", "timer_seconds", "humanizer"),
 )
@@ -71,6 +73,7 @@ class FormState:
     full_auto: bool = True
     fast_refresh: bool = False
     revive_finder: bool = True
+    auto_threshold: float = AUTO_THRESHOLD   # batas cocok tombol Auto (turunkan kalau "auto tidak ditemukan")
     timer: bool = False
     timer_hours: float = 1.0
     humanizer: bool = True
@@ -131,6 +134,9 @@ def state_from_config(cfg, raids=None):
     for key in ("full_auto", "fast_refresh", "revive_finder", "timer", "humanizer"):
         if isinstance(cfg.get(key), bool):
             setattr(state, key, cfg[key])
+    value = cfg.get("auto_threshold")
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        state.auto_threshold = float(value)
     seconds = _seconds(cfg.get("timer_seconds"))
     if seconds and seconds > 0:
         state.timer_hours = round(seconds / 3600, 4)
@@ -206,6 +212,9 @@ def validate(state, raids):
                     errors.append(f"Account {i}: raid {rid} is not in data.json.")
                 if not isinstance(runs, int) or runs < 1:
                     errors.append(f"Account {i}: runs must be 1 or more.")
+    low, high = AUTO_RANGE
+    if not (isinstance(state.auto_threshold, (int, float)) and low <= state.auto_threshold <= high):
+        errors.append(f"Auto button match must be a number {low}–{high} (default {AUTO_THRESHOLD}).")
     if state.timer and not (state.timer_hours and state.timer_hours > 0):
         errors.append("Timer must be more than 0 hours.")
     return errors
@@ -240,6 +249,7 @@ def config_from_state(state):
         "full_auto": state.full_auto,
         "fast_refresh": state.fast_refresh,
         "revive_finder": state.revive_finder,
+        "auto_threshold": state.auto_threshold,
         "accounts": accounts,
         "background": state.background,
         "bookmark_url": _single_or_list(state.urls[:count]),
@@ -249,6 +259,8 @@ def config_from_state(state):
     }
     if not cfg["skyscope"]:
         del cfg["skyscope"]
+    if cfg["auto_threshold"] == AUTO_THRESHOLD:  # bawaan → tidak perlu ditulis
+        del cfg["auto_threshold"]
     cfg.update(state.extra)
     return cfg
 

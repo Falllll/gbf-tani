@@ -10,3 +10,4 @@ dist/
 profiles/
 gui_settings.json
 fate_manual/
+debug/

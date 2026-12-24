@@ -1,0 +1,238 @@
+[
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10340101,
+    "title": "Pay the man",
+    "text": "Pay 200 Sephira coins.<br>Obtain a dubious concoction.",
+    "is_disabled": true,
+    "is_quest_check": false,
+    "turn": 1
+   },
+   {
+    "choice_id": 10340102,
+    "title": "Fight the man",
+    "text": "Obtain a guidebook effect and a dubious concoction upon defeating the man.",
+    "is_disabled": false,
+    "is_quest_check": true,
+    "turn": null
+   }
+  ],
+  "warp_node_id": null
+ },
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10140101,
+    "title": "Drink the red medicine",
+    "text": "80%: Gain a random guidebook effect.<br>20%: Suffer a side effect.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": 1
+   },
+   {
+    "choice_id": 10140102,
+    "title": "Drink the blue medicine",
+    "text": "80%: Gain a random guidebook effect.<br>20%: Suffer a side effect.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": 1
+   },
+   {
+    "choice_id": 10140103,
+    "title": "Drink the green medicine",
+    "text": "80%: Gain a random guidebook effect.<br>20%: Suffer a side effect.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": 1
+   },
+   {
+    "choice_id": 10140104,
+    "title": "Leave",
+    "text": "Return to the expedition.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   }
+  ],
+  "warp_node_id": null
+ },
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10140110,
+    "title": "Drink the green medicine",
+    "text": "50%: Gain a random guidebook effect.<br>50%: Suffer a side effect.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   },
+   {
+    "choice_id": 10140104,
+    "title": "Leave",
+    "text": "Return to the expedition.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   }
+  ],
+  "warp_node_id": null
+ },
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10020101,
+    "title": "Mine",
+    "text": "90%: Gain 30 Sephira coins<br>10%: The monsters notice, causing you to flee.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": 1
+   }
+  ],
+  "warp_node_id": null
+ },
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10020102,
+    "title": "Keep mining",
+    "text": "75%: Obtain 60 Sephira coins<br>25%: Lose 30 Sephira coins.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   },
+   {
+    "choice_id": 10020105,
+    "title": "Stop",
+    "text": "Stop mining and return to the expedition.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   }
+  ],
+  "warp_node_id": null
+ },
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10020103,
+    "title": "Keep mining",
+    "text": "40%: Obtain 150 Sephira coins<br>60%: Lose 90 Sephira coins.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   },
+   {
+    "choice_id": 10020106,
+    "title": "Stop",
+    "text": "Give up on the remaining ore and return to the expedition.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   }
+  ],
+  "warp_node_id": null
+ },
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10230101,
+    "title": "Fight",
+    "text": "Gain a guidebook effect upon defeating the submerged opponent.",
+    "is_disabled": false,
+    "is_quest_check": true,
+    "turn": null
+   },
+   {
+    "choice_id": 10230102,
+    "title": "Turn back",
+    "text": "Safely return to shore.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   }
+  ],
+  "warp_node_id": null
+ },
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10200101,
+    "title": "Buy a scroll",
+    "text": "Pay 100 Sephira coins.<br>Unseal a weapon.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": 1
+   },
+   {
+    "choice_id": 10200102,
+    "title": "Buy a scroll",
+    "text": "Pay 150 Sephira coins.<br>Choose an ally to add to your party.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": 1
+   },
+   {
+    "choice_id": 1,
+    "title": "Leave",
+    "text": "Return to the expedition.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   }
+  ],
+  "warp_node_id": null
+ },
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10200103,
+    "title": "Buy a scroll",
+    "text": "Pay 100 Sephira coins.<br>Unseal a weapon.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   },
+   {
+    "choice_id": 1,
+    "title": "Leave",
+    "text": "Return to the expedition.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   }
+  ],
+  "warp_node_id": null
+ },
+ {
+  "scenario_type": 2,
+  "choice_ids": [
+   {
+    "choice_id": 10430101,
+    "title": "Fight",
+    "text": "Fight the Ruby Turtles.",
+    "is_disabled": false,
+    "is_quest_check": true,
+    "turn": null
+   },
+   {
+    "choice_id": 1,
+    "title": "Leave",
+    "text": "Return to the expedition.",
+    "is_disabled": false,
+    "is_quest_check": false,
+    "turn": null
+   }
+  ],
+  "warp_node_id": null
+ }
+]

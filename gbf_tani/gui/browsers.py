@@ -15,7 +15,6 @@ import os
 import re
 import subprocess
 import urllib.error
-import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 
@@ -227,18 +226,6 @@ def tab_status(port, timeout=0.6):
     if any(t.get("type") == "page" and GAME_HOST in t.get("url", "") for t in tabs):
         return "game"
     return "open"
-
-
-def open_tab(port, url):
-    """Buka url di tab baru browser yang sudah jalan (Chrome baru minta method PUT)."""
-    target = f"http://127.0.0.1:{port}/json/new?{urllib.parse.quote(url, safe=':/#?&=%')}"
-    for method in ("PUT", "GET"):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(target, method=method), timeout=3):
-                return True
-        except (urllib.error.URLError, OSError):
-            continue
-    return False
 
 
 def launch(choice, index, url):
