@@ -183,6 +183,7 @@ Rules for the bot windows:
     "full_auto": true,
     "fast_refresh": false,
     "revive_finder": true,
+    "hp_priority": "any",
 
     "accounts": 1,
     "background": false,
@@ -202,6 +203,7 @@ Rules for the bot windows:
 | Battle | `full_auto` | `true` / `false` | `true` = full auto, `false` = run the steps in `manual.json` (start from `example.json`)                                                                                                   |
 | Battle | `fast_refresh` | `true` / `false` | Full auto only. `true` = press back 0.5–1 s after pressing auto, without waiting for the attack button to disappear (faster for setups with long skill animations). Ignored in manual mode |
 | Battle | `revive_finder` | `true` / `false` | Full auto only, optional (default `true`). `false` = on party wipe in a finder raid, leave and go back to `R` instead of reviving. Solo always revives |
+| Battle | `hp_priority` | `"any"` / `"most"` / `"least"` | Finder raids only, optional (default `"any"`). `"most"` / `"least"` = join the raid on screen with the most / least HP left (see [Raid HP priority](#raid-hp-priority)) |
 | Accounts | `accounts` | number or list | How many accounts to run: `3` = accounts 1, 2 and 3. Background mode only: a list of account numbers runs just those, e.g. `[3]` or `[1, 3]` (see [Multiple accounts](#multiple-accounts) and [Background mode](#background-mode-background-true)) |
 | Accounts | `background` | `true` / `false` | `true` = control the browsers through DevTools so you can keep using your mouse and screen (see [Background mode](#background-mode-background-true)), `false` = control the real mouse and screen |
 | Accounts | `bookmark_url` | URL or list | Background mode only: replaces the `R` bookmark. The URL of the page `R` would open, one per account (`["url1", "url2"]`); if the list is shorter than `accounts`, the remaining accounts use the last one |
@@ -309,6 +311,18 @@ searched in the active slot, like before.
 When the raid is not found, the bot also checks where it is: on the **Recent** tab → press
 **Finder**; a popup covers the page (e.g. an item next to **Back** got pressed) → **Reload**. A raid half hidden by the
 bottom bar is only clicked on its visible part.
+
+### Raid HP priority
+
+`"hp_priority"` (GUI: **Battle** → **Raid HP priority**) picks which raid to join when the Finder
+list shows more than one. It works in Raid & Quest and Skyscope, with background mode on or off.
+
+- `"any"` (**Any**): the raid whose picture matches best, whatever its HP.
+- `"most"` (**Most HP**) / `"least"` (**Least HP**): the bot reads the red HP bar of every raid on
+  screen and joins the one with the most / least HP left. Same HP → the top one.
+
+Only raids visible on screen are compared, the bot does not scroll the list. If no HP bar can be
+read, it picks like `"any"`.
 
 ### Skyscope (`"mode": "skyscope"`)
 
@@ -451,6 +465,7 @@ Only the keys that matter are shown; keep the rest of `config.json` as it is.
 | Use my own skill rotation | `"full_auto": false` and put the steps in `manual.json` (copy `example.json`) — or use the step editor in the GUI |
 | Skip long skill animations | `"full_auto": true`, `"fast_refresh": true` |
 | Leave finder raids on party wipe (no revive) | `"revive_finder": false` |
+| Join the raid with the most HP left first | `"hp_priority": "most"` |
 | Clear Fate Episodes | `"mode": "fate"` — mouse mode: `R` = `#quest/fate` |
 | Farm raid A ×20 then raid B ×10, then stop | `"mode": "skyscope"` + `"skyscope"` queue |
 | Run 2 accounts on different raids | `"accounts": 2`, `"raid_id": [118, 119]` |
@@ -513,6 +528,7 @@ gbf-tani/
         ├── navigator.py     # check_tab: detects the page (finder / solo / battle) and routes
         ├── finder.py        # find & join a raid
         ├── finder_page.py   # back to a clean Finder tab: Recent → Finder, popup → reload
+        ├── raid_hp.py       # pick the raid row by HP bar (most / least HP)
         ├── finder_filter.py # put the raid in a Finder slot (Settings) and make it active
         ├── battle.py        # handle_battle + full auto
         ├── revive.py        # party wipe → Salute / Rejoin revive (full auto)

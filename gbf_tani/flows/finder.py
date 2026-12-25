@@ -2,7 +2,7 @@
 import time
 
 from gbf_tani import assets, raids, session
-from gbf_tani.flows import finder_filter, finder_page
+from gbf_tani.flows import finder_filter, finder_page, raid_hp
 from gbf_tani.flows.battle import handle_battle
 from gbf_tani.flows.pending_battle import handling_pending_battle
 from gbf_tani.game.buttons import button_refresh, button_reload, button_bookmark, click_bookmark
@@ -15,7 +15,6 @@ from gbf_tani.game.popups import (
     is_battle_result,
 )
 from gbf_tani.vision.capture import screenshot
-from gbf_tani.vision.matcher import match_template
 from gbf_tani.vision.mouse import click_box, click_image
 from gbf_tani.log import log
 
@@ -46,9 +45,7 @@ def select_raid():
     fail_count = 0
 
     while True:
-        screen = screenshot()
-        coords = match_template(screen, raid_source, threshold=0.6, return_coords=True, preprocess=True)
-        box = finder_page.visible_box(screen, coords.box) if coords else None
+        box = raid_hp.find_raid_box(screenshot(), raid_source)
 
         if not box:
             button_refresh()

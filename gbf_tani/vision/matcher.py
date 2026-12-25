@@ -74,6 +74,25 @@ def match_template(screen, template_path, threshold=0.7, return_coords=False, pr
     return True
 
 
+def match_all(screen, template_path, threshold=0.7):
+    """Semua posisi template yang lolos threshold (preprocess), urut dari skor tertinggi. [] kalau tidak ada.
+    Posisi yang tumpang tindih dianggap satu, diambil yang skornya paling tinggi."""
+    template = cv2.imread(template_path, cv2.IMREAD_GRAYSCALE)
+    if template is None:
+        raise FileNotFoundError(f"Template {template_path} tidak ditemukan.")
+
+    gray_screen = cv2.cvtColor(screen, cv2.COLOR_BGR2GRAY)
+    res = cv2.matchTemplate(_binarize(gray_screen), _binarize(template), cv2.TM_CCOEFF_NORMED)
+    h, w = template.shape
+    found = []
+    while True:
+        _, score, _, (x, y) = cv2.minMaxLoc(res)
+        if score < threshold:
+            return found
+        found.append(Match(x + w // 2, y + h // 2, score, (x, y, w, h)))
+        res[max(0, y - h + 1):y + h, max(0, x - w + 1):x + w] = -1
+
+
 def match_any(screen, template_paths, threshold=0.7, preprocess=True):
     """True kalau salah satu template ketemu. Dicek berurutan, berhenti di match pertama."""
     for path in template_paths:

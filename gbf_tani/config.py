@@ -51,6 +51,15 @@ def _optional_bool(key, default):
     return value
 
 
+def _optional_choice(key, default, choices):
+    """Key teks opsional yang isinya harus salah satu dari choices (config lama tanpa key ini pakai default)."""
+    value = config_data.get(key, default)
+    if value not in choices:
+        allowed = " / ".join(json.dumps(c) for c in choices)
+        raise SystemExit(f'❌ config.json: "{key}" harus {allowed}, sekarang: {json.dumps(value)}')
+    return value
+
+
 def _require_account_ids(key):
     """
     accounts boleh angka (3 → akun 1, 2, 3) atau daftar nomor akun ([3] → cuma akun 3, [1, 3] → akun 1 & 3).
@@ -181,6 +190,7 @@ full_auto = _require_bool("full_auto")        # true → full auto, false → ma
 fast_refresh = _require_bool("fast_refresh")  # FA saja: true → klik back 0.5–1 detik setelah auto, tanpa nunggu attack hilang
 auto_threshold = _optional_number("auto_threshold", 0.5, 0.2, 0.9)  # batas cocok tombol Auto di battle
 revive_finder = _optional_bool("revive_finder", True)  # FA saja: party wipe di raid finder → revive (false = langsung bookmark). Solo selalu revive
+hp_priority = _optional_choice("hp_priority", "any", ("any", "most", "least"))  # raid finder: pilih yang sisa HP-nya paling banyak / sedikit
 
 # Akun
 account_ids = _require_account_ids("accounts")  # nomor akun yang dijalankan: [1, 2, 3] / [3]

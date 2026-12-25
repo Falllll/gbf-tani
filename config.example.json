@@ -5,6 +5,7 @@
     "full_auto": true,
     "fast_refresh": false,
     "revive_finder": true,
+    "hp_priority": "any",
 
     "accounts": 1,
     "background": true,

@@ -17,11 +17,12 @@ FATE_URL = "https://game.granbluefantasy.jp/#quest/fate"
 MAX_ACCOUNTS = 8
 AUTO_THRESHOLD = 0.5                     # bawaan batas cocok tombol Auto
 AUTO_RANGE = (0.2, 0.9)
+HP_PRIORITIES = (("any", "Any"), ("most", "Most HP"), ("least", "Least HP"))  # nilai config → label tombol
 
 # Key yang diatur form, urut seperti config.example.json (dipisah baris kosong per grup)
 KEY_GROUPS = (
     ("mode", "raid_id", "skyscope"),
-    ("full_auto", "fast_refresh", "revive_finder", "auto_threshold"),
+    ("full_auto", "fast_refresh", "revive_finder", "hp_priority", "auto_threshold"),
     ("accounts", "background", "bookmark_url"),
     ("timer", "timer_seconds", "humanizer"),
 )
@@ -73,6 +74,7 @@ class FormState:
     full_auto: bool = True
     fast_refresh: bool = False
     revive_finder: bool = True
+    hp_priority: str = "any"                 # raid finder: "any", "most" (HP terbanyak) atau "least" (HP tersedikit)
     auto_threshold: float = AUTO_THRESHOLD   # batas cocok tombol Auto (turunkan kalau "auto tidak ditemukan")
     timer: bool = False
     timer_hours: float = 1.0
@@ -134,6 +136,8 @@ def state_from_config(cfg, raids=None):
     for key in ("full_auto", "fast_refresh", "revive_finder", "timer", "humanizer"):
         if isinstance(cfg.get(key), bool):
             setattr(state, key, cfg[key])
+    if cfg.get("hp_priority") in [key for key, _ in HP_PRIORITIES]:
+        state.hp_priority = cfg["hp_priority"]
     value = cfg.get("auto_threshold")
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         state.auto_threshold = float(value)
@@ -249,6 +253,7 @@ def config_from_state(state):
         "full_auto": state.full_auto,
         "fast_refresh": state.fast_refresh,
         "revive_finder": state.revive_finder,
+        "hp_priority": state.hp_priority,
         "auto_threshold": state.auto_threshold,
         "accounts": accounts,
         "background": state.background,

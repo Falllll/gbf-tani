@@ -13,6 +13,7 @@ from gbf_tani.gui import theme as t
 from gbf_tani.gui.model import (
     ALLY_CHOICES,
     FATE_URL,
+    HP_PRIORITIES,
     MANUAL_ACTIONS,
     MAX_ACCOUNTS,
     RunTracker,
@@ -697,6 +698,17 @@ class App(ctk.CTk):
         t.switch(battle, "Revive in finder", self.v_revive_finder).pack(anchor="w", padx=14, pady=(10, 0))
         t.label(battle, "Off = leave the raid on party wipe. Solo always revives.",
                 color=t.MUTED, size=11, wraplength=380).pack(anchor="w", padx=60)
+        t.label(battle, "Raid HP priority", size=13).pack(anchor="w", padx=14, pady=(12, 4))
+        row = ctk.CTkFrame(battle, fg_color="transparent")
+        row.pack(anchor="w", padx=14)
+        self.hp_buttons = {}
+        for key, text in HP_PRIORITIES:
+            btn = t.segment(row, text, lambda k=key: self._set_hp_priority(k), active=key == s.hp_priority)
+            btn.configure(width=92, height=30)
+            btn.pack(side="left", padx=(0, 6))
+            self.hp_buttons[key] = btn
+        t.label(battle, "Which raid to join first in Finder. Raid & Quest and Skyscope.",
+                color=t.MUTED, size=11, wraplength=380).pack(anchor="w", padx=14, pady=(2, 0))
         match = ctk.CTkFrame(battle, fg_color="transparent")
         match.pack(anchor="w", padx=14, pady=(12, 0))
         t.label(match, "Auto button match", size=13).pack(side="left")
@@ -729,6 +741,11 @@ class App(ctk.CTk):
                         "• Party wipe (full auto) → revive with Salute / Rejoin.\n"
                         "• 'Waiting for last turn' popup → OK, then reload.",
                 color=t.MUTED, size=12, wraplength=420).pack(anchor="w", padx=14, pady=(0, 12))
+
+    def _set_hp_priority(self, key):
+        self.form.hp_priority = key
+        for name, btn in self.hp_buttons.items():
+            t.style_segment(btn, name == key)
 
     # ------------------------------------------------------------------ editor manual.json
     def _build_manual_editor(self, card):
