@@ -365,13 +365,11 @@ _RIVALS = None
 
 
 def _rivals():
-    """{id: gambar gray} semua raid yang punya gambar slot."""
+    """{id: gambar gray} semua raid yang punya gambar slot.
+    Dipakai bareng semua thread akun → isi dulu sampai lengkap, baru dipasang ke _RIVALS."""
     global _RIVALS
     if _RIVALS is None:
-        _RIVALS = {}
-        for raid in config.raid_list:
-            if _thumb_path(raid):
-                _RIVALS[raid["id"]] = _load_thumb(raid)
+        _RIVALS = {raid["id"]: _load_thumb(raid) for raid in config.raid_list if _thumb_path(raid)}
     return _RIVALS
 
 
