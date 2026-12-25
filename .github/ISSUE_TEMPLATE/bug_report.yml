@@ -1,0 +1,33 @@
+name: Bug report
+description: Bot error / stuck / salah pilih
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Kejadiannya apa?
+      placeholder: "Contoh: bot ngambil chest padahal HP tinggal 10%, party mati kena miasma."
+    validations:
+      required: true
+  - type: textarea
+    id: doing
+    attributes:
+      label: Pas lagi ngapain?
+      placeholder: "Contoh: miasma lagi ngerapet ke boss, sekitar jam 12:45."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Harusnya gimana?
+      placeholder: "Contoh: langsung ke boss, gak usah ambil chest."
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Screenshot + log (kalau ada)
+      description: |
+        Drag ke sini. Log ada di folder bot → debug\solomonis\bot_*.log (yang paling baru).
+        JANGAN upload folder debug\netlog (isinya data akun).
