@@ -429,6 +429,9 @@ The bot itself runs as a separate process with exactly the same flow as `python 
 Builds `dist\GBF-TANI\` and `dist\GBF-TANI.zip` with PyInstaller. The receiver unzips it and
 opens `GBF-TANI.exe` (the GUI). `assets\`, `data.json`, `manual.json` and `config.example.json`
 sit next to the `.exe` so they can still be edited; your own `config.json` is not included.
+Rebuilding is safe: your settings and data in `dist\GBF-TANI\` (`config.json`, `manual.json`,
+browser choices, Solomonis setups, profiles) are kept, and the zip always gets the sample
+settings. Close `GBF-TANI.exe` before building.
 Some antivirus programs flag bundled automation tools — the receiver may need to allow it.
 
 ### Common setups
