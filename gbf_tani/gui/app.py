@@ -31,6 +31,7 @@ from gbf_tani.gui.model import (
     validate,
 )
 from gbf_tani.gui.runner import STOP_TIMEOUT, BotRunner
+from gbf_tani.gui.solomonis_tab import SolomonisPanel
 from gbf_tani.gui.widgets import SearchPicker
 
 MAX_LOG_LINES = 3000
@@ -145,6 +146,11 @@ class App(ctk.CTk):
         runnable = key in RUNNABLE_MODES
         if hasattr(self, "summary_text") and not self.runner.running():
             self._refresh_summary()
+        if hasattr(self, "bottom_bar"):
+            if runnable:
+                self.bottom_bar.grid()
+            else:
+                self.bottom_bar.grid_remove()
         if runnable:
             self.solomonis_panel.grid_remove()
             self.main_area.grid()
@@ -157,28 +163,17 @@ class App(ctk.CTk):
         if not self.runner.running():
             self.start_button.configure(state="normal" if runnable else "disabled",
                                         fg_color=t.ACCENT if runnable else "#2c5c58")
+        if hasattr(self, "solomonis_panel") and not self.runner.running():
+            # header pill / timer show the bot of the mode on screen
+            sol = self.solomonis_panel.runner.running() and key == "solomonis"
+            t.set_pill(self.header_pill, "● RUNNING" if sol else "○ STOPPED", "Jalan" if sol else "Berhenti")
+            if not sol:
+                self.time_label.configure(text="00:00:00")
 
     def _build_solomonis(self):
-        panel = t.panel(self)
+        panel = SolomonisPanel(self)
         panel.grid(row=3, column=0, sticky="nsew", padx=16)
-        panel.grid_columnconfigure(0, weight=1)
         self.solomonis_panel = panel
-        t.caps(panel, "Solomonis Evoking", color=t.GOLD).grid(row=0, column=0, sticky="w", padx=18, pady=(16, 0))
-        t.label(panel, "Coming soon", size=22, weight="bold").grid(row=1, column=0, sticky="w", padx=18)
-        t.label(panel, "Roguelike mode. Nodes change every run, so the bot reads the map each time.",
-                color=t.MUTED, size=12, wraplength=900).grid(row=2, column=0, sticky="w", padx=18, pady=(4, 12))
-        plan = t.inner(panel)
-        plan.grid(row=3, column=0, sticky="ew", padx=18)
-        t.caps(plan, "Plan").pack(anchor="w", padx=14, pady=(12, 4))
-        t.label(plan, "• Each node and buff has an icon.\n"
-                      "• Each account has a priority list; the bot picks the highest one on screen.\n"
-                      "• Unknown icons are saved so you can name them.",
-                size=12, wraplength=880).pack(anchor="w", padx=14, pady=(0, 12))
-        need = t.inner(panel)
-        need.grid(row=4, column=0, sticky="ew", padx=18, pady=(10, 16))
-        t.caps(need, "Needed first", color=t.GOLD).pack(anchor="w", padx=14, pady=(12, 4))
-        t.label(need, "Screenshots (Medium size) of the node map, the buff picker and each node type.", color=t.MUTED, size=12, wraplength=880).pack(
-            anchor="w", padx=14, pady=(0, 12))
 
     def _build_main(self):
         main = ctk.CTkFrame(self, fg_color="transparent")
@@ -240,6 +235,7 @@ class App(ctk.CTk):
     def _build_bottom_bar(self):
         bar = t.panel(self)
         bar.grid(row=4, column=0, sticky="ew", padx=16, pady=12)
+        self.bottom_bar = bar   # Raid/Fate/Skyscope only — the Solomonis tab has its own buttons
         bar.grid_columnconfigure(0, weight=1)
         left = ctk.CTkFrame(bar, fg_color="transparent")
         left.grid(row=0, column=0, sticky="w", padx=16, pady=10)
@@ -1129,6 +1125,9 @@ class App(ctk.CTk):
         self.after(1000, self._tick)
 
     def _refresh_summary(self):
+        if getattr(self, "mode", "") == "solomonis" and hasattr(self, "solomonis_panel"):
+            self.summary_text.configure(text=self.solomonis_panel.summary())
+            return
         try:
             n = int(self.v_count.get())
             if self.v_background.get():
@@ -1146,6 +1145,10 @@ class App(ctk.CTk):
 
     def _on_close(self):
         self._closing = True
+        if self.solomonis_panel.stop_for_close():
+            self.after((STOP_TIMEOUT + 2) * 1000, self.destroy)
+            if not self.runner.running():
+                return
         if self.runner.running():
             self.runner.stop()
             self.after((STOP_TIMEOUT + 2) * 1000, self.destroy)  # jaga-jaga kalau bot tidak keluar

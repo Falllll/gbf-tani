@@ -18,6 +18,9 @@ if ($LASTEXITCODE -ne 0) { throw "PyInstaller gagal" }
 # File data ditaruh di samping .exe supaya bisa diedit penerima (bukan dikunci di dalam _internal)
 $out = "dist\GBF-TANI"
 Copy-Item assets -Destination $out -Recurse -Force
+# wiki data the Solomonis tab reads (character / weapon / summon names + pictures)
+New-Item -ItemType Directory -Force "$out\docs\solomonis\data" | Out-Null
+Copy-Item docs\solomonis\data\wiki -Destination "$out\docs\solomonis\data" -Recurse -Force
 foreach ($f in "data.json", "config.example.json", "example.json", "README.md") {
     Copy-Item $f -Destination $out -Force
 }

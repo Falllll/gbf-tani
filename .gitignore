@@ -11,3 +11,9 @@ profiles/
 gui_settings.json
 fate_manual/
 debug/
+
+# own setups / scans / learned data (per player)
+data/
+# Solomonis notes, samples and research: only the wiki data the bot reads goes in
+/docs/solomonis/*
+!/docs/solomonis/data/

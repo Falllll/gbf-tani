@@ -3,6 +3,7 @@ GBF-TANI dengan GUI.
 
     python gui.py          → buka jendela GUI (atur config, Start/Stop, log, rekap, cek setup)
     python gui.py --bot    → jalankan bot tanpa GUI (sama dengan python main.py)
+    python gui.py --solomonis --setup NAME --gui → bot Solomonis (dipanggil tab Solomonis di GUI)
 
 Versi .exe (bundle) memakai file ini sebagai pintu masuk; GUI menjalankan bot lewat `--bot --gui`.
 """
@@ -123,9 +124,18 @@ def run_bot(from_gui):
     module.main()
 
 
+def run_solomonis(argv):
+    _prepare_streams()
+    print("⏳ Loading Solomonis bot...")
+    from gbf_tani.solomonis.run import main as solomonis_main
+    sys.exit(solomonis_main(argv))
+
+
 if __name__ == "__main__":
     os.chdir(_app_dir())
-    if "--bot" in sys.argv:
+    if "--solomonis" in sys.argv:
+        run_solomonis([a for a in sys.argv[1:] if a != "--solomonis"])
+    elif "--bot" in sys.argv:
         run_bot(from_gui="--gui" in sys.argv)
     else:
         from gbf_tani.gui.app import run

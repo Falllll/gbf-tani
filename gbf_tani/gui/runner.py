@@ -25,8 +25,17 @@ def bot_command():
     return [sys.executable, "-u", os.path.join(app_dir(), "gui.py"), "--bot", "--gui"]
 
 
+def solomonis_command(setup):
+    args = ["--solomonis", "--setup", setup, "--gui"]
+    if getattr(sys, "frozen", False):
+        return [sys.executable] + args
+    return [sys.executable, "-u", os.path.join(app_dir(), "gui.py")] + args
+
+
 class BotRunner:
-    def __init__(self):
+    def __init__(self, command=bot_command, stop_line=b"stop\n"):
+        self.command = command        # function → argv list (called on every start)
+        self.stop_line = stop_line
         self.proc = None
         self.lines = queue.Queue()  # ("line", teks) / ("exit", returncode)
         self._stopping = False
@@ -42,7 +51,7 @@ class BotRunner:
         if os.name == "nt":
             flags = subprocess.CREATE_NO_WINDOW
         self.proc = subprocess.Popen(
-            bot_command(),
+            self.command(),
             cwd=app_dir(),
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
@@ -63,12 +72,20 @@ class BotRunner:
         if proc is None or proc.poll() is not None or self._stopping:
             return
         self._stopping = True
-        try:
-            proc.stdin.write(b"stop\n")
-            proc.stdin.flush()
-        except OSError:
-            pass
+        self.send(self.stop_line)
         threading.Thread(target=self._kill_later, args=(proc,), daemon=True).start()
+
+    def send(self, line):
+        """Write one command line to the bot's stdin (e.g. b"p\\n" = pause for the Solomonis bot)."""
+        proc = self.proc
+        if proc is None or proc.poll() is not None:
+            return False
+        try:
+            proc.stdin.write(line)
+            proc.stdin.flush()
+            return True
+        except OSError:
+            return False
 
     def _kill_later(self, proc):
         try:
