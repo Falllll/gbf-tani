@@ -3,13 +3,13 @@
 import time
 
 from gbf_tani import assets, session
+from gbf_tani.flows import finder_page
 from gbf_tani.flows.battle import run_battle
 from gbf_tani.flows.finder import select_raid
 from gbf_tani.game.buttons import click_ok_button, reset_to_bookmark, wait_for_auto_button
 from gbf_tani.game.popups import check_captcha
 from gbf_tani.vision.capture import screenshot
 from gbf_tani.vision.matcher import match_template
-from gbf_tani.vision.mouse import click_image
 from gbf_tani.log import log
 
 MAX_ATTEMPT = 10
@@ -29,8 +29,10 @@ def check_tab() -> bool:
 
         if match_template(screen, assets.PAGE_BACKUP_REQUESTS, preprocess=False):
             log("✅ Sudah di halaman backup (mode finder)")
+            if finder_page.clear_popup():
+                return False
             log("ℹ️ Cek apakah sudah di tab finder jika belum, pindah tab...")
-            if _open_finder_tab():
+            if finder_page.open_finder_tab():
                 select_raid()
                 return False
             log("❌ Gagal menemukan tombol Finder")
@@ -74,29 +76,6 @@ def _start_solo_battle():
         run_battle()
     else:
         log("⚠️ Tombol auto tidak muncul setelah klik OK")
-
-
-# ---------------------------------------------------------------------------
-# Finder
-# ---------------------------------------------------------------------------
-
-def _open_finder_tab():
-    """Coba 3x pastikan tab Finder aktif. Return True kalau berhasil."""
-    for _ in range(3):
-        screen = screenshot()
-
-        if match_template(screen, assets.BTN_FINDER_ACTIVE, threshold=0.4, preprocess=True):
-            log("✅ Sudah di tab Finder (aktif)")
-            return True
-
-        if match_template(screen, assets.BTN_FINDER, threshold=0.4, preprocess=True):
-            click_image(assets.BTN_FINDER, threshold=0.4)
-            time.sleep(1)
-            log("✅ Berhasil pindah ke tab Finder")
-            return True
-
-        time.sleep(0.5)
-    return False
 
 
 def _reset_if_max(attempt):

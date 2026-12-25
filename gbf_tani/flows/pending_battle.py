@@ -2,6 +2,7 @@
 import time
 
 from gbf_tani import assets, config, raids, skyscope
+from gbf_tani.flows import finder_page
 from gbf_tani.game.buttons import button_reload, click_bookmark, click_back
 from gbf_tani.game.popups import is_battle_result
 from gbf_tani.vision.capture import screenshot
@@ -26,16 +27,18 @@ def handling_pending_battle():
     time.sleep(1)
 
     while True:
-        coords = _best_pending(screenshot(), sources)
+        screen = screenshot()
+        coords = _best_pending(screen, sources)
+        box = finder_page.visible_box(screen, coords.box) if coords else None
 
-        if not coords:
+        if not box:
             log("✅ Tidak ada raid pending lagi, keluar dari handling_pending_battle")
             click_bookmark()
             return True
 
         time.sleep(0.1)
         log(f"➡️ Klik raid pending (score={coords.score:.3f})")
-        click_box(coords.box)
+        click_box(box)
         time.sleep(1)
 
         if not _wait_result_and_back():

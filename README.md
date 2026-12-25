@@ -306,6 +306,10 @@ The slot is remembered, so the full check runs once per raid. Pictures per raid:
 `assets/raids/thumb/<id>.png` (cut from the "Select a raid battle" list). A raid without one is
 searched in the active slot, like before.
 
+When the raid is not found, the bot also checks where it is: on the **Recent** tab → press
+**Finder**; a popup covers the page (e.g. an item next to **Back** got pressed) → **Reload**. A raid half hidden by the
+bottom bar is only clicked on its visible part.
+
 ### Skyscope (`"mode": "skyscope"`)
 
 A queue of finder raids per account: e.g. account 1 runs Agastia ×20, then Proto Bahamut ×10,
@@ -508,6 +512,7 @@ gbf-tani/
     └── flows/               # bot flows
         ├── navigator.py     # check_tab: detects the page (finder / solo / battle) and routes
         ├── finder.py        # find & join a raid
+        ├── finder_page.py   # back to a clean Finder tab: Recent → Finder, popup → reload
         ├── finder_filter.py # put the raid in a Finder slot (Settings) and make it active
         ├── battle.py        # handle_battle + full auto
         ├── revive.py        # party wipe → Salute / Rejoin revive (full auto)

@@ -2,7 +2,7 @@
 import time
 
 from gbf_tani import assets, raids, session
-from gbf_tani.flows import finder_filter
+from gbf_tani.flows import finder_filter, finder_page
 from gbf_tani.flows.battle import handle_battle
 from gbf_tani.flows.pending_battle import handling_pending_battle
 from gbf_tani.game.buttons import button_refresh, button_reload, button_bookmark, click_bookmark
@@ -46,13 +46,19 @@ def select_raid():
     fail_count = 0
 
     while True:
-        coords = match_template(screenshot(), raid_source, threshold=0.6, return_coords=True, preprocess=True)
+        screen = screenshot()
+        coords = match_template(screen, raid_source, threshold=0.6, return_coords=True, preprocess=True)
+        box = finder_page.visible_box(screen, coords.box) if coords else None
 
-        if not coords:
+        if not box:
             button_refresh()
 
             if (result := _check_join_popups(after_summon=False)) is not None:
                 return result
+
+            # Nyasar ke tab Recent / ketutup popup item → beresin, lalu ulang dari awal
+            if finder_page.recover():
+                return False
 
             fail_count += 1
             log(f"⚠️ Raid tidak dikenali (percobaan {fail_count}/{MAX_FAIL}), ulangi…")
@@ -70,7 +76,7 @@ def select_raid():
         fail_count = 0
         log("✅ Raid ditemukan, memilih raid…")
         time.sleep(0.5)
-        click_box(coords.box)
+        click_box(box)
         time.sleep(1)
 
         if (result := _check_join_popups(after_summon=False)) is not None:
